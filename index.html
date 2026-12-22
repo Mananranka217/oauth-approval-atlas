@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OAuth Approval Atlas</title>
+<meta name="claude:search" content="A light, interactive planner and guide library for getting OAuth apps approved with providers like GitHub, Notion, Slack, HubSpot, Zoom and Google. Pick the apps your AI agent needs and what it must do with each, set a launch date, and see an animated timeline with ranges and confidence levels. Guides open in a side panel with a checklist, agent drafting tools and sources. An agent researches apps outside the library live.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f5f6fa;--ink:#12162e;--dim:#5b6180;--line:#e5e7f0;--d1:#14a3a8;--d2:#2fa36b;--d3:#e0b000;--d4:#ef7d2d;--d5:#e0412a;--blue:#3b4fd8;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+a{color:var(--blue)}.scroll{overflow-x:auto}html{scroll-padding-top:70px;scroll-behavior:smooth}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:1px solid var(--line);background:#fff;padding:0 16px;transition:transform .15s var(--ease),background .2s,border-color .2s,box-shadow .2s}
+button:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:#ffffffe6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wrap}
+.brand{font-family:"Red Hat Display";font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--d1),var(--d3),var(--d5));background-size:200% 100%;animation:slide 6s linear infinite}
+@keyframes slide{to{background-position:200% 0}}
+.nav{display:flex;gap:2px;flex-wrap:wrap}.nav a{color:var(--dim);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}.nav a:hover{color:var(--ink);background:var(--soft)}
+@media(max-width:640px){.top{position:static}.nav a{padding:6px 7px;font-size:14px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#start"><i></i>OAuth Approval Atlas</a>
+  <nav class="nav" aria-label="Sections"><a href="#guides">Guides</a><a href="#basics">Basics</a><a href="#method">How we know</a><a href="#memo">Why I built it</a></nav>
+</div></header>
+
+<style>
+.hero{padding:42px 0 46px}
+.hero h1{font-size:clamp(34px,5.6vw,56px);font-weight:800;letter-spacing:-.01em;max-width:15ch}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--d1),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lede{color:var(--dim);font-size:18px;max-width:54ch;margin:12px 0 26px}
+.planner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
+@media(max-width:900px){.planner{grid-template-columns:minmax(0,1fr)}}
+.pick,.result{border:1px solid var(--line);border-radius:20px;padding:20px;background:#fff;box-shadow:0 10px 30px -18px #3b4fd855}
+.step{font-family:"Red Hat Display";font-weight:700;font-size:15px;color:var(--dim);margin:0 0 10px}
+.step b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-weight:600}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 6px 14px -8px var(--ink)}
+.other{display:none;gap:8px;margin-top:12px}.other.on{display:flex;animation:pop .3s var(--ease)}
+.other input{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--line);padding:0 16px;font-size:16px;background:var(--soft)}
+.status{font-size:14px;color:var(--blue);min-height:1.4em;margin-top:8px}
+.needs{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.need{animation:pop .35s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.need span{font-size:14px;color:var(--dim);display:block;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:38px;font-size:14px;padding:0 13px}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.datebox{margin-top:20px}
+.dates{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dates input{min-height:40px;border-radius:999px;border:1px solid var(--line);padding:0 14px;font-size:16px;background:var(--soft)}
+.dates button{min-height:38px;font-size:14px;padding:0 12px}
+</style>
+<style>
+.verdictH{font-family:"Red Hat Display";font-size:clamp(22px,2.8vw,30px);font-weight:800;line-height:1.12;margin:0 0 6px}
+.verdictS{color:var(--dim);margin:0 0 16px}
+.tl{position:relative;margin:6px 0 4px}
+.tlrow{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;padding:7px 0}
+.tlrow .nm{all:unset;cursor:pointer;font-weight:700;font-size:15px;line-height:1.2}.tlrow .nm small{display:block;font-weight:500;color:var(--dim);font-size:12.5px}
+.tlrow .nm:focus-visible{outline:3px solid var(--blue)}
+.track{position:relative;height:30px;background:var(--soft);border-radius:999px;overflow:hidden}
+.band{position:absolute;top:0;bottom:0;border-radius:999px;width:0;transition:width .9s var(--ease),left .9s var(--ease)}
+.band.pre{opacity:.22}
+.tlab{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--dim);margin:4px 0 0 calc(8.5em + 10px)}
+.conf{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.conf.high{background:#2fa36b1f;color:#1f7a4f}.conf.medium{background:#e0b0002b;color:#7a5c00}.conf.low{background:#e0412a1c;color:#b02d1b}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
+.st.ok{background:#2fa36b1f;color:#1f7a4f}.st.risk{background:#ef7d2d22;color:#a24d0f}.st.late{background:#e0412a1c;color:#b02d1b}
+.target{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);transition:left .9s var(--ease);pointer-events:none}
+.target::after{content:attr(data-l);position:absolute;top:-2px;left:6px;font-size:12px;font-weight:700;white-space:nowrap;background:#fff;padding:0 4px;border-radius:4px}
+.recs{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:8px}
+.recs li{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;animation:pop .4s var(--ease) both}
+.racts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.racts button{min-height:40px;font-size:14px}
+.empty{color:var(--dim)}
+.example{font-size:13px;color:var(--dim);margin:-8px 0 12px}
+</style>
+<section class="hero" id="start"><div class="wrap">
+  <h1>How long until your users can <em>connect</em>?</h1>
+  <p class="lede">Some providers approve you in minutes. Others take months. Find out before you promise a date.</p>
+  <div class="planner">
+    <div class="pick rv">
+      <p class="step"><b>1</b>Apps your agent connects to</p>
+      <div class="chips" id="chips"></div>
+      <form class="other" id="otherForm"><label for="other" style="position:absolute;left:-9999px">Another app</label><input id="other" placeholder="e.g. Salesforce or linear.app" autocomplete="off"><button type="submit">Research it</button></form>
+      <div class="status" id="status" role="status"></div>
+      <div class="needs" id="needs"></div>
+      <div class="datebox"><p class="step"><b>2</b>Launch date <span style="font-weight:500">(optional)</span></p>
+        <div class="dates"><label for="target" style="position:absolute;left:-9999px">Target launch date</label><input type="date" id="target"><button type="button" data-plus="14">+2 weeks</button><button type="button" data-plus="30">+1 month</button><button type="button" data-plus="90">+3 months</button></div></div>
+    </div>
+    <div class="result rv" id="result" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<style>
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;margin-bottom:6px}
+.sub{color:var(--dim);margin:0 0 22px;max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px;background:#fff;transition:transform .25s var(--ease),box-shadow .25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px #12162e66}
+.card:focus-visible{outline:3px solid var(--blue)}
+.card h3{font-size:21px}.card .meta{font-size:14px;color:var(--dim)}
+.diff{display:flex;gap:3px;align-items:center;font-size:13px;font-weight:700}
+.diff i{width:14px;height:6px;border-radius:3px;background:var(--line)}
+.badge{font-size:12px;font-weight:700;color:#a24d0f;background:#ef7d2d1c;border-radius:999px;padding:1px 8px;width:max-content}
+</style>
+<section class="sec" id="guides"><div class="wrap">
+  <h2 class="rv">Guides</h2>
+  <p class="sub rv">Six hand-researched guides, from "no review at all" to "paid annual audit", plus any the agent has researched. Each opens in a side panel.</p>
+  <div class="cards rv" id="cards"></div>
+  <h3 class="rv" style="font-size:19px;margin:30px 0 12px">Researched live by the agent</h3>
+  <div class="cards rv" id="genCards"><p class="empty">Loading…</p></div>
+</div></section>
+
+<style>
+.basics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.basics div{background:var(--soft);border-radius:16px;padding:16px}
+.basics b{font-family:"Red Hat Display";font-size:17px;display:block;margin-bottom:4px}
+.basics p{margin:0;color:var(--dim);font-size:15px}
+</style>
+<section class="sec" id="basics"><div class="wrap">
+  <h2 class="rv">OAuth in 60 seconds</h2>
+  <p class="sub rv">Six words cover everything on this page.</p>
+  <div class="basics rv">
+    <div><b>OAuth</b><p>Lets a user give your app access to their account without sharing their password. Like a valet key.</p></div>
+    <div><b>OAuth app</b><p>Your app's registration with the provider. It puts your name on the "Allow access?" screen.</p></div>
+    <div><b>Scopes</b><p>The permissions you ask for. Asking for more usually means more review.</p></div>
+    <div><b>Redirect URI</b><p>Where users land after clicking Allow. It must match your registration exactly.</p></div>
+    <div><b>Review</b><p>The provider checking your app before strangers can use it. Usually where the weeks go.</p></div>
+    <div><b>Managed app</b><p>An app Composio already registered and got approved. Launch on it today, and switch to your own later.</p></div>
+  </div>
+</div></section>
+
+<style>
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:800px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--soft);border-radius:18px;padding:18px}
+.panel h3{font-size:19px;margin-bottom:10px}
+.panel ul{margin:0;padding-left:18px}.panel li{margin:6px 0;font-size:15px}
+.rub{list-style:none;padding:0!important}.rub li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start}
+.log{border-collapse:collapse;width:100%;font-size:15px}
+.log th,.log td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.log th{font-size:13px;color:var(--dim);font-weight:500}
+.ok{color:#1f7a4f;font-weight:700}.stop{color:#b02d1b;font-weight:700}
+.lab{font-size:12.5px;border-radius:6px;padding:1px 8px;border:1px solid var(--line);white-space:nowrap}
+.lab.tested{background:#2fa36b14;color:#1f7a4f;border-color:#2fa36b55;font-weight:700}.lab.docs{color:#2a3bc4}.lab.community{color:#8a5a00}.lab.estimate{color:#b02d1b}
+</style>
+<section class="sec" id="method"><div class="wrap">
+  <h2 class="rv">How we know what we know</h2>
+  <p class="sub rv">Every claim carries a label, every timeline carries a confidence level, and every guide shows when it was last checked.</p>
+  <div class="mgrid rv">
+    <div class="panel"><h3>Evidence labels</h3><ul class="rub">
+      <li><span class="lab tested">Seen on live form</span><span>An agent opened the provider's real setup page and saw it. It stopped before creating anything.</span></li>
+      <li><span class="lab docs">Official docs</span><span>Stated in the provider's documentation or changelog.</span></li>
+      <li><span class="lab community">Community reports</span><span>Developer forums. Real, but anecdotal, usually about wait times.</span></li>
+      <li><span class="lab estimate">Estimate</span><span>Our judgment where nothing official exists.</span></li></ul>
+      <h3 style="margin-top:18px">Confidence on timelines</h3><ul>
+      <li><span class="conf high">High</span> the provider publishes the rule, or there's no review.</li>
+      <li><span class="conf medium">Medium</span> the provider publishes a rough time, but real waits vary.</li>
+      <li><span class="conf low">Low</span> no published time; the range comes from forum reports.</li></ul></div>
+    <div class="panel"><h3>Difficulty, defined</h3><ul class="rub" id="rubric"></ul>
+      <h3 style="margin-top:18px">Keeping it fresh</h3><ul>
+      <li>Every guide shows its last-checked date, and a badge if the provider changed its rules recently.</li>
+      <li>Developers report their real approval times from each guide. Reports that disagree with an estimate trigger a re-check.</li>
+      <li>Plan: re-run every guide monthly and flag anything that changed.</li></ul></div>
+  </div>
+  <h3 class="rv" style="font-size:21px;margin:34px 0 6px">What the agent actually tried (22 Dec 2026)</h3>
+  <p class="sub rv">It opened each provider's "create an app" page in my browser and stopped before creating anything, because registering credentials is a step a person should approve.</p>
+  <div class="scroll rv"><table class="log"><thead><tr><th>App</th><th>Got to</th><th>What it found</th></tr></thead><tbody>
+    <tr><td><b>GitHub</b></td><td class="ok">The form</td><td>The form allows up to 10 redirect URIs with wildcards. GitHub's OAuth app docs still say one. The guide is corrected.</td></tr>
+    <tr><td><b>Notion</b></td><td class="ok">The form</td><td>It's moved to app.notion.com Developer tools. You choose API token or OAuth, the workspace is permanent, and there's a new token-expiry setting.</td></tr>
+    <tr><td><b>Google</b></td><td class="stop">Blocked</td><td>The console is locked until the account has 2-step verification. No guide we read mentions this.</td></tr>
+    <tr><td><b>Slack</b></td><td class="stop">Sign-in</td><td>You need a Slack account in a workspace.</td></tr>
+    <tr><td><b>Zoom</b></td><td class="stop">Sign-in</td><td>The app-type picker is visible, but creating an app needs an account.</td></tr>
+    <tr><td><b>HubSpot</b></td><td class="stop">Sign-in</td><td>A developer account is needed first.</td></tr>
+  </tbody></table></div>
+  <p class="sub rv" style="margin-top:12px">Two of six attempts found something the docs got wrong or left out. That's why every guide should get a live attempt before it's published.</p>
+</div></section>
+
+<style>
+.memo{padding:64px 0;border-top:1px solid var(--line)}
+.memo .kick{font-size:14px;color:var(--dim);margin:0 0 10px}
+.memo .big{font-family:"Red Hat Display";font-weight:800;font-size:clamp(28px,4.4vw,46px);line-height:1.08;max-width:20ch;margin:0}
+.memo .big em{font-style:normal;color:var(--blue)}
+.dcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0}
+@media(max-width:800px){.dcards{grid-template-columns:minmax(0,1fr)}}
+.dcard{border:1px solid var(--line);border-radius:18px;padding:18px;background:#fff;transition:transform .25s var(--ease),box-shadow .25s}
+.dcard:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px #12162e55}
+.dcard b{font-family:"Red Hat Display";font-size:19px;display:block;line-height:1.2;margin-bottom:6px}
+.dcard p{margin:0;color:var(--dim);font-size:15px}
+.dcard i{display:block;width:28px;height:6px;border-radius:3px;margin-bottom:14px}
+.star{background:var(--ink);color:#fff;border-radius:20px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+@media(max-width:600px){.star{grid-template-columns:minmax(0,1fr)}}
+.star .lbl{font-size:13px;color:#a9aed0;text-transform:none}
+.star b{font-family:"Red Hat Display";font-size:clamp(20px,2.6vw,26px);line-height:1.2;display:block}
+.star span{color:#c9cdf0;font-size:15px}
+.star .icon{width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--d1) 0 72%,#ffffff22 0);display:grid;place-items:center}
+.star .icon::after{content:"";width:38px;height:38px;border-radius:50%;background:var(--ink)}
+.next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 0;list-style:none;padding:0;counter-reset:w}
+@media(max-width:800px){.next{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.next li{background:var(--soft);border-radius:14px;padding:14px;font-size:15px;counter-increment:w}
+.next li::before{content:"Week " counter(w);display:block;font-family:"Red Hat Display";font-weight:700;margin-bottom:4px;color:var(--blue)}
+.mfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.mfoot a.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;transition:transform .15s var(--ease)}
+.mfoot a.btn:hover{transform:translateY(-2px)}
+.mfoot span{color:var(--dim);font-size:15px}
+</style>
+<section class="memo" id="memo"><div class="wrap">
+  <p class="kick rv">Why I built it this way · Manan Ranka</p>
+  <p class="big rv">The docs exist. What's missing is the <em>shape of the journey</em>.</p>
+  <div class="dcards rv">
+    <div class="dcard"><i style="background:var(--d1)"></i><b>Ask what the agent needs</b><p>Gmail takes weeks if you only send email and months if you read it. One question changes the whole timeline.</p></div>
+    <div class="dcard"><i style="background:var(--d3)"></i><b>Ranges, not dates</b><p>A precise date built on a forum anecdote is the exact problem this tool exists to solve.</p></div>
+    <div class="dcard"><i style="background:var(--d5)"></i><b>Launch now, get approved in parallel</b><p>Start on Composio's managed app today. Your own approval becomes a background task, not a blocker.</p></div>
+  </div>
+  <div class="star rv"><div class="icon" aria-hidden="true"></div><div><span class="lbl">North star metric</span><b>% of integrations that go live inside the range we predicted</b><span>Real approval times reported from each guide make the ranges tighter over time.</span></div></div>
+  <ol class="next rv">
+    <li>Sandbox accounts, so the agent runs every setup end to end.</li>
+    <li>Agent-draft the 100 most-connected apps; review the 20 hardest.</li>
+    <li>Monthly re-checks that flag rule changes early.</li>
+    <li>Replace estimates with real medians.</li>
+  </ol>
+  <div class="mfoot rv"><a class="btn" href="https://claude.ai/artifact/PeYXEfBxQCbtx3gEQgKxpR" target="_blank" rel="noopener">Read the full memo →</a><span>Who it's for, all six decisions, metrics, and what I chose not to build. · <a href="https://www.linkedin.com/in/mananranka/" target="_blank" rel="noopener">LinkedIn</a></span></div>
+</div></section>
+
+
+<style>
+.scrim{position:fixed;inset:0;background:#12162e55;opacity:0;pointer-events:none;transition:opacity .3s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);background:#fff;z-index:50;transform:translateX(104%);transition:transform .45s var(--ease);overflow-y:auto;box-shadow:-20px 0 60px -30px #12162e88;overscroll-behavior:contain}
+.drawer.on{transform:none}
+.dtop{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(6px);display:flex;gap:8px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);z-index:2}
+.dtop .sp{margin-right:auto;font-size:14px;color:var(--dim)}
+.dtop button{min-height:40px;font-size:14px}
+.dtop .x{width:40px;padding:0;font-size:20px}
+.dbody{padding:22px 24px 60px}
+.dbody h2{font-size:clamp(32px,5vw,44px);font-weight:800}
+.dbody .meta{color:var(--dim);font-size:14px;margin:6px 0 0}
+.ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}
+.ans div{background:var(--soft);border-radius:14px;padding:12px 14px}
+.ans b{display:block;font-family:"Red Hat Display";font-size:20px;font-weight:800;line-height:1.15}
+.ans span{font-size:13px;color:var(--dim)}
+.ans .hl{background:var(--ink);color:#fff}.ans .hl span{color:#c9cdf0}
+.vd{font-size:18px;margin:6px 0 14px}
+.take{border-left:3px solid var(--d1);padding:2px 0 2px 14px;margin:0 0 18px;font-style:italic;color:#333a5c}
+.take b{font-style:normal;color:var(--d1);font-family:"Red Hat Display"}
+.dsec{margin:26px 0}.dsec>h3{font-size:20px;margin-bottom:10px}
+.managed{background:#3b4fd80f;border:1px solid #3b4fd833;border-radius:16px;padding:16px}
+.managed .yes{display:inline-flex;gap:6px;align-items:center;font-weight:700;color:#1f7a4f}
+.managed p{margin:8px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts button{min-height:40px;font-size:14px;border-color:#3b4fd855;color:var(--blue);font-weight:600}
+.out{display:none;margin-top:12px;background:var(--soft);border-radius:14px;padding:14px;white-space:pre-wrap;font-size:15px;max-height:420px;overflow:auto}
+.out.on{display:block;animation:pop .3s var(--ease)}
+.outbar{display:none;gap:8px;margin-top:8px;align-items:center;font-size:13px;color:var(--dim)}.outbar.on{display:flex}
+.prog{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:6px}
+.pbar{flex:0 0 140px;height:8px;background:var(--soft);border-radius:4px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--d1);transition:width .5s var(--ease)}
+ol.steps{list-style:none;padding:0;margin:0}
+ol.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.steps input{width:22px;height:22px;margin:3px 0 0;accent-color:#14a3a8;cursor:pointer}
+ol.steps b{display:block}ol.steps p{margin:3px 0 6px;color:#3d4363;font-size:15px}
+ol.steps li.done b{text-decoration:line-through;color:var(--dim)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12.5px;border-radius:6px;padding:1px 8px;border:1px solid var(--line)}
+.tag.you{background:#e0412a12;color:#b02d1b;border-color:#e0412a40}.tag.agent{background:#14a3a812;color:#0e7a7e;border-color:#14a3a840}.tag.both{background:#e0b00018;color:#7a5c00;border-color:#e0b00055}
+.tag.tested{background:#2fa36b14;color:#1f7a4f;border-color:#2fa36b55;font-weight:700}.tag.docs{color:#2a3bc4}.tag.community{color:#8a5a00}.tag.estimate{color:#b02d1b}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+@media(max-width:560px){.split{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--soft);border-radius:14px;padding:14px}.box h4{font-size:16px;margin-bottom:6px}.box ul{margin:0;padding-left:18px}.box li{margin:4px 0;font-size:15px}
+.gotcha{border-left:3px solid var(--d4);padding:4px 0 4px 12px;margin:10px 0}.gotcha p{margin:0 0 4px}
+details.more{border:1px solid var(--line);border-radius:14px;margin:10px 0}
+details.more summary{cursor:pointer;padding:12px 14px;font-family:"Red Hat Display";font-weight:700}
+details.more .in{padding:0 14px 12px}
+.block{padding:8px 0;border-bottom:1px solid var(--line)}.block b{display:block;color:#b02d1b}
+.changes{list-style:none;padding:0;margin:0}.changes li{padding:6px 0;font-size:15px}.changes time{font-weight:700;margin-right:6px}
+.fb{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.fb label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--dim)}
+.fb select,.fb input{min-height:42px;border-radius:12px;border:1px solid var(--line);padding:0 12px;font-size:16px;background:#fff}
+.note{font-size:13px;color:var(--dim);margin-top:6px}
+.gen-note{background:#e0b00018;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
+</style>
+<footer style="padding:26px 0;text-align:center;color:var(--dim);font-size:14px">Built by Manan Ranka for the Composio APM Integrations take-home · <a href="https://www.linkedin.com/in/mananranka/" target="_blank" rel="noopener">LinkedIn</a> · Checked 22 Dec 2026</footer>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="gTitle" aria-hidden="true">
+  <div class="dtop"><span class="sp" id="dCrumb">Guide</span><button id="dPlan" type="button"></button><button id="dCopy" type="button">Copy as Markdown</button><button class="x" id="dClose" type="button" aria-label="Close guide">×</button></div>
+  <div class="dbody" id="dBody"></div>
+</aside>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?u:null;
+const BASE='https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ';
+const DCOL=['','var(--d1)','var(--d2)','var(--d3)','var(--d4)','var(--d5)'];
+const DLAB=['','Easy','Easy','Medium','Hard','Very hard'];
+const RUBRIC=['Register and go. No review.','Easy, but with a choice you can\'t undo.','Easy to build. Review or install caps once you scale.','Review needed before any other customer can connect.','Multi-stage verification, or a paid security audit.'];
+const ELAB={tested:'Seen on live form',docs:'Official docs',community:'Community reports',estimate:'Estimate'};
+const WLAB={agent:'Agent can do',you:'You must do',both:'Agent prepares, you approve'};
+const CONF={high:'High confidence',medium:'Medium confidence',low:'Low confidence'};
+const LIB=[
+{id:'github',name:'GitHub',cat:'Developer tools',difficulty:1,firstHrs:0.25,prodHrs:0.25,
+timeFirst:'10–15 minutes',timeProd:'Same day, no review',review:'None for OAuth apps',
+verdict:'The easiest provider on the list. Register the app, copy two credentials and you are live for any GitHub user. The real decision is whether to build an OAuth app or a GitHub App.',
+steps:[
+{t:'Decide: OAuth app or GitHub App',d:'Both use OAuth 2.0. GitHub recommends a GitHub App: fine-grained permissions, user picks repositories, short-lived tokens. An OAuth app is simpler and acts only as the user.',w:'both',e:'docs'},
+{t:'Open Developer settings → OAuth Apps → New OAuth App',d:'Under your personal account, or under an organization you administer. Our agent reached this form directly at github.com/settings/applications/new once signed in. Use only information you are happy to make public.',w:'you',e:'tested'},
+{t:'Fill name, homepage URL, description and redirect URIs',d:'The live form (Dec 2026) accepts up to 10 redirect URIs, with optional wildcard matching, plus switches for Device Flow and expiring user tokens. Leave wildcards off unless you control every subdomain. Turn on expiring tokens if you want refresh tokens.',w:'agent',e:'tested'},
+{t:'Register, copy the Client ID, generate a client secret',d:'The secret is shown once. Store it in your secrets manager straight away.',w:'both',e:'docs'},
+{t:'Request scopes in the authorize URL',d:'Scopes such as repo or read:user are requested at login time. No approval is needed.',w:'agent',e:'docs'}],
+reqs:['A GitHub account (personal or org admin)','An HTTPS callback URL for production','Nothing else: no domain verification or review'],
+gotchas:[
+{t:'Organizations can block your app. If an org has OAuth app access restrictions turned on, its members can authorize you but you cannot see org data until an org owner approves the app.',e:'docs'},
+{t:'GitHub\'s OAuth app docs say an OAuth app can\'t have multiple callback URLs, but the live form now allows up to 10. Trust the form, but confirm with a test login before you rely on it.',e:'tested'},
+{t:'GitHub Marketplace listing is optional and only needed if you want to sell through GitHub. It has its own review.',e:'estimate'}],
+blockers:[
+{p:'"The redirect_uri MUST match the registered callback URL"',f:'Check the protocol, host and trailing slash. They must match exactly.'},
+{p:'Users see their repos but not their company\'s',f:'The org has access restrictions. Send its owner a request to approve your app, or switch to a GitHub App the org installs.'}],
+agent:['Fill the registration form once you are signed in','Write the OAuth callback handler and token exchange','Pick the narrowest scopes for your use case'],
+you:['Sign in and confirm creating the app','Store the client secret','Ask org owners to approve the app if needed'],
+sources:[['Creating an OAuth app (GitHub Docs)','https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app'],['About the user authorization callback URL (GitHub Apps)','https://docs.github.com/en/enterprise-cloud@latest/apps/creating-github-apps/registering-a-github-app/about-the-user-authorization-callback-url'],['About OAuth app access restrictions','https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions']]},
+
+{id:'notion',name:'Notion',cat:'Docs & wiki',difficulty:2,firstHrs:0.5,prodHrs:0.5,
+timeFirst:'15–30 minutes',timeProd:'Same day, no review',review:'None to start; optional review for Marketplace listing',
+verdict:'Quick to set up, and no review is needed to let any workspace connect. Two choices made at creation cannot be undone, and your agent only ever sees the pages each user picks.',
+steps:[
+{t:'Open Developer tools → Developer connections → New connection',d:'The old notion.so/my-integrations link now redirects to app.notion.com/developers/connections. The form asks for a connection name and a development workspace, which "can\'t be changed later".',w:'you',e:'tested'},
+{t:'Choose OAuth as the authentication method',d:'The form offers API token (one workspace, not Marketplace-eligible) or OAuth (user-scoped, multiple workspaces, Marketplace-eligible). Pick OAuth for an agent product. The installation scope can\'t be changed after creation.',w:'both',e:'tested'},
+{t:'Add redirect URI(s) and company details',d:'Expect to provide company name, website, privacy policy, terms of use and a support email for a public integration.',w:'agent',e:'community'},
+{t:'Copy client ID and secret and start the OAuth flow',d:'You can start authorization as soon as credentials and redirect URI exist. No Marketplace submission is needed.',w:'agent',e:'docs'},
+{t:'Optional: submit to the Notion Marketplace',d:'Listing requires a Notion security review. Only needed for discovery inside Notion.',w:'you',e:'docs'}],
+reqs:['A Notion account and workspace','Privacy policy, terms and support email URLs','HTTPS redirect URI'],
+gotchas:[
+{t:'The installation scope ("Any workspace" vs selected) is permanent. Choosing wrong means creating a new integration and asking users to reconnect.',e:'docs'},
+{t:'Tokens are per user, not per workspace. Each teammate authorizes separately, so store several tokens per workspace.',e:'docs'},
+{t:'Access is page-by-page: users pick pages in a page picker. An agent that "can\'t find" a page usually wasn\'t given it.',e:'docs'},
+{t:'Workspace owners don\'t manage a public integration by default. Share the connection with teammates who need to edit it.',e:'docs'},
+{t:'New in the form: a token expiration setting (default: no expiration). Decide early, because expiring tokens mean your agent must handle refresh.',e:'tested'}],
+blockers:[
+{p:'Agent returns "object not found"',f:'The user did not select that page during authorization. Send them back through the page picker, or ask them to share the page with the connection.'},
+{p:'Need to switch from selected workspaces to any workspace',f:'Not possible. Create a new public integration.'}],
+agent:['Fill the connection form and redirect URIs','Draft the privacy policy and terms pages for you to review','Build per-user token storage'],
+you:['Choose the installation scope (permanent)','Publish real legal pages and a support email','Submit for Marketplace review if wanted'],
+sources:[['Public integrations overview (Notion)','https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview'],['Authorization overview (Notion)','https://developers.notion.com/guides/authorization/overview'],['Public connections (Notion)','https://developers.notion.com/guides/get-started/public-connections'],['Scoped OAuth integrations (Notion)','https://developers.notion.com/guides/connections-and-tokens/oauth-integrations/overview']]},
+
+{id:'slack',name:'Slack',cat:'Messaging',difficulty:3,firstHrs:1,prodHrs:720,
+timeFirst:'About 1 hour',timeProd:'Weeks if you need Marketplace approval',review:'None for unlisted distribution; Marketplace review to lift rate limits',
+verdict:'You can let any workspace install your app the same day. But if your agent reads message history, unlisted apps are throttled to 1 request a minute, so most agent products need Slack Marketplace approval.',
+steps:[
+{t:'Create the app at api.slack.com/apps and add bot or user scopes',d:'A new app can only be installed in its development workspace at first.',w:'both',e:'docs'},
+{t:'Add an OAuth redirect URL',d:'All URLs (redirect, events, interactivity, slash commands) must be HTTPS before you can distribute.',w:'agent',e:'docs'},
+{t:'Manage Distribution → complete the checklist → Activate Public Distribution',d:'This gives you an "Add to Slack" button and shareable install URL. No review needed.',w:'both',e:'docs'},
+{t:'Check whether the rate limits hurt your use case',d:'Commercially distributed apps not approved for the Marketplace get Tier 1 limits on conversations.history and conversations.replies: 1 request per minute, at most 15 messages each.',w:'agent',e:'docs'},
+{t:'If they do, prepare for Slack Marketplace review',d:'Use the review checklist on the Manage Distribution page. Slack has required a minimum number of active installs before submission.',w:'you',e:'docs'}],
+reqs:['A Slack workspace for development','HTTPS for every app URL','For Marketplace: active installs, support pages, privacy policy, functional review'],
+gotchas:[
+{t:'Since 29 May 2025, new unlisted commercial apps get 1 request per minute and 15 messages per call on conversations.history and conversations.replies. Existing installs were moved to the same limits on 3 March 2026.',e:'docs'},
+{t:'Internal apps built by a customer for their own workspace keep normal limits. This may suit customers who bring their own app.',e:'docs'},
+{t:'Many workspaces require admin approval before users can install apps. Your first install at a large company may wait on their IT team.',e:'docs'},
+{t:'Marketplace review times are not published. Plan for several weeks including fixes.',e:'estimate'}],
+blockers:[
+{p:'"Activate Public Distribution" is greyed out',f:'An item on the checklist is incomplete, usually a non-HTTPS URL or a hard-coded token.'},
+{p:'Agent can\'t read enough history',f:'You are on Tier 1 limits. Apply to the Marketplace, or have the customer create an internal app.'}],
+agent:['Create the app from a manifest and set scopes','Set up HTTPS redirect and event URLs','Measure whether your agent fits in Tier 1 limits'],
+you:['Activate distribution','Get the minimum active installs from real customers','Submit and answer the Marketplace review'],
+sources:[['Rate limit changes for non-Marketplace apps (Slack changelog)','https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps'],['Rate limits (Slack)','https://docs.slack.dev/apis/web-api/rate-limits'],['App lifecycle & distribution (Slack)','https://docs.slack.dev/distribution'],['Developer changelog (Slack)','https://api.slack.com/changelog/2026-rate-limits']]},
+
+{id:'hubspot',name:'HubSpot',cat:'CRM',difficulty:3,firstHrs:2,prodHrs:1440,
+timeFirst:'1–2 hours',timeProd:'Weeks to months to pass 25 customers',review:'Marketplace listing needed past 25 installs',
+verdict:'Building the OAuth app is quick, but there is a hard ceiling: an unlisted app can be installed in only 25 accounts. To grow past that you need a Marketplace listing, which needs real installs first.',
+steps:[
+{t:'Create a free HubSpot developer account and a project on the Developer Platform',d:'New apps are built as projects with an app-hsmeta.json config, using the HubSpot CLI.',w:'agent',e:'docs'},
+{t:'Choose distribution: private or marketplace',d:'Private OAuth apps: up to 10 allowlisted accounts. Marketplace distribution: up to 25 accounts before listing, unlimited after.',w:'both',e:'docs'},
+{t:'Set scopes and redirect URL, deploy, copy client credentials',d:'Request only the scopes you use. The install screen shows them to the customer.',w:'agent',e:'docs'},
+{t:'Verify your domain',d:'Unlisted apps with a verified domain still show a banner saying HubSpot has not reviewed the app.',w:'you',e:'docs'},
+{t:'Apply for a Marketplace listing before you hit 25',d:'Listing review counts active installs in unaffiliated production accounts making successful API calls. Test and internal accounts don\'t count.',w:'you',e:'community'}],
+reqs:['HubSpot developer account','HubSpot CLI and a project config','Verified domain','For listing: active installs from real customers'],
+gotchas:[
+{t:'Apps created or migrated to platform version 2025.2 are capped at 25 installs until the listing is approved. HubSpot community moderators say no exceptions are made.',e:'docs'},
+{t:'Installing users need the App Marketplace Access permission, so a regular sales rep may not be able to connect your app.',e:'docs'},
+{t:'There is a chicken-and-egg problem: listing needs active installs, and you can only have 25 before listing.',e:'community'},
+{t:'Legacy public apps are being migrated to the new platform. Check you are not building on the old model.',e:'docs'}],
+blockers:[
+{p:'Customer number 26 gets an install error',f:'You hit the cap. Submit the listing. Uninstalling inactive test accounts may free a slot (unconfirmed).'},
+{p:'"You don\'t have permission to install"',f:'Ask a HubSpot super admin, or a user with App Marketplace Access, to install.'}],
+agent:['Scaffold the project and config with the CLI','Wire OAuth and token refresh','Track the install count against the cap'],
+you:['Verify the domain','Recruit early customers whose installs count','Submit and answer the listing review'],
+sources:[['Manage apps in HubSpot: install limits (HubSpot Docs)','https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot'],['New marketplace distribution app install limits (HubSpot changelog)','https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits'],['Legacy public apps overview (HubSpot)','https://developers.hubspot.com/docs/apps/legacy-apps/public-apps/overview'],['New permission requirements for installing public apps','https://developers.hubspot.com/changelog/new-permission-requirements-for-installing-public-apps'],['Active install requirement for listing (HubSpot Community)','https://community.hubspot.com/t/understanding-the-active-installation-requirement-for-listing-an-app-on-hubspot-marketplace/143875']]},
+
+{id:'zoom',name:'Zoom',cat:'Meetings',difficulty:4,firstHrs:3,prodHrs:840,
+timeFirst:'2–4 hours',timeProd:'2–6 weeks or more',review:'Required before any other account can connect',
+verdict:'Until Zoom reviews your app, only users on your own Zoom account can authorize it. Even an unlisted app needs the full listing package and a review, and developers report waits of several weeks.',
+steps:[
+{t:'Zoom App Marketplace → Develop → Build App → General app',d:'Choose user-managed OAuth (each user connects) or admin-managed (an account admin installs for everyone).',w:'both',e:'docs'},
+{t:'Set redirect URL, allow list and the minimum scopes',d:'Zoom\'s security review checks that you only request scopes you need, and may ask you to remove some.',w:'agent',e:'docs'},
+{t:'Test with users on your own Zoom account',d:'Users from other Zoom accounts get an "app not found" or "not published" error while the app is in development.',w:'agent',e:'community'},
+{t:'Prepare the listing: icon, cover, screenshots, docs, support and privacy URLs, domain verification',d:'Required even for unlisted apps that external customers can authorize.',w:'both',e:'community'},
+{t:'Submit for review, choosing Public or Unlisted, with a test account for reviewers',d:'Reviewers check function, usability, compliance and scopes, then approve or send feedback.',w:'you',e:'docs'}],
+reqs:['Zoom account','Verified domain','Full listing assets even if unlisted','Test credentials for the reviewer','Privacy policy and support URL'],
+gotchas:[
+{t:'No external account can use your app before review. Ask a customer\'s users to join your Zoom account for a pilot, or wait.',e:'community'},
+{t:'Unlisted is not a shortcut: it still needs all metadata and the same review.',e:'community'},
+{t:'Domain verification often trips up apps hosted on tunnels or cloud subdomains (ngrok, azurewebsites). Use your own domain.',e:'community'},
+{t:'Review time is not published. Forum threads show apps waiting from late October into December.',e:'community'}],
+blockers:[
+{p:'"Application not found" for a pilot customer',f:'Expected before approval. Add pilot users to your Zoom account, or wait for review.'},
+{p:'Stuck "Waiting for Zoom approval"',f:'Post in the Zoom Developer Forum Marketplace category with your app ID. Staff respond there.'}],
+agent:['Configure the app and minimal scopes','Draft the docs, support and privacy pages','Pre-check the submission against the review list'],
+you:['Create a real test account for reviewers','Verify the domain','Submit, and answer reviewer feedback'],
+sources:[['App review process (Zoom)','https://developers.zoom.us/docs/distribute/app-review-process/'],['App distribution (Zoom)','https://developers.zoom.us/docs/distribute/'],['Do I have to publish my app? (Zoom Dev Forum)','https://devforum.zoom.us/t/in-order-to-use-zoom-api-do-i-have-to-publish-my-app-at-the-marketplace/68068'],['Unlisted apps still need full metadata (Zoom Dev Forum)','https://devforum.zoom.us/t/publishing-a-multi-tenant-oauth-general-app-with-no-user-interface/143609'],['App submission threads (Zoom Dev Forum)','https://devforum.zoom.us/c/marketplace/submission/40']]},
+
+{id:'gmail',name:'Google (Gmail)',cat:'Email',difficulty:5,firstHrs:1,prodHrs:1680,
+timeFirst:'About 1 hour for testing mode',timeProd:'1–3 weeks (send only) to 2–3 months (read mail)',review:'Brand + scope verification; annual paid security assessment for read access',
+verdict:'Hardest on the list. Testing works in an hour, but caps you at 100 users with 7-day sign-ins. Reading email needs restricted scopes, which means Google verification plus an annual third-party security assessment. The cheapest fix is often to ask for less.',
+steps:[
+{t:'Turn on 2-step verification for your Google account',d:'Our agent was stopped before the console loaded: "Google Cloud access blocked". Google has enforced 2-step verification since 13 May 2025. Only you can set this up, and it can take a few minutes to apply.',w:'you',e:'tested'},
+{t:'Create a Google Cloud project, enable the Gmail API, configure Google Auth Platform (consent screen) as External',d:'Starts in Testing: only listed test users (max 100) can sign in, and their authorization expires after 7 days.',w:'agent',e:'docs'},
+{t:'Pick the narrowest scope that works',d:'Sending only (gmail.send) is a sensitive scope. Reading or modifying mail (gmail.readonly, gmail.modify, mail.google.com) is restricted, and that triggers the security assessment.',w:'both',e:'docs'},
+{t:'Verify your domain and brand',d:'Homepage, privacy policy and authorized domains must be on a domain you own. Brand verification takes minutes if automated, otherwise 2–3 business days.',w:'you',e:'docs'},
+{t:'Submit scopes for verification with a justification and demo video',d:'Explain each scope and why a narrower one won\'t do. The video must show the consent screen with your client ID in the address bar, then show how you use the data.',w:'both',e:'docs'},
+{t:'For restricted scopes: pass a CASA security assessment',d:'Required if restricted data is stored on or passes through your servers. Done by a Google-approved third-party assessor, repeated every year. You receive a Letter of Validation.',w:'you',e:'docs'}],
+reqs:['2-step verification on the Google account (the console is blocked without it)','Owned, verified domain','Privacy policy meeting Google\'s Limited Use rules','Scope justification and YouTube demo video','For restricted scopes: CASA assessment by an approved assessor (paid; cost varies)'],
+gotchas:[
+{t:'Testing mode signs your users out every 7 days and caps you at 100. It is not a soft launch.',e:'docs'},
+{t:'Google estimates 3–5 business days (docs) or about 10 business days (FAQ) for sensitive scopes, and about 6 weeks with a security assessment. Forum reports show longer waits, with sensitive-scope reviews open for months.',e:'community'},
+{t:'An AI agent reading inbox content on your servers almost certainly needs restricted scopes and CASA, even for a small user base.',e:'docs'},
+{t:'Google Workspace admins can block any third-party app, so a verified app can still be blocked at a company.',e:'docs'},
+{t:'CASA assessor fees are not published by Google and vary by tier and assessor.',e:'estimate'}],
+blockers:[
+{p:'"This app isn\'t verified" warning scares users',f:'Expected until scope verification passes. Keep the pilot to listed test users.'},
+{p:'Rejected: "insufficient justification" or wrong scope',f:'Drop to a narrower scope, rewrite the justification per feature, and re-record the video showing exactly that feature.'},
+{p:'Users signed out every week',f:'You are still in Testing. Publish to production (verification needed for sensitive scopes).'}],
+agent:['Set up the project, APIs and consent screen','Audit your code for every scope it requests and suggest narrower ones','Draft scope justifications and a demo video script'],
+you:['Turn on 2-step verification','Verify the domain in Search Console','Record the demo video','Contract and pay a CASA assessor, fix findings','Respond to Google\'s review emails'],
+sources:[['Manage app audience: testing limits (Google)','https://support.google.com/cloud/answer/15549945'],['Production readiness overview (Google)','https://developers.google.com/identity/protocols/oauth2/production-readiness/overview'],['Sensitive scope verification (Google)','https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification'],['Restricted scope verification (Google)','https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification'],['Brand verification (Google)','https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification'],['Verification FAQ with timelines (Google)','https://support.google.com/cloud/answer/13463817'],['Security assessment / CASA (Google)','https://support.google.com/cloud/answer/13465431'],['Sensitive scope review open for months (Google Dev Forum)','https://discuss.google.dev/t/oauth-verification-gmail-send-under-review-since-early-september-2026-no-trust-safety-email-received-and-a-question-about-adding-a-scope/409025']]}
+];
+
+const TAKE={
+github:'If you\'re shipping your first integration, start here. It\'s the one where nothing surprises you, and the real choice is OAuth app vs GitHub App, not paperwork.',
+notion:'Easy, with two traps: a permanent choice at creation, and agents that "can\'t see" pages users never picked. I\'d put the page-picker point in onboarding copy, not just docs.',
+slack:'This is the one I\'d flag hardest. Setup is easy, but the 2025 rate-limit change means an agent that reads history is effectively blocked until you\'re in the Marketplace. That makes it a business decision, not just a setup task.',
+hubspot:'The 25-install cap is the kind of thing teams find out at customer 26. I\'d put a counter on the dashboard from day one.',
+zoom:'Zoom is hard because of the waiting, not the build. If I were planning a launch, I\'d treat Zoom review as a critical-path item, starting before the integration is finished.',
+gmail:'Most teams over-ask here. If your agent only sends email, gmail.send keeps you out of the restricted tier and the annual audit. That one scope decision can save you two months.'};
+
+/* what the agent needs → timeline (calendar days until any customer can connect) */
+const PATHS={
+github:[{id:'any',label:'Any access',lo:0,hi:1,conf:'high',review:'None',why:'No review for OAuth apps. Seen on the live form.'}],
+notion:[{id:'any',label:'Any access',lo:0,hi:1,conf:'high',review:'None (Marketplace listing optional)',why:'Notion docs: authorization works as soon as credentials and a redirect URI exist.'}],
+slack:[{id:'act',label:'Post & act',lo:0,hi:2,conf:'high',review:'None (unlisted distribution)',why:'Activate public distribution yourself. No review needed.'},
+       {id:'read',label:'Read history',lo:28,hi:70,conf:'low',review:'Slack Marketplace review',why:'Unlisted apps get 1 request a minute and 15 messages per call for history. Marketplace review time isn\'t published.'}],
+hubspot:[{id:'small',label:'Up to 25 customers',lo:0,hi:2,conf:'high',review:'None (unlisted, 25-install cap)',why:'An unlisted app can be installed in 25 accounts before listing.'},
+         {id:'scale',label:'More than 25',lo:30,hi:90,conf:'low',review:'Marketplace listing',why:'Listing needs active installs in unaffiliated accounts first. Timing comes from community posts.'}],
+zoom:[{id:'any',label:'Any access',lo:14,hi:60,conf:'low',review:'Zoom Marketplace review (even unlisted)',why:'Other accounts can\'t authorize before review. Wait times aren\'t published; forums show several weeks.'}],
+gmail:[{id:'signin',label:'Sign-in only',lo:0,hi:5,conf:'high',review:'Brand verification',why:'No Gmail access, just Google sign-in. Brand check takes minutes, or 2–3 business days if manual.'},
+       {id:'send',label:'Send email',lo:7,hi:28,conf:'medium',review:'Sensitive scope verification',why:'Google says 3–5 business days in its docs and about 10 in its FAQ. Forum reports show longer.'},
+       {id:'read',label:'Read or manage mail',lo:42,hi:90,conf:'medium',review:'Restricted scopes + annual CASA audit',why:'Google\'s FAQ says about 6 weeks with a security assessment, plus time to book an assessor.'}]};
+const DEFPATH={slack:'act',hubspot:'small',gmail:'send'};
+const MANAGED={
+github:{url:'https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app',adv:'Switching to your own app is cheap here (about 15 minutes, no review). Do it early if you want your name on the consent screen.'},
+notion:{url:'https://docs.composio.dev/toolkits/notion',adv:'Cheap to own as well. The main reason to switch is your name on the consent screen. Remember that the installation scope is permanent.'},
+slack:{url:'https://docs.composio.dev/tools/managed-auth',adv:'Composio has two managed Slack apps. The approved Standard app has higher rate limits but doesn\'t receive message triggers. The Legacy app gets every trigger but lower limits. Choose your own app if you need message triggers plus your own name.'},
+hubspot:{url:'https://docs.composio.dev/toolkits/hubspot',adv:'Launch on managed auth and build your own app in parallel, so the 25-install cap never touches a real customer.'},
+zoom:{url:'https://docs.composio.dev/toolkits/zoom',adv:'Launch on managed auth, submit your own app for review on day one, and switch when it\'s approved.'},
+gmail:{url:'https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app',adv:'The biggest win of the six. Launch on managed auth today, start Google verification now, and move over once approved.'}};
+const CHANGES={
+github:[['Dec 2026','The live form allows up to 10 redirect URIs. The docs still say one.']],
+notion:[['Dec 2026','The setup page moved to app.notion.com Developer tools, with a new token-expiry setting.']],
+slack:[['29 May 2025','New unlisted apps limited to 1 request a minute on message history.'],['3 Mar 2026','The same limits applied to existing installs.']],
+hubspot:[['22 Sep 2025','Apps on platform 2025.2 capped at 25 installs until listed.']],
+gmail:[['13 May 2025','Google Cloud started requiring 2-step verification to use the console.']]};
+const RECENT={slack:1,hubspot:1,gmail:1};
+
+/* storage: one viewer's conveniences */
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const prog=LS.get('oaa-progress-v1',{});
+let plan=new Map(Object.entries(LS.get('oaa-plan-v2',null)||{gmail:'send',slack:'act'}));
+let isExample=!LS.get('oaa-plan-v2',null);
+const savePlan=()=>{isExample=false;LS.set('oaa-plan-v2',Object.fromEntries(plan))};
+
+const GEN={};
+const all=()=>[...LIB,...Object.values(GEN)];
+const find=id=>all().find(g=>g.id===id);
+const paths=g=>PATHS[g.id]||g.paths||[{id:'any',label:'Any access',lo:0,hi:30,conf:'low',review:g.review||'Unknown',why:'No estimate available.'}];
+const pathOf=(g,pid)=>{const P=paths(g);return P.find(p=>p.id===pid)||P.find(p=>p.id===DEFPATH[g.id])||P[0]};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const addDays=(n)=>{const x=today();x.setDate(x.getDate()+Math.ceil(n));return x};
+const fmtD=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'short'});
+const fmtDY=d=>d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+function rng(lo,hi){
+  if(hi<=1)return'Same day';
+  const u=hi<14?[1,'days']:hi<75?[7,'weeks']:[30,'months'];
+  const a=Math.round(lo/u[0]),b=Math.max(1,Math.round(hi/u[0]));
+  return lo<=1?`Same day to ${b} ${u[1]}`:`${a===b?b:a+'–'+b} ${u[1]}`;
+}
+const tDate=()=>{const v=$('target').value;if(!v)return null;const[y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
+const left=()=>{const t=tDate();return t?Math.round((t-today())/864e5):null};
+const stat=p=>{const L=left();if(L==null)return null;if(L>=p.hi+1)return['ok','On track'];if(L>=p.lo+1)return['risk','At risk'];return['late','Won\'t make it']};
+const diffBar=d=>`<span class="diff">${[1,2,3,4,5].map(i=>`<i style="${i<=d?'background:'+DCOL[d]:''}"></i>`).join('')}<span style="margin-left:6px">${DLAB[d]}</span></span>`;
+
+/* planner */
+function drawChips(){
+  $('chips').innerHTML=all().map(g=>`<button type="button" class="chip" data-chip="${esc(g.id)}" aria-pressed="${plan.has(g.id)}"><span class="dot" style="background:${DCOL[g.difficulty]||'var(--d3)'}"></span>${esc(g.name.replace(' (Gmail)',''))}</button>`).join('')+'<button type="button" class="chip" data-other style="border-style:dashed;color:var(--blue)">+ Any other app</button>';
+  $('needs').innerHTML=[...plan.keys()].map(find).filter(g=>g&&paths(g).length>1).map(g=>`<div class="need"><span>What does your agent need from ${esc(g.name.replace(' (Gmail)',' (Gmail)'))}?</span><div class="seg" role="group">${paths(g).map(p=>`<button type="button" data-path="${esc(g.id)}|${esc(p.id)}" aria-pressed="${pathOf(g,plan.get(g.id)).id===p.id}">${esc(p.label)}</button>`).join('')}</div></div>`).join('');
+}
+function items(){return[...plan.entries()].map(([id,pid])=>{const g=find(id);return g?{g,p:pathOf(g,pid)}:null}).filter(Boolean).sort((a,b)=>b.p.hi-a.p.hi)}
+function drawResult(){
+  const it=items(),R=$('result'),L=left();
+  if(!it.length){R.innerHTML='<p class="verdictH">Pick an app to see your timeline</p><p class="verdictS">Tap any app on the left. Your timeline updates as you go.</p>';return}
+  const crit=it[0],maxLo=Math.max(...it.map(x=>x.p.lo)),maxHi=crit.p.hi;
+  const lowest=it.some(x=>x.p.conf==='low')?'low':it.some(x=>x.p.conf==='medium')?'medium':'high';
+  const late=it.filter(x=>stat(x.p)?.[0]==='late'),risk=it.filter(x=>stat(x.p)?.[0]==='risk');
+  let H,S;
+  if(maxHi<=1){H='Your users can connect this week';S='Nothing here needs provider review. Register the apps and ship.'}
+  else if(L==null){H=`Likely ready ${fmtD(addDays(maxLo))} – ${fmtDY(addDays(maxHi))}`;S=`${crit.g.name} (${crit.p.label.toLowerCase()}) sets the pace · ${CONF[lowest].toLowerCase()}`}
+  else if(L<0){H='That date is in the past';S='Pick a future launch date.'}
+  else if(!late.length&&!risk.length){H=`Yes, ${fmtDY(tDate())} works`;S=`Every app fits inside its range. ${crit.g.name} takes longest, so start it first.`}
+  else{H=`${late.length+risk.length} of ${it.length} at risk for ${fmtD(tDate())}`;S='You can still launch on time. Here\'s how.'}
+  const max=Math.max(14,maxHi,L&&L>0?L:0)*1.1;
+  const recs=[];
+  if(maxHi>2)recs.push(`<b>Start ${esc(crit.g.name)} today.</b> The wait (${esc(rng(crit.p.lo,crit.p.hi))}) can run while you build.`);
+  const atRisk=[...late,...risk];
+  if(atRisk.length)recs.push(`<b>Launch ${esc(atRisk.map(x=>x.g.name).join(', '))} on Composio's managed app</b>, then move to your own app when approval lands.${atRisk.some(x=>x.g.id==='slack'&&x.p.id==='read')?' For Slack, check which managed app fits: the approved one has no message triggers.':''}`);
+  else if(L==null&&maxHi>14)recs.push(`<b>Don't want to wait?</b> Every app here has a Composio-managed app you can launch on today.`);
+  const lows=it.filter(x=>x.p.conf==='low'&&x.p.hi>2);
+  if(lows.length)recs.push(`<b>Add buffer for ${esc(lows.map(x=>x.g.name).join(', '))}.</b> Those ranges come from forum reports, not published times.`);
+  const human=it.reduce((n,x)=>n+(x.g.steps||[]).filter(s=>s.w==='you').length,0);
+  if(human)recs.push(`<b>${human} steps need a person</b> (sign-ins, legal pages, review replies). Give each app an owner.`);
+  R.innerHTML=`<p class="verdictH">${esc(H)}</p><p class="verdictS">${esc(S)}</p>${isExample?'<p class="example">Example plan. Change the apps to make it yours.</p>':''}
+  <div class="tl" id="tl">${it.map(x=>{const s=stat(x.p),c=DCOL[x.g.difficulty]||'var(--d3)';return `<div class="tlrow"><button class="nm" data-open="${esc(x.g.id)}">${esc(x.g.name.replace(' (Gmail)',''))}<small>${esc(x.p.label)}</small></button><div class="track"><div class="band pre" data-l="0" data-w="${x.p.lo/max*100}" style="background:${c}"></div><div class="band" data-l="${x.p.lo/max*100}" data-w="${Math.max(2.5,(x.p.hi-x.p.lo)/max*100)}" style="background:${c}"></div></div></div><div class="tlab"><span>${esc(rng(x.p.lo,x.p.hi))}</span><span class="conf ${x.p.conf}">${esc(x.p.conf)}</span>${s?`<span class="st ${s[0]}">${esc(s[1])}</span>`:''}</div>`}).join('')}
+  ${L!=null&&L>=0?`<div class="target" id="tgt" data-l="Launch" style="left:calc(8.5em + 10px)"></div>`:''}</div>
+  <ul class="recs">${recs.slice(0,3).map((r,i)=>`<li style="animation-delay:${.08*i+.2}s">${r}</li>`).join('')}</ul>
+  <div class="racts"><button type="button" id="copyLink">Copy link to this plan</button><button type="button" id="copySum">Copy summary</button></div>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    R.querySelectorAll('.band').forEach(b=>{b.style.left=b.dataset.l+'%';b.style.width=b.dataset.w+'%'});
+    const t=$('tgt');if(t){const tr=R.querySelector('.track');if(tr){const off=tr.offsetLeft;t.style.left=`calc(${off}px + ${(L/max)*tr.clientWidth}px)`;t.style.top=R.querySelector('.tlrow').offsetTop+'px'}}
+  }));
+  $('copyLink').onclick=()=>copy(planLink(),$('copyLink'),'Copy link to this plan');
+  $('copySum').onclick=()=>copy(`${H}\n${S}\n\n${it.map(x=>`- ${x.g.name} (${x.p.label}): ${rng(x.p.lo,x.p.hi)}, ${x.p.conf} confidence. Review: ${x.p.review}`).join('\n')}\n\n${[...R.querySelectorAll('.recs li')].map(l=>'- '+l.innerText).join('\n')}\n\n${planLink()}`,$('copySum'),'Copy summary');
+}
+function planLink(){
+  const toks=[...plan.entries()].filter(([id])=>PATHS[id]).flatMap(([id,pid])=>[id,pathOf(find(id),pid).id]);
+  const v=$('target').value;if(v)toks.push('d'+v.replace(/-/g,''));
+  return BASE+(toks.length?'#p-'+toks.join('-'):'');
+}
+function readLink(){
+  const h=location.hash.slice(1);if(!h.startsWith('p-'))return false;
+  const t=h.slice(2).split('-'),m=new Map();let d='';
+  for(let i=0;i<t.length;i++){if(/^d\d{8}$/.test(t[i])){d=t[i].slice(1,5)+'-'+t[i].slice(5,7)+'-'+t[i].slice(7)}else if(PATHS[t[i]]){m.set(t[i],t[i+1]);i++}}
+  if(m.size){plan=m;savePlan()}if(d)$('target').value=d;return true;
+}
+function refresh(){drawChips();drawResult();drawCards()}
+function togglePlan(id){plan.has(id)?plan.delete(id):plan.set(id,DEFPATH[id]||paths(find(id))[0].id);savePlan();refresh();if(cur===id)renderGuide(find(id))}
+
+/* cards */
+function drawCards(){
+  const card=g=>{const P=paths(g),lo=Math.min(...P.map(p=>p.lo)),hi=Math.max(...P.map(p=>p.hi));return `<button class="card" data-open="${esc(g.id)}">${diffBar(g.difficulty)}<h3>${esc(g.name)}</h3><span class="meta">${esc(rng(lo,hi))}${P.length>1?' depending on access':''}</span><span class="meta">${g.generated?'Agent-written · not yet reviewed':'Checked 22 Dec 2026'}</span>${RECENT[g.id]?'<span class="badge">Rules changed recently</span>':''}</button>`};
+  $('cards').innerHTML=LIB.map(card).join('');
+  const gl=Object.values(GEN).sort((a,b)=>(b.created||0)-(a.created||0));
+  $('genCards').innerHTML=gl.length?gl.map(card).join(''):'<p class="empty">None yet. Type any app into the planner and the agent will research it.</p>';
+}
+
+/* drawer */
+let cur=null,lastFocus=null;
+const tag=(c,t)=>`<span class="tag ${esc(c)}">${esc(t)}</span>`;
+function renderGuide(g){
+  cur=g.id;const d=Math.max(1,Math.min(5,+g.difficulty||3)),P=paths(g),pid=plan.get(g.id)||g._view||DEFPATH[g.id]||P[0].id,p=pathOf(g,pid),s=stat(p),M=MANAGED[g.id];
+  $('dCrumb').textContent=g.generated?'Agent-written guide':'Guide · checked 22 Dec 2026';
+  $('dPlan').textContent=plan.has(g.id)?'✓ In your plan':'+ Add to plan';
+  $('dBody').innerHTML=`
+  ${g.generated?`<div class="gen-note">Written by the live agent from a web search on ${esc(new Date(g.created||Date.now()).toLocaleDateString())}. Not yet reviewed by a person, so check the sources before relying on it.</div>`:''}
+  ${diffBar(d)}<h2 id="gTitle" style="margin-top:8px">${esc(g.name)}</h2><p class="meta">${esc(RUBRIC[d-1])}</p>
+  ${P.length>1?`<div class="dsec" style="margin:16px 0 0"><span class="meta">What does your agent need?</span><div class="seg" style="margin-top:6px">${P.map(x=>`<button type="button" data-gpath="${esc(x.id)}" aria-pressed="${x.id===p.id}">${esc(x.label)}</button>`).join('')}</div></div>`:''}
+  <div class="ans"><div class="hl"><b>${esc(rng(p.lo,p.hi))}</b><span>until any customer can connect</span></div>
+    ${s?`<div><b><span class="st ${s[0]}" style="font-size:16px">${esc(s[1])}</span></b><span>for ${esc(fmtD(tDate()))}</span></div>`:`<div><b>${esc(fmtD(addDays(p.hi)))}</b><span>safe date if you start today</span></div>`}
+    <div><b style="font-size:16px">${esc(p.review)}</b><span><span class="conf ${p.conf}">${esc(CONF[p.conf])}</span></span></div></div>
+  <p class="note" style="margin-top:-8px">${esc(p.why)}</p>
+  <p class="vd">${esc(g.verdict)}</p>
+  ${TAKE[g.id]?`<p class="take"><b>My take: </b>${esc(TAKE[g.id])}</p>`:''}
+  <div class="dsec"><div class="managed"><span class="yes">✓ Fastest path: ${M?'launch on Composio\'s managed app today':'check for a Composio-managed app'}</span>
+    <p>Move to your own app later, when you need your name on the consent screen, custom scopes or your own rate limits.</p>
+    <p><b>For ${esc(g.name)}:</b> ${esc(M?M.adv:'Look for "Composio-managed OAuth available" on the toolkit page. If it\'s there, launch on it and register your own app in parallel.')}</p>
+    <p class="note"><a href="${esc(M?M.url:'https://docs.composio.dev/toolkits')}" target="_blank" rel="noopener">Composio docs</a> · existing connections stay on the old config when you switch</p></div></div>
+  <div class="dsec"><h3>Checklist</h3><div class="prog"><div class="pbar"><i id="pfill"></i></div><span id="ptxt"></span></div>
+    <ol class="steps">${(g.steps||[]).map((x,i)=>`<li><input type="checkbox" data-step="${i}" aria-label="Mark step ${i+1} done"><div><b>${esc(x.t)}</b><p>${esc(x.d)}</p><div class="tags">${tag(x.w,WLAB[x.w]||x.w)}${tag(x.e,ELAB[x.e]||x.e)}</div></div></li>`).join('')}</ol></div>
+  <div class="dsec"><h3>Let the agent draft it</h3><p class="note" style="margin:-4px 0 10px">The paperwork reviewers ask for, drafted for ${esc(g.name)}. Always review before you submit.</p>
+    <div class="acts"><button type="button" data-act="scopes">Scope justifications</button><button type="button" data-act="policy">Privacy policy section</button><button type="button" data-act="video">Demo video script</button><button type="button" data-act="reply">Reply to a rejection</button></div>
+    <div class="out" id="actOut"></div><div class="outbar" id="actBar"><button type="button" id="actCopy" style="min-height:36px;font-size:13px">Copy draft</button><span>Draft written by AI. Check every claim against your real app.</span></div></div>
+  <div class="dsec"><div class="split"><div class="box"><h4 style="color:#0e7a7e">Agent can do</h4><ul>${(g.agent||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="box"><h4 style="color:#b02d1b">You must do</h4><ul>${(g.you||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>
+  <div class="dsec"><h3>Catches</h3>${(g.gotchas||[]).map(x=>`<div class="gotcha"><p>${esc(x.t)}</p>${tag(x.e,ELAB[x.e]||x.e)}</div>`).join('')}</div>
+  <details class="more"><summary>You'll need (${(g.reqs||[]).length})</summary><div class="in"><ul>${(g.reqs||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>
+  <details class="more"><summary>If you get stuck (${(g.blockers||[]).length})</summary><div class="in">${(g.blockers||[]).map(x=>`<div class="block"><b>${esc(x.p)}</b>${esc(x.f)}</div>`).join('')}</div></details>
+  ${CHANGES[g.id]?`<details class="more"><summary>Recent rule changes (${CHANGES[g.id].length})</summary><div class="in"><ul class="changes">${CHANGES[g.id].map(([t,x])=>`<li><time>${esc(t)}</time>${esc(x)}</li>`).join('')}</ul></div></details>`:''}
+  <details class="more"><summary>Sources (${(g.sources||[]).length})</summary><div class="in"><ol>${(g.sources||[]).map(([t,u])=>safeUrl(u)?`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`:`<li>${esc(t)}</li>`).join('')}</ol></div></details>
+  <div class="dsec"><h3>Been through it? Help the next developer</h3>
+    <form class="fb" id="fbForm"><label for="fbTime">Approval really took<select id="fbTime"><option value="">Choose…</option><option>No review needed</option><option>Under a week</option><option>1–4 weeks</option><option>1–3 months</option><option>Longer</option><option>Still waiting</option></select></label><label for="fbNote">What surprised you? (optional)<input id="fbNote" maxlength="280"></label><button type="submit">Send</button></form>
+    <p class="note" id="fbMsg">Real timelines replace our estimates over time. Leave out anything private.</p></div>`;
+  wireGuide(g,p);
+}
+function wireGuide(g,p){
+  const done=new Set(prog[g.id]||[]),n=(g.steps||[]).length,boxes=[...$('dBody').querySelectorAll('[data-step]')];
+  const upd=()=>{const k=done.size,nx=(g.steps||[]).find((_,i)=>!done.has(i));$('pfill').style.width=(n?k/n*100:0)+'%';$('ptxt').textContent=k===n&&n?`All ${n} done. Nice work.`:`${k} of ${n} · Next: ${nx?nx.t:''}`;boxes.forEach(b=>b.closest('li').classList.toggle('done',done.has(+b.dataset.step)))};
+  boxes.forEach(b=>{b.checked=done.has(+b.dataset.step);b.onchange=()=>{b.checked?done.add(+b.dataset.step):done.delete(+b.dataset.step);prog[g.id]=[...done];LS.set('oaa-progress-v1',prog);upd()}});upd();
+  $('dBody').querySelectorAll('[data-gpath]').forEach(b=>b.onclick=()=>{if(plan.has(g.id)){plan.set(g.id,b.dataset.gpath);savePlan();refresh()}else g._view=b.dataset.gpath;renderGuide(g)});
+  $('dBody').querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>draft(g,p,b.dataset.act,b));
+  $('fbForm').onsubmit=async e=>{e.preventDefault();const v=$('fbTime').value,m=$('fbMsg');if(!v){m.textContent='Pick how long it took first.';return}if(!db){m.textContent='Open this page on claude.ai while signed in to send a report.';return}
+    try{await db.collection('reports').doc(g.id+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)).set({app:g.id,need:p.id,took:v,note:$('fbNote').value.slice(0,280),created:Date.now()});m.textContent='Thanks, that goes straight into improving this guide.';$('fbForm').reset()}catch{m.textContent='Couldn\'t send it. You may only have view access to this page.'}};
+}
+function openG(id){const g=find(id);if(!g)return;lastFocus=document.activeElement;renderGuide(g);$('drawer').classList.add('on');$('drawer').setAttribute('aria-hidden','false');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('drawer').scrollTop=0;history.replaceState(null,'','#'+id);setTimeout(()=>$('dClose').focus(),60)}
+function closeG(){$('drawer').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');$('scrim').classList.remove('on');document.body.style.overflow='';cur=null;if(location.hash&&!location.hash.startsWith('#p-'))history.replaceState(null,'',location.pathname+location.search);lastFocus?.focus?.()}
+$('dClose').onclick=closeG;$('scrim').onclick=closeG;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeG()});
+$('dPlan').onclick=()=>cur&&togglePlan(cur);
+$('dCopy').onclick=()=>{const g=find(cur);g&&copy(toMd(g),$('dCopy'),'Copy as Markdown')};
+function toMd(g){const p=pathOf(g,plan.get(g.id)||g._view);return[`# ${g.name}: OAuth app setup guide`,'',`**Difficulty:** ${DLAB[g.difficulty]}: ${RUBRIC[g.difficulty-1]}`,`**For "${p.label}":** ${rng(p.lo,p.hi)} until any customer can connect (${CONF[p.conf].toLowerCase()}). Review: ${p.review}`,'',g.verdict,'','## Fastest path',MANAGED[g.id]?.adv||'Check for a Composio-managed app first.','','## Checklist',...(g.steps||[]).map((x,i)=>`${i+1}. **${x.t}**: ${x.d} _(${WLAB[x.w]}; ${ELAB[x.e]})_`),'','## Catches',...(g.gotchas||[]).map(x=>`- ${x.t}`),'','## If you get stuck',...(g.blockers||[]).map(x=>`- **${x.p}**: ${x.f}`),'','## Sources',...(g.sources||[]).map(([t,u])=>`- [${t}](${u})`),'',`${BASE}#${g.id}`].join('\n')}
+async function copy(t,b,l){try{await navigator.clipboard.writeText(t);b.textContent='Copied ✓'}catch{b.textContent='Copy blocked'}setTimeout(()=>b.textContent=l,1800)}
+
+/* agent drafting */
+let sample=null,db=null,busy=false,ctl=null;
+const ACT={scopes:'Write a scope justification for each OAuth scope this app would likely request for this use case. For each: the scope, what feature uses it, and why a narrower scope is not enough. Keep each to 2-3 sentences.',
+policy:'Write the section of a privacy policy that this provider\'s reviewers check: what data is accessed, how it is used, stored, shared and deleted, and how users revoke access. Mention the provider\'s user-data policy requirements where relevant. Plain language, headed sections.',
+video:'Write a shot-by-shot script for the demo video this provider\'s reviewers ask for: show the consent screen (with client ID in the address bar where required), then each scope being used in the product. Number the shots and keep it under 3 minutes.',
+reply:'Write a short, professional reply to a reviewer who rejected this app for "insufficient justification of requested scopes". Acknowledge, explain the changes made (narrower scopes, clearer video), and ask for re-review. Leave [brackets] for details the developer must fill in.'};
+async function draft(g,p,k,btn){
+  const out=$('actOut'),bar=$('actBar');out.classList.add('on');bar.classList.remove('on');
+  if(!sample){out.textContent='Drafting works when this page is opened on claude.ai while signed in.';return}
+  if(ctl)ctl.abort();ctl=new AbortController();out.textContent='Thinking…';
+  const req=`You help developers get OAuth apps approved. Provider: ${g.name}. What the developer's AI agent needs: ${p.label} (review: ${p.review}). Context: ${g.verdict} Requirements: ${(g.reqs||[]).join('; ')}.
+Task: ${ACT[k]}
+Write for a small startup building an AI agent product named [Your app]. Use [brackets] for anything you don't know. Plain text, no markdown tables.`;
+  try{const r=await sample(req,{signal:ctl.signal,onText:({text})=>{out.textContent=text}});out.textContent=r.text;bar.classList.add('on');$('actCopy').onclick=()=>copy(r.text,$('actCopy'),'Copy draft')}
+  catch(e){if(e?.name!=='AbortError')out.textContent=e?.code==='rate_limited'?'Too many requests. Try again in a minute.':e?.code==='not_granted'?'Allow Claude to run on this page, then try again.':'Couldn\'t write the draft. Try again.'}
+}
+
+/* live research */
+const slug=s=>'g-'+String(s).toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
+function clean(r,name){
+  const S=v=>typeof v==='string'?v.slice(0,600):'',A=v=>Array.isArray(v)?v.slice(0,12):[],W=v=>['agent','you','both'].includes(v)?v:'both',E=v=>['docs','community','estimate'].includes(v)?v:'estimate',C=v=>['high','medium','low'].includes(v)?v:'low',N=v=>{v=+v;return v>=0&&v<1000?v:null};
+  const P=A(r.useCases).slice(0,3).map((u,i)=>{const lo=N(u.lowDays)??0,hi=Math.max(lo,N(u.highDays)??30);return{id:'u'+i,label:S(u.label).slice(0,28)||'Any access',lo,hi,conf:C(u.confidence),review:S(u.review)||'Unknown',why:S(u.why)}});
+  return{id:slug(r.name||name),generated:true,created:Date.now(),name:S(r.name)||name,difficulty:Math.max(1,Math.min(5,Math.round(+r.difficulty)||3)),verdict:S(r.verdict),review:P[0]?.review||'',paths:P.length?P:null,
+  steps:A(r.steps).map(x=>({t:S(x.title),d:S(x.detail),w:W(x.who),e:E(x.evidence)})),reqs:A(r.requirements).map(S),gotchas:A(r.gotchas).map(x=>({t:S(x.text),e:E(x.evidence)})),
+  blockers:A(r.blockers).map(x=>({p:S(x.problem),f:S(x.fix)})),agent:A(r.agentCanDo).map(S),you:A(r.youMustDo).map(S),sources:A(r.sources).map(x=>[S(x.title)||S(x.url),S(x.url)]).filter(x=>safeUrl(x[1]))};
+}
+function prompt(app){return `You are an integrations researcher. Today is ${new Date().toDateString()}.
+A developer building an AI agent wants users to connect "${app}" via OAuth. Research how to create an OAuth app with this provider and get it approved so any customer can connect (multi-tenant). Use the provider's official developer docs, changelogs and developer forums; prefer recent sources.
+Return ONLY JSON:
+{"name","difficulty": 1-5 (1 register and go; 2 easy with an irreversible choice; 3 review or install caps to scale; 4 review before any other customer; 5 multi-stage verification or paid audit),
+"verdict": 2-3 plain sentences: how hard, and what decides the timeline,
+"useCases": 1-3 items {"label": max 3 words e.g. "Read data","Write data","Any access","lowDays": number,"highDays": number (calendar days until any customer can connect),"confidence": "high"|"medium"|"low","review": short phrase,"why": one sentence} — split only when needed access changes the review,
+"steps": 4-6 {"title","detail","who":"agent"|"you"|"both","evidence":"docs"|"community"|"estimate"},
+"requirements": 3-6 strings,"gotchas": 2-5 {"text","evidence"},"blockers": 2-3 {"problem","fix"},"agentCanDo": 2-4 strings,"youMustDo": 2-4 strings,"sources": 2-8 {"title","url"} real https URLs.}
+"docs" only if an official source states it; confidence "high" only if the provider publishes it. If OAuth isn't supported or you found little, say so plainly. Never invent URLs.`}
+async function research(app){
+  if(busy)return;busy=true;const st=$('status'),t0=Date.now(),msgs=['Finding the developer docs','Reading the review rules','Checking forums for real wait times','Writing the guide'];
+  const tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);st.textContent=`Researching ${app} · ${msgs[Math.min(3,Math.floor(s/18))]}… ${s}s`},700);
+  try{let web=false;try{web=!!(await sample.limits())?.webSearch}catch{}
+    const g=clean(await sample.json(prompt(app),{webSearch:web,modelTier:'complex'})||{},app);
+    if(!web)g.verdict='(Written without web search.) '+g.verdict;
+    GEN[g.id]=g;plan.set(g.id,paths(g)[0].id);savePlan();refresh();st.textContent=`Added ${g.name}. Tap its name to open the guide.`;
+    if(db){try{await db.collection('guides').doc(g.id).set(g)}catch{}}
+  }catch(e){st.textContent=e?.code==='rate_limited'?'Too many requests. Try again in a minute.':e?.code==='not_granted'?'Allow Claude to run on this page, then try again.':'Couldn\'t research that one. Try the app\'s website.'}
+  finally{clearInterval(tick);busy=false}
+}
+$('otherForm').onsubmit=e=>{e.preventDefault();const v=$('other').value.trim();if(!v)return;const q=v.toLowerCase(),g=all().find(x=>x.name.toLowerCase().includes(q)||x.id===q);
+  if(g){if(!plan.has(g.id))togglePlan(g.id);$('status').textContent=`${g.name} is in your plan.`}else if(!sample){$('status').textContent='Researching new apps works when this page is opened on claude.ai while signed in.'}else research(v);$('other').value=''};
+
+/* events */
+document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-chip]');if(c){togglePlan(c.dataset.chip);return}
+  if(e.target.closest('[data-other]')){$('otherForm').classList.toggle('on');$('other').focus();return}
+  const p=e.target.closest('[data-path]');if(p){const[id,pid]=p.dataset.path.split('|');plan.set(id,pid);savePlan();refresh();return}
+  const o=e.target.closest('[data-open]');if(o){openG(o.dataset.open);return}
+  const pl=e.target.closest('[data-plus]');if(pl){const d=addDays(+pl.dataset.plus);$('target').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;LS.set('oaa-target-v1',$('target').value);drawResult();if(cur)renderGuide(find(cur))}
+});
+$('target').addEventListener('input',()=>{LS.set('oaa-target-v1',$('target').value);drawResult();if(cur)renderGuide(find(cur))});
+addEventListener('resize',()=>{clearTimeout(window.__rt);window.__rt=setTimeout(drawResult,150)});
+
+/* reveal on scroll */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2500);
+
+/* start */
+$('rubric').innerHTML=RUBRIC.map((r,i)=>`<li>${diffBar(i+1)}<span>${esc(r)}</span></li>`).join('');
+$('target').value=LS.get('oaa-target-v1','')||'';
+readLink();refresh();
+{const h=location.hash.slice(1);if(h&&!h.startsWith('p-')&&find(h))openG(h)}
+(async()=>{
+  const c=window.claude;if(!c){$('genCards').innerHTML='<p class="empty">Agent-researched guides appear when this page is opened on claude.ai.</p>';return}
+  c.use('sample').then(s=>{sample=s});
+  db=await c.use('db');
+  if(!db){$('genCards').innerHTML='<p class="empty">Sign in on claude.ai to see guides others have researched.</p>';return}
+  const tm=setTimeout(drawCards,10000);
+  db.collection('guides').onSnapshot(snap=>{clearTimeout(tm);snap.docs.forEach(d=>{const v=d.data();if(v&&v.id)GEN[v.id]={...v,generated:true}});refresh();const h=location.hash.slice(1);if(h&&!cur&&find(h)&&!h.startsWith('p-'))openG(h)},()=>{clearTimeout(tm);$('genCards').innerHTML='<p class="empty">Couldn\'t load saved guides.</p>'});
+})();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

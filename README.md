@@ -1,0 +1,95 @@
+# OAuth Approval Atlas
+
+**How long until your users can connect?**
+
+Some providers approve your OAuth app in minutes. Others take months and a paid security audit. OAuth Approval Atlas tells a developer building an AI agent which one they're dealing with, before they promise a launch date.
+
+Built by Manan Ranka for the Composio APM Integrations take-home.
+
+- **Live app:** https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ
+- **Product memo:** https://claude.ai/artifact/PeYXEfBxQCbtx3gEQgKxpR
+
+---
+
+## The problem
+
+Before an AI agent can act in a user's Gmail, Slack or HubSpot, the developer usually has to register an OAuth app with that provider and sometimes get it reviewed. Every provider has different rules, and the docs rarely say how long it will take or what will block you. Teams find out late, usually right before a launch.
+
+The docs mostly exist. What's missing is the **shape of the journey**: which step makes you wait three weeks, which one quietly caps you at 25 customers, and which one turns "add Gmail" into an annual security audit.
+
+## What it does
+
+| Feature | What the developer gets |
+|---|---|
+| **Launch planner** (first screen) | Pick your apps, say what your agent needs from each, set a launch date. You get a timeline with ranges and confidence levels, on track / at risk / won't make it, and what to do about it. |
+| **Branch on what the agent needs** | Gmail: sign-in only, send email, or read mail. Slack: post and act, or read history. HubSpot: up to 25 customers, or more. Each choice changes the review path and the timeline. |
+| **Fastest path first** | Every guide starts with "Do you need your own OAuth app yet?" All six apps have a Composio-managed app, so you can launch today while your own approval runs in parallel. |
+| **Guides with checklists** | Steps you can tick off, each tagged with who does it (agent or you) and where the claim comes from. |
+| **Let the agent draft it** | One click drafts the paperwork reviewers ask for: scope justifications, a privacy policy section, a demo video script, or a reply to a rejection. |
+| **Live research** | Type any app outside the library and an agent researches it on the web and writes a guide in the same format. |
+| **Shareable plans** | "Copy link to this plan" reopens the same apps, choices and date. |
+| **Feedback loop** | Developers report how long approval really took, so real data replaces estimates over time. |
+
+## The library
+
+| App | Difficulty | Until any customer can connect | Confidence |
+|---|---|---|---|
+| GitHub | Easy | Same day | High |
+| Notion | Easy | Same day | High |
+| Slack | Medium | Same day (post and act) to 4–10 weeks (read history) | High / Low |
+| HubSpot | Medium | Same day (up to 25 customers) to 1–3 months (more) | High / Low |
+| Zoom | Hard | 2–9 weeks | Low |
+| Google (Gmail) | Very hard | Same day (sign-in) to 1–3 months (read mail) | High / Medium |
+
+The six were chosen for range, from no review at all to a paid annual audit, so the format is tested against every kind of approval path.
+
+## How we know what we know
+
+Every claim carries one of four labels:
+
+- **Seen on live form:** an agent opened the provider's real setup page and saw it.
+- **Official docs:** stated in the provider's documentation or changelog.
+- **Community reports:** developer forums. Real, but anecdotal.
+- **Estimate:** our judgment where nothing official exists.
+
+Every timeline carries a confidence level (high, medium or low), and every guide shows when it was last checked and whether the provider changed its rules recently.
+
+### What the agent actually tried (22 Dec 2026)
+
+An agent opened each provider's "create an app" page in a real browser and stopped before creating anything, because registering credentials is a step a person should approve.
+
+| App | Got to | What it found |
+|---|---|---|
+| GitHub | The form | The form allows up to 10 redirect URIs. GitHub's OAuth app docs still say one. |
+| Notion | The form | Setup has moved to app.notion.com Developer tools, with a new token-expiry setting. |
+| Google | Blocked | The Cloud console is locked until the account has 2-step verification. |
+| Slack, Zoom, HubSpot | Sign-in | Each needs a provider account first. |
+
+Two of six attempts found something the documentation got wrong or left out.
+
+## How it's built
+
+- **One self-contained page** (`index.html`): HTML, CSS and plain JavaScript, with no build step and no framework.
+- **Guide data** lives inline in the page as a JavaScript array (`LIB`), plus maps for timelines by use case (`PATHS`), Composio-managed status (`MANAGED`) and recent rule changes (`CHANGES`).
+- **Hosted as a Claude artifact.** The page uses the artifact runtime for three features:
+  - `sample` (with web search) powers live research and the drafting buttons
+  - `db` stores agent-researched guides and approval-time reports so every viewer sees them
+  - everything else (planner, guides, checklist, share links) works in any browser
+- Plans and checklist progress are saved in the viewer's own browser.
+
+### Run it locally
+
+Open `index.html` in a browser. The planner, guides and checklists all work. Live research and drafting need the page to be opened on claude.ai.
+
+## What's next
+
+1. **Week 1:** sandbox accounts per provider, so the agent can run each setup end to end and record every screen.
+2. **Week 2:** agent-draft the 100 most-connected toolkits, with a person reviewing the 20 hardest first.
+3. **Week 3:** monthly re-checks that flag rule changes before customers hit them.
+4. **Week 4:** replace estimates with medians from real reports.
+
+**North star:** % of planned integrations that go live inside the range the tool predicted.
+
+---
+
+Manan Ranka · [LinkedIn](https://www.linkedin.com/in/mananranka/)
