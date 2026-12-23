@@ -140,7 +140,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   <h2 class="rv">Why OAuth approval <em>stalls launches</em></h2>
   <p class="sub rv">The setup takes an hour. What hurts is what nobody tells you until you're already late.</p>
   <div class="dcards rv">
-    <div class="dcard"><i style="background:var(--d5)"></i><b>Hidden review queues</b><p>Google, Zoom and Slack's Marketplace review your app before strangers can use it. None of them publish how long it takes.</p></div>
+    <div class="dcard"><i style="background:var(--d5)"></i><b>Hidden review queues</b><p>Each provider gates differently. Google verifies apps that ask for sensitive data, and restricted data adds a yearly security assessment. Zoom reviews an app before other accounts can install it. Slack reviews Marketplace listings, and unlisted apps face tight rate limits. None publish how long it takes.</p></div>
     <div class="dcard"><i style="background:var(--d4)"></i><b>Limits you find at customer 26</b><p>HubSpot stops unlisted apps at 25 installs. Slack throttles unlisted apps that read history. Both are easy to miss.</p></div>
     <div class="dcard"><i style="background:var(--d3)"></i><b>Rules that change quietly</b><p>Five of the six providers changed their setup or rules since 2025. Old tutorials still describe the old ones.</p></div>
   </div>
@@ -172,7 +172,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
     <div><b>Scopes</b><p>The permissions you ask for. Asking for more usually means more review.</p></div>
     <div><b>Redirect URI</b><p>Where users land after clicking Allow. It must match your registration exactly.</p></div>
     <div><b>Review</b><p>The provider checking your app before strangers can use it. Usually where the weeks go.</p></div>
-    <div><b>Managed app</b><p>An app Composio already registered and got approved. Launch on it today, and switch to your own later.</p></div>
+    <div><b>Managed app</b><p>An OAuth app Composio registers and maintains for you. Whether the provider has approved it, and which scopes, triggers and rate limits it has, depends on the app. Often you can launch on it today and switch to your own later.</p></div>
   </div>
 </div></section>
 
@@ -213,7 +213,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   <h3 class="rv" style="font-size:21px;margin:34px 0 6px">What the agent actually tried (22 Dec 2026)</h3>
   <p class="sub rv">It opened each provider's "create an app" page in my browser and stopped before creating anything, because registering credentials is a step a person should approve.</p>
   <div class="scroll rv"><table class="log"><thead><tr><th>App</th><th>Got to</th><th>What it found</th></tr></thead><tbody>
-    <tr><td><b>GitHub</b></td><td class="ok">The form</td><td>The form allows up to 10 redirect URIs with wildcards. GitHub's OAuth app docs still say one. The guide is corrected.</td></tr>
+    <tr><td><b>GitHub</b></td><td class="ok">The form</td><td>The form allows up to 10 redirect URIs, with optional wildcards. This matches GitHub's current OAuth app docs. An earlier note here said the docs allowed one; that came from mixing up OAuth apps and GitHub Apps, and is corrected.</td></tr>
     <tr><td><b>Notion</b></td><td class="ok">The form</td><td>It's moved to app.notion.com Developer tools. You choose API token or OAuth, the workspace is permanent, and there's a new token-expiry setting.</td></tr>
     <tr><td><b>Google</b></td><td class="stop">Blocked</td><td>The console is locked until the account has 2-step verification. No guide we read mentions this.</td></tr>
     <tr><td><b>Slack</b></td><td class="stop">Sign-in</td><td>You need a Slack account in a workspace.</td></tr>
@@ -586,7 +586,7 @@ steps:[
 reqs:['A GitHub account (personal or org admin)','An HTTPS callback URL for production','Nothing else: no domain verification or review'],
 gotchas:[
 {t:'Organizations can block your app. If an org has OAuth app access restrictions turned on, its members can authorize you but you cannot see org data until an org owner approves the app.',e:'docs'},
-{t:'GitHub\'s OAuth app docs say an OAuth app can\'t have multiple callback URLs, but the live form now allows up to 10. Trust the form, but confirm with a test login before you rely on it.',e:'tested'},
+{t:'An OAuth app can have up to 10 callback URLs, so one app can cover local, staging and production. The live form and GitHub\'s OAuth app docs agree. Don\'t confuse OAuth apps with GitHub Apps: they are different products with different setup pages.',e:'tested'},
 {t:'GitHub Marketplace listing is optional and only needed if you want to sell through GitHub. It has its own review.',e:'estimate'}],
 blockers:[
 {p:'"The redirect_uri MUST match the registered callback URL"',f:'Check the protocol, host and trailing slash. They must match exactly.'},
@@ -734,12 +734,12 @@ const DEFPATH={slack:'act',hubspot:'small',gmail:'send'};
 const MANAGED={
 github:{url:'https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app',adv:'Switching to your own app is cheap here (about 15 minutes, no review). Do it early if you want your name on the consent screen.'},
 notion:{url:'https://docs.composio.dev/toolkits/notion',adv:'Cheap to own as well. The main reason to switch is your name on the consent screen. Remember that the installation scope is permanent.'},
-slack:{url:'https://docs.composio.dev/tools/managed-auth',adv:'Composio has two managed Slack apps. The approved Standard app has higher rate limits but doesn\'t receive message triggers. The Legacy app gets every trigger but lower limits. Choose your own app if you need message triggers plus your own name.'},
+slack:{url:'https://docs.composio.dev/toolkits/managed-auth',adv:'Composio has two managed Slack apps. Standard is approved by Slack and has higher rate limits, but doesn\'t receive four message triggers (new channel, direct and bot messages). Legacy isn\'t approved by Slack: it gets every trigger, with lower limits. Use Standard unless your agent reacts to new messages. Register your own app if you need message triggers at higher volume, your own name, or scopes neither app requests.'},
 hubspot:{url:'https://docs.composio.dev/toolkits/hubspot',adv:'Launch on managed auth and build your own app in parallel, so the 25-install cap never touches a real customer.'},
 zoom:{url:'https://docs.composio.dev/toolkits/zoom',adv:'Launch on managed auth, submit your own app for review on day one, and switch when it\'s approved.'},
 gmail:{url:'https://docs.composio.dev/docs/authentication/custom-app-vs-managed-app',adv:'The biggest win of the six. Launch on managed auth today, start Google verification now, and move over once approved.'}};
 const CHANGES={
-github:[['Dec 2026','The live form allows up to 10 redirect URIs. The docs still say one.']],
+github:[['Dec 2026','Live form checked: up to 10 redirect URIs, optional wildcards, Device Flow and expiring-token switches. Matches the docs.']],
 notion:[['Dec 2026','The setup page moved to app.notion.com Developer tools, with a new token-expiry setting.']],
 slack:[['29 May 2025','New unlisted apps limited to 1 request a minute on message history.'],['3 Mar 2026','The same limits applied to existing installs.']],
 hubspot:[['22 Sep 2025','Apps on platform 2025.2 capped at 25 installs until listed.']],
@@ -866,7 +866,7 @@ function renderGuide(g){
   <p class="vd">${esc(g.verdict)}</p>
   ${TAKE[g.id]?`<p class="take"><b>My take: </b>${esc(TAKE[g.id])}</p>`:''}
   <div class="dsec"><div class="managed"><span class="yes">✓ Fastest path: ${M?'launch on Composio\'s managed app today':'check for a Composio-managed app'}</span>
-    <div class="which"><div><h4>Use Composio's managed app if</h4><ul><li>you want users connecting this week</li><li>Composio's name on the consent screen is fine</li><li>standard scopes cover what your agent does</li></ul></div><div><h4>Register your own app if</h4><ul><li>you need your brand on the consent screen</li><li>you need custom scopes or your own rate limits</li><li>an enterprise customer requires it end to end</li></ul></div></div>
+    <div class="which"><div><h4>Use Composio's managed app if</h4><ul><li>you want users connecting this week</li><li>Composio's name on the consent screen is fine</li><li>its scopes and triggers cover what your agent does</li><li>a shared rate limit is fine for your volume</li></ul></div><div><h4>Register your own app if</h4><ul><li>you need your brand on the consent screen</li><li>you need custom scopes or your own rate limits</li><li>an enterprise customer requires it end to end</li></ul></div></div>
     <p><b>For ${esc(g.name)}:</b> ${esc(M?M.adv:'Look for "Composio-managed OAuth available" on the toolkit page. If it\'s there, launch on it and register your own app in parallel.')}</p>
     <p class="note"><a href="${esc(M?M.url:'https://docs.composio.dev/toolkits')}" target="_blank" rel="noopener">Composio docs</a> · existing connections stay on the old config when you switch</p></div></div>
   <div class="dsec"><h3>Checklist</h3><div class="prog"><div class="pbar"><i id="pfill"></i></div><span id="ptxt"></span></div>

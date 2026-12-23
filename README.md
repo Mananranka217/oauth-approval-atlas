@@ -61,7 +61,7 @@ An agent opened each provider's "create an app" page in a real browser and stopp
 
 | App | Got to | What it found |
 |---|---|---|
-| GitHub | The form | The form allows up to 10 redirect URIs. GitHub's OAuth app docs still say one. |
+| GitHub | The form | The form allows up to 10 redirect URIs, matching GitHub's current OAuth app docs. An earlier note said the docs allowed one; that mixed up OAuth apps with GitHub Apps and is corrected. |
 | Notion | The form | Setup has moved to app.notion.com Developer tools, with a new token-expiry setting. |
 | Google | Blocked | The Cloud console is locked until the account has 2-step verification. |
 | Slack, Zoom, HubSpot | Sign-in | Each needs a provider account first. |
@@ -128,6 +128,8 @@ Open `index.html` in a browser. It runs in static mode, the same as GitHub Pages
 4. **Week 4:** replace estimates with medians from real reports.
 
 **North star:** % of planned integrations that go live inside the range the tool predicted.
+
+**Paired with precision:** the median width of predicted ranges. A tool that predicts "1–6 months" for everything would score well on coverage alone, so ranges should get narrower over time without coverage dropping.
 
 ---
 
