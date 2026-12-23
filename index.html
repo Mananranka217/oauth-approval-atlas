@@ -792,6 +792,7 @@ function drawChips(){
   $('needs').innerHTML=[...plan.keys()].map(find).filter(g=>g&&paths(g).length>1).map(g=>`<div class="need"><span>What does your agent need from ${esc(sn(g))}?</span><div class="seg" role="group">${paths(g).map(p=>`<button type="button" data-path="${esc(g.id)}|${esc(p.id)}" aria-pressed="${pathOf(g,plan.get(g.id)).id===p.id}">${esc(p.label)}</button>`).join('')}</div></div>`).join('');
 }
 function items(){return[...plan.entries()].map(([id,pid])=>{const g=find(id);return g?{g,p:pathOf(g,pid)}:null}).filter(Boolean).sort((a,b)=>b.p.hi-a.p.hi)}
+const plab=l=>String(l).replace(/\s*\(([^)]*)\)/g,', $1').replace(/^[A-Z](?![A-Z])/,c=>c.toLowerCase());
 function drawResult(){
   const it=items(),R=$('result'),L=left();
   if(!it.length){R.innerHTML='<p class="verdictH">Pick an app to see your timeline</p><p class="verdictS">Tap any app on the left. Your timeline updates as you go.</p>';return}
@@ -800,7 +801,7 @@ function drawResult(){
   const late=it.filter(x=>stat(x.p)?.[0]==='late'),risk=it.filter(x=>stat(x.p)?.[0]==='risk');
   let H,S;
   if(maxHi<=1){H='Your users can connect this week';S='Nothing here needs provider review. Register the apps and ship.'}
-  else if(L==null){H=`Likely ready ${fmtD(addDays(maxLo))} – ${fmtDY(addDays(maxHi))}`;S=`${sn(crit.g)} (${crit.p.label.toLowerCase()}) sets the pace · ${CONF[lowest].toLowerCase()}`}
+  else if(L==null){H=`Likely ready ${fmtD(addDays(maxLo))} – ${fmtDY(addDays(maxHi))}`;S=`${sn(crit.g)} (${plab(crit.p.label)}) sets the pace · ${CONF[lowest].toLowerCase()}`}
   else if(L<0){H='That date is in the past';S='Pick a future launch date.'}
   else if(!late.length&&!risk.length){H=`Yes, ${fmtDY(tDate())} works`;S=`Every app fits inside its range. ${sn(crit.g)} takes longest, so start it first.`}
   else{H=`${late.length+risk.length} of ${it.length} at risk for ${fmtD(tDate())}`;S='You can still launch on time. Here\'s how.'}
