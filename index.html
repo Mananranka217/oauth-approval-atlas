@@ -507,7 +507,16 @@ const GEN={};
 const all=()=>[...LIB,...Object.values(GEN)];
 const find=id=>all().find(g=>g.id===id);
 const sn=g=>g.id==='gmail'?'Gmail':g.name;
-const paths=g=>PATHS[g.id]||g.paths||[{id:'any',label:'Any access',lo:0,hi:30,conf:'low',review:g.review||'Unknown',why:'No estimate available.'}];
+function legacyPath(g){
+  const t=String(g.timeProd||''),U={day:1,week:7,month:30},m=t.match(/(\d+)\s*[-–]\s*(\d+)\s*(day|week|month)/i),o=t.match(/(\d+)\s*(day|week|month)/i);
+  let lo=0,hi=30;
+  if(/same day|no review/i.test(t)&&!m){lo=0;hi=1}
+  else if(m){const u=U[m[3].toLowerCase()];lo=+m[1]*u;hi=+m[2]*u}
+  else if(o){const u=U[o[2].toLowerCase()];hi=+o[1]*u;lo=Math.round(hi/2)}
+  else if(typeof g.prodDays==='number'){hi=g.prodDays;lo=Math.round(hi/2)}
+  return[{id:'any',label:'Any access',lo,hi,conf:'low',review:g.review||'Unknown',why:t?`From the agent's estimate: ${t}.`:'No estimate available.'}];
+}
+const paths=g=>PATHS[g.id]||g.paths||legacyPath(g);
 const pathOf=(g,pid)=>{const P=paths(g);return P.find(p=>p.id===pid)||P.find(p=>p.id===DEFPATH[g.id])||P[0]};
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const addDays=(n)=>{const x=today();x.setDate(x.getDate()+Math.ceil(n));return x};
@@ -683,7 +692,7 @@ async function research(app){
   try{let web=false;try{web=!!(await sample.limits())?.webSearch}catch{}
     const g=clean(await sample.json(prompt(app),{webSearch:web,modelTier:'complex'})||{},app);
     if(!web)g.verdict='(Written without web search.) '+g.verdict;
-    GEN[g.id]=g;plan.set(g.id,paths(g)[0].id);savePlan();refresh();st.textContent=`Added ${g.name}. Tap its name to open the guide.`;
+    clearInterval(tick);GEN[g.id]=g;plan.set(g.id,paths(g)[0].id);savePlan();refresh();st.textContent=`Added ${g.name}. Tap its name to open the guide.`;
     if(db){try{await db.collection('guides').doc(g.id).set(g)}catch{}}
   }catch(e){st.textContent=e?.code==='rate_limited'?'Too many requests. Try again in a minute.':e?.code==='not_granted'?'Allow Claude to run on this page, then try again.':'Couldn\'t research that one. Try the app\'s website.'}
   finally{clearInterval(tick);busy=false}
