@@ -80,11 +80,14 @@ Two of six attempts found something the documentation got wrong or left out.
 
 ### Run the AI agent on GitHub Pages with your own key
 
-On the GitHub Pages version, live research and the drafting buttons can run with your own Anthropic API key:
+On the GitHub Pages version, live research and the drafting buttons can run with your own Anthropic API key. Setup takes about two minutes:
 
-1. Click **"Add your Anthropic API key"** (shown under "+ Any other app", or in any guide's "Let the agent draft it" section).
-2. Paste a key from [console.anthropic.com](https://console.anthropic.com/) and click **Use this key**. The page checks it with one tiny request.
-3. Tick **Remember on this device** to keep it in this browser's local storage; otherwise it lasts until the tab closes.
+1. In the planner, click **"Turn on · 2 min"** (or "Add your Anthropic API key" anywhere it appears).
+2. **Get a key:** the window links straight to the Anthropic Console. Click *Create key* and copy it. New accounts need a few dollars of credit.
+3. **Paste it:** the key is checked the moment you paste it. If something's wrong, the message says what to fix.
+4. **Try it:** one click on "Research Pipedrive" or "Draft for Gmail" shows the agent working.
+
+Tick **Remember on this device** to keep the key in this browser; otherwise it's forgotten when the tab closes. "Forget my key" removes it at any time.
 
 How it works: the page calls `https://api.anthropic.com/v1/messages` straight from your browser (using Anthropic's browser-access header) with the `web_search` tool turned on for research. The key never goes to this site or to GitHub. Requests use your API credits, so use a key you can revoke, ideally a separate one with a spending limit. Guides you research this way are saved in your browser only.
 

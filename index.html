@@ -112,6 +112,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
       <div class="chips" id="chips"></div>
       <form class="other" id="otherForm"><label for="other" style="position:absolute;left:-9999px">Another app</label><input id="other" placeholder="e.g. Salesforce or linear.app" autocomplete="off"><button type="submit">Research it</button></form>
       <div class="status" id="status" role="status"></div>
+      <div class="agentoff" id="agentOff" hidden><span><b>AI agent is off.</b> Turn it on to research any app and draft review paperwork here.</span><button type="button" data-byok>Turn on · 2 min</button></div>
       <p class="keyon" id="keyState" hidden>AI agent on · using your API key · <button type="button" class="linkbtn" data-byok style="font-family:inherit;text-transform:inherit">change</button></p>
       <div class="needs" id="needs"></div>
       <div class="datebox"><p class="step">Launch date <span style="font-weight:500">(optional)</span></p>
@@ -488,6 +489,25 @@ details.more{border-radius:10px}
 .linkbtn{all:unset;cursor:pointer;color:var(--blue);text-decoration:underline;font:inherit}
 .linkbtn:focus-visible{outline:3px solid var(--blue)}
 .keyon{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#1f7a4f;margin-top:8px}
+.vh{position:absolute!important;left:-9999px}
+.kbox{position:relative;max-width:560px;max-height:calc(100vh - 32px);overflow:auto}
+.kx{position:absolute;top:10px;right:10px;width:40px;min-height:40px;padding:0;font-size:20px;border-radius:0}
+.ksteps{list-style:none;padding:0;margin:14px 0;counter-reset:k}
+.ksteps li{counter-increment:k;position:relative;padding:14px 0 14px 44px;border-top:1px solid var(--line)}
+.ksteps li::before{content:counter(k);position:absolute;left:0;top:14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:13px;background:#f2f2f2;color:var(--ink)}
+.ksteps li.done::before{content:"✓";background:#2fa36b;color:#fff}
+.ksteps li.now::before{background:#0007cd;color:#fff}
+.ksteps b{display:block;font-weight:500;font-size:17px}
+.ksteps span{display:block;color:var(--dim);font-size:14.5px;margin:2px 0 10px}
+.kbtn{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;background:#0f0f0f;color:#fff;text-decoration:none;font-family:var(--mono);text-transform:uppercase;font-size:12.5px;letter-spacing:.04em}
+.krow{display:flex;gap:6px}.krow input{flex:1;min-height:46px;border:1px solid var(--line);border-radius:4px;padding:0 12px;font-size:16px;font-family:var(--mono)}
+.kmini{min-height:46px;border-radius:4px;font-size:13px;padding:0 12px}
+.kmsg{font-size:14px;margin:6px 0 0;min-height:1.3em}.kmsg.ok{color:#1f7a4f}.kmsg.bad{color:#b02d1b}
+.kacts button:disabled{opacity:.4;cursor:not-allowed}
+.agentoff{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border:1px dashed #0007cd66;border-radius:8px;background:#0007cd08;font-size:14.5px}
+.agentoff b{font-weight:500}
+.agentoff[hidden]{display:none}
+.agentoff button{min-height:38px;font-family:var(--mono);text-transform:uppercase;font-size:12px;letter-spacing:.04em;background:#0007cd;color:#fff;border-color:#0007cd;border-radius:0}
 /* footer */
 .foot{background:#0f0f0f;color:#9a9a9a;text-align:center;font-size:14px;padding:36px 20px;line-height:1.9}
 .foot a{color:#fff}
@@ -495,14 +515,20 @@ details.more{border-radius:10px}
 @media(max-width:600px){.hero>.wrap,.sec>.wrap,.memo>.wrap{padding:40px 16px}}
 </style>
 <div class="kmodal" id="kmodal" hidden role="dialog" aria-modal="true" aria-labelledby="kTitle"><div class="kbox">
-  <h3 id="kTitle">Run the AI agent with your own API key</h3>
-  <p>Live research and the drafting buttons need Claude. Paste an Anthropic API key and this page calls the Anthropic API directly from your browser.</p>
-  <label for="apiKey">Anthropic API key</label>
-  <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
-  <label class="rem" for="kRemember"><input type="checkbox" id="kRemember"> Remember on this device</label>
-  <p class="note">Your key is sent only to api.anthropic.com, never to this site or to GitHub. Requests use your API credits: researching one app runs several web searches, drafting runs one short request. Use a key you can revoke, ideally a separate one with a spending limit.</p>
-  <div class="kacts"><button id="kSave" type="button">Use this key</button><button id="kForget" type="button">Forget key</button><button id="kClose" type="button">Close</button></div>
-  <p class="note" id="kMsg" role="status"></p>
+  <button class="kx" id="kClose" type="button" aria-label="Close">×</button>
+  <h3 id="kTitle">Turn on the AI agent</h3>
+  <p>It takes about two minutes. You need an Anthropic API key, which this page uses to call Claude from your browser.</p>
+  <ol class="ksteps">
+    <li id="kStep1"><b>Get a key</b><span>Sign in to the Anthropic Console, click <i>Create key</i>, then copy it. New accounts need a few dollars of credit.</span>
+      <a class="kbtn" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Open Anthropic Console ↗</a></li>
+    <li id="kStep2"><b>Paste it here</b><span>We check it the moment you paste.</span>
+      <div class="krow"><label for="apiKey" class="vh">Anthropic API key</label><input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…"><button type="button" id="kShow" class="kmini">Show</button></div>
+      <label class="rem" for="kRemember"><input type="checkbox" id="kRemember"> Remember on this device</label>
+      <p class="kmsg" id="kMsg" role="status"></p></li>
+    <li id="kStep3"><b>Try it</b><span>Pick one to see the agent work.</span>
+      <div class="kacts"><button type="button" id="kTryResearch" disabled>Research Pipedrive</button><button type="button" id="kTryDraft" disabled>Draft for Gmail</button></div></li>
+  </ol>
+  <p class="note">Your key goes only to api.anthropic.com, never to this site or GitHub. Requests use your API credits: researching an app runs several web searches, drafting runs one short request. Use a key you can revoke. <button type="button" id="kForget" class="linkbtn">Forget my key</button></p>
 </div></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="gTitle" aria-hidden="true">
@@ -948,23 +974,33 @@ setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in
 function setupKey(){
   let k='';try{k=sessionStorage.getItem('oaa-key')||localStorage.getItem('oaa-key')||''}catch{}
   if(k)sample=anthropicClient(k);
-  const M=$('kmodal'),msg=$('kMsg');
-  const open=()=>{if(!STATIC)return;M.hidden=false;msg.textContent=sample?'A key is in use on this page.':'';$('apiKey').value='';$('apiKey').focus()};
+  const M=$('kmodal'),msg=$('kMsg'),inp=$('apiKey');
+  const say=(t,c)=>{msg.textContent=t;msg.className='kmsg'+(c?' '+c:'')};
+  const steps=()=>{const on=!!sample;$('kStep1').className=on?'done':(inp.value?'done':'now');$('kStep2').className=on?'done':(inp.value?'now':'');$('kStep3').className=on?'now':'';$('kTryResearch').disabled=$('kTryDraft').disabled=!on;$('agentOff').hidden=on;$('keyState').hidden=!on};
+  const open=()=>{if(!STATIC)return;M.hidden=false;inp.value='';say(sample?'A key is already on for this page. Paste a new one to replace it.':'', sample?'ok':'');steps();setTimeout(()=>(sample?$('kTryResearch'):inp).focus(),50)};
   const close=()=>{M.hidden=true};
   document.addEventListener('click',e=>{if(e.target.closest('[data-byok]')){e.preventDefault();open()}});
   $('kClose').onclick=close;M.addEventListener('click',e=>{if(e.target===M)close()});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden){e.stopImmediatePropagation();close()}},true);
-  $('kForget').onclick=()=>{try{sessionStorage.removeItem('oaa-key');localStorage.removeItem('oaa-key')}catch{}sample=null;msg.textContent='Key forgotten.';$('keyState').hidden=true;if(cur)renderGuide(find(cur))};
-  $('kSave').onclick=async()=>{
-    const v=$('apiKey').value.trim();
-    if(!/^sk-ant-/.test(v)){msg.textContent='That doesn\'t look like an Anthropic API key (they start with sk-ant-).';return}
-    msg.textContent='Checking the key…';$('kSave').disabled=true;
+  $('kShow').onclick=()=>{const t=inp.type==='password';inp.type=t?'text':'password';$('kShow').textContent=t?'Hide':'Show'};
+  let busy=false;
+  const check=async()=>{
+    const v=inp.value.trim().replace(/^["']|["']$/g,'');if(!v||busy)return;
+    if(!/^sk-ant-/.test(v)){say('That doesn\'t look like an Anthropic key. Keys start with sk-ant-. Make sure you copied the whole thing.','bad');return}
+    busy=true;say('Checking your key…');
     try{await anthropicClient(v)('Reply with OK.',{max:5});
-      try{(($('kRemember').checked)?localStorage:sessionStorage).setItem('oaa-key',v);($('kRemember').checked?sessionStorage:localStorage).removeItem('oaa-key')}catch{}
-      sample=anthropicClient(v);$('apiKey').value='';msg.textContent='Key works. Live research and drafting are on.';$('keyState').hidden=false;if(cur)renderGuide(find(cur));setTimeout(close,900)}
-    catch(e){msg.textContent=e.code==='bad_key'?'Anthropic rejected that key.':e.code==='network'?'Couldn\'t reach the Anthropic API.':'Check failed: '+(e.detail||e.message)}
-    finally{$('kSave').disabled=false}};
-  $('keyState').hidden=!sample;
+      try{const keep=$('kRemember').checked;(keep?localStorage:sessionStorage).setItem('oaa-key',v);(keep?sessionStorage:localStorage).removeItem('oaa-key')}catch{}
+      sample=anthropicClient(v);inp.value='';say('It works. The AI agent is on.','ok');steps();if(cur)renderGuide(find(cur));$('kTryResearch').focus()}
+    catch(e){say(e.code==='bad_key'?'Anthropic didn\'t accept that key. Check you copied all of it; a brand-new key can take a minute to work.':e.code==='network'?'Couldn\'t reach Anthropic. Check your internet connection, then paste again.':/credit|billing|balance/i.test(e.detail||'')?'Your Anthropic account needs credit. Add some in the Console under Billing, then paste again.':'Something went wrong: '+(e.detail||e.message)+'. Try again in a moment.','bad')}
+    finally{busy=false}};
+  inp.addEventListener('paste',()=>setTimeout(check,30));
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
+  inp.addEventListener('input',()=>{if(!inp.value)say('');steps()});
+  $('kRemember').addEventListener('change',()=>{if(!sample)return;try{const k2=sessionStorage.getItem('oaa-key')||localStorage.getItem('oaa-key');if(k2){const keep=$('kRemember').checked;(keep?localStorage:sessionStorage).setItem('oaa-key',k2);(keep?sessionStorage:localStorage).removeItem('oaa-key')}}catch{}});
+  $('kTryResearch').onclick=()=>{close();if(find('g-pipedrive')){openG('g-pipedrive');return}$('plan').scrollIntoView();$('otherForm').classList.add('on');$('other').value='Pipedrive';research('Pipedrive');$('other').value=''};
+  $('kTryDraft').onclick=()=>{close();openG('gmail');setTimeout(()=>{const b=$('dBody').querySelector('[data-act="scopes"]');if(b){b.scrollIntoView({block:'center'});b.click()}},450)};
+  $('kForget').onclick=()=>{try{sessionStorage.removeItem('oaa-key');localStorage.removeItem('oaa-key')}catch{}sample=null;say('Key forgotten. The AI agent is off.');steps();if(cur)renderGuide(find(cur))};
+  steps();
 }
 /* start */
 {const links=[...document.querySelectorAll('.nav a[href^="#"]')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
