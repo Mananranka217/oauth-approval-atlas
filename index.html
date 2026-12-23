@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OAuth Approval Atlas</title>
-<meta name="claude:search" content="A light, interactive planner and guide library for getting OAuth apps approved with providers like GitHub, Notion, Slack, HubSpot, Zoom and Google. Pick the apps your AI agent needs and what it must do with each, set a launch date, and see an animated timeline with ranges and confidence levels. Guides open in a side panel with a checklist, agent drafting tools and sources. An agent researches apps outside the library live.">
+<meta name="claude:search" content="An interactive planner and guide library for getting OAuth apps approved with providers like GitHub, Notion, Slack, HubSpot, Zoom and Google. Pick the apps your AI agent needs and what it must do with each, set a launch date, and see an animated timeline with ranges and confidence levels. Guides open in a side panel with a checklist, agent drafting tools and sources. An agent researches apps outside the library live. Near-black hero with blue highlight, monospace labels and square buttons over a white framed column.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{color-scheme:light;--bg:#fff;--soft:#f5f6fa;--ink:#12162e;--dim:#5b6180;--line:#e5e7f0;--d1:#14a3a8;--d2:#2fa36b;--d3:#e0b000;--d4:#ef7d2d;--d5:#e0412a;--blue:#3b4fd8;--ease:cubic-bezier(.2,.8,.2,1)}
@@ -94,9 +94,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .empty{color:var(--dim)}
 .example{font-size:13px;color:var(--dim);margin:-8px 0 12px}
 </style>
-<section class="hero" id="start"><div class="wrap">
-  <h1>How long until your users can <em>connect</em>?</h1>
-  <p class="lede">Some providers approve you in minutes. Others take months. Find out before you promise a date.</p>
+<section class="herodark" id="start"><div class="art l" aria-hidden="true"></div><div class="art r" aria-hidden="true"></div><div class="wrap">
+  <p class="kick">For teams building AI agents</p>
+  <h1>How long until your users can <em>connect?</em></h1>
+  <p class="lede">Some providers approve your OAuth app in minutes. Others take months and a paid audit. Find out before you promise a date.</p>
+  <div class="ctas"><a class="btnw" href="#plan">Plan my launch</a><a class="btno" href="#guides">Browse guides</a></div>
+</div></section>
+<section class="hero" id="plan"><div class="wrap">
   <div class="planner">
     <div class="pick rv">
       <p class="step"><b>1</b>Apps your agent connects to</p>
@@ -301,7 +305,94 @@ details.more .in{padding:0 14px 12px}
 .note{font-size:13px;color:var(--dim);margin-top:6px}
 .gen-note{background:#e0b00018;border-radius:12px;padding:10px 14px;font-size:14px;margin-bottom:14px}
 </style>
-<footer style="padding:26px 0;text-align:center;color:var(--dim);font-size:14px">Built by Manan Ranka for the Composio APM Integrations take-home · <a href="https://www.linkedin.com/in/mananranka/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Mananranka217/oauth-approval-atlas" target="_blank" rel="noopener">GitHub</a> · Checked 22 Dec 2026</footer>
+<footer class="foot">Built by Manan Ranka for the Composio APM Integrations take-home · <a href="https://www.linkedin.com/in/mananranka/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Mananranka217/oauth-approval-atlas" target="_blank" rel="noopener">GitHub</a> · Checked 22 Dec 2026<br><span class="aff">Independent take-home project. Not affiliated with or endorsed by Composio.</span></footer>
+<style>
+/* Theme: dark-hero, mono-label, square-button style */
+:root{--bg:#fff;--soft:#f5f5f5;--ink:#0f0f0f;--dim:#5e5e5e;--line:rgba(0,0,0,.08);--blue:#0007cd;--mono:"Geist Mono",ui-monospace,monospace}
+body{font-family:"Geist",system-ui,sans-serif;background:#f6f6f6}
+h1,h2,h3,h4,.verdictH,.memo .big,.star b,.dcard b,.ans b,.basics b,.panel h3,.need span{font-family:"Geist",system-ui,sans-serif}
+h1,h2,.verdictH,.memo .big{font-weight:400;letter-spacing:-.025em}
+h3,h4,.dcard b,.basics b,.star b{font-weight:500;letter-spacing:-.01em}
+button{border-radius:2px;font-family:"Geist",system-ui,sans-serif}
+.wrap{max-width:1240px}
+/* top bar */
+.top{background:#0f0f0f;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand{color:#fff;font-weight:500;font-family:"Geist"}
+.nav a{font-family:var(--mono);text-transform:uppercase;font-size:13px;color:#cfcfcf;letter-spacing:.02em}
+.nav a:hover{background:#ffffff14;color:#fff}
+#liveNav{background:#fff;color:#0f0f0f!important;border-radius:0;margin-left:6px}
+/* dark hero */
+.herodark{background:#0f0f0f;color:#fff;text-align:center;position:relative;overflow:hidden;padding:92px 0 84px}
+.herodark .wrap{position:relative;z-index:1}
+.herodark .kick{font-family:var(--mono);text-transform:uppercase;font-size:13px;letter-spacing:.06em;color:#9a9a9a;margin:0 0 18px}
+.herodark h1{font-size:clamp(40px,6.2vw,68px);font-weight:400;letter-spacing:-.03em;line-height:1.05;max-width:15ch;margin:0 auto}
+.herodark h1 em{font-style:normal;background:var(--blue);color:#fff;padding:0 .14em;-webkit-text-fill-color:#fff;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.herodark .lede{color:#ffffffb3;font-size:18px;max-width:52ch;margin:20px auto 32px}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btnw,.btno{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;font-family:var(--mono);text-transform:uppercase;font-size:14px;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s}
+.btnw{background:#fff;color:#0f0f0f}.btnw:hover{background:#dcdcdc}
+.btno{border:1px solid #ffffff4d;color:#fff}.btno:hover{background:#ffffff14}
+.art{position:absolute;top:0;bottom:0;width:30%;pointer-events:none;opacity:.85;
+ background:repeating-linear-gradient(90deg,#14a3a8 0 3px,transparent 3px 9px),linear-gradient(180deg,transparent 8%,#0007cd 30%,#14a3a8 52%,#0007cd 74%,transparent 92%);
+ background-blend-mode:multiply;background-size:9px 100%,100% 220%;animation:drift 14s linear infinite}
+.art.l{left:0;-webkit-mask:linear-gradient(90deg,#000 0,transparent 100%);mask:linear-gradient(90deg,#000 0,transparent 100%)}
+.art.r{right:0;-webkit-mask:linear-gradient(270deg,#000 0,transparent 100%);mask:linear-gradient(270deg,#000 0,transparent 100%);animation-direction:reverse}
+@keyframes drift{to{background-position:0 0,0 220%}}
+@media(max-width:700px){.art{width:22%;opacity:.5}.herodark{padding:64px 0 56px}}
+/* framed white column, like a page within a page */
+.hero,.sec,.memo{background:transparent;border:0;padding:0}
+.hero>.wrap,.sec>.wrap,.memo>.wrap{background:#fff;border-inline:1px solid var(--line);border-top:1px solid var(--line);padding:56px 28px}
+.memo>.wrap{max-width:1240px}
+.sec h2,.memo .kick{text-align:center}
+.sec>.wrap>.sub{text-align:center;margin-inline:auto}
+.sec h2{font-size:clamp(30px,3.8vw,44px)}
+/* planner */
+.pick,.result{background:#fafafa;border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.step{font-family:var(--mono);text-transform:uppercase;font-size:12px;letter-spacing:.05em;font-weight:500}
+.step b{border-radius:2px;background:#0f0f0f}
+.chip{border-radius:2px;font-weight:500;background:#fff}
+.chip[aria-pressed=true]{background:#0f0f0f;border-color:#0f0f0f;box-shadow:none}
+.seg button{border-radius:2px;background:#fff}
+.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.other input,.dates input{border-radius:2px;background:#fff}
+.other button,.dates button,.racts button,.dtop button,.acts button,.fb button,#actCopy{font-family:var(--mono);text-transform:uppercase;font-size:12.5px;letter-spacing:.04em;border-radius:0}
+.racts button:first-child{background:#0f0f0f;color:#fff;border-color:#0f0f0f}
+.verdictH{font-size:clamp(24px,3vw,32px)}
+.track{border-radius:2px}.band{border-radius:2px}
+.recs li{background:#fff;border:1px solid var(--line);border-radius:8px}
+.status{color:var(--blue)}
+/* cards and panels */
+.card{background:#f5f5f5;border:1px solid transparent;border-radius:12px}
+.card:hover{border-color:var(--line);box-shadow:0 12px 30px -20px #0007cd55}
+.basics div,.panel,.dcard,.next li{background:#f5f5f5;border:0;border-radius:12px}
+.badge{border-radius:2px;font-family:var(--mono);text-transform:uppercase;font-size:11px;letter-spacing:.03em}
+.conf,.st{border-radius:2px}
+/* memo */
+.memo{padding:0;border:0}
+.memo .kick{font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+.memo .big{text-align:center;margin-inline:auto;font-size:clamp(30px,4.4vw,48px)}
+.memo .big em{color:var(--blue)}
+.dcard:hover{box-shadow:none}
+.star{border-radius:12px;background:#0f0f0f}
+.star .icon{background:conic-gradient(#14a3a8 0 72%,#ffffff22 0)}
+.next li::before{font-family:var(--mono);text-transform:uppercase;font-size:12px;letter-spacing:.05em;color:var(--blue)}
+.mfoot{justify-content:center;text-align:center}
+.mfoot a.btn{border-radius:0;background:#0f0f0f;font-family:var(--mono);text-transform:uppercase;font-size:14px;letter-spacing:.04em;font-weight:500}
+/* guide panel */
+.drawer{box-shadow:-30px 0 60px -30px #0f0f0f88}
+.dtop{background:#fffffff2}
+.ans div{border-radius:10px}.ans .hl{background:#0f0f0f}
+.managed{background:#0007cd0a;border-color:#0007cd26;border-radius:12px}
+.managed .yes{color:var(--blue)}
+.out{border-radius:10px}
+details.more{border-radius:10px}
+.take{border-left-color:var(--blue);font-style:normal;color:#2b2b2b}.take b{color:var(--blue);font-family:"Geist"}
+/* footer */
+.foot{background:#0f0f0f;color:#9a9a9a;text-align:center;font-size:14px;padding:36px 20px;line-height:1.9}
+.foot a{color:#fff}
+.foot .aff{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#6f6f6f}
+@media(max-width:600px){.hero>.wrap,.sec>.wrap,.memo>.wrap{padding:40px 16px}}
+</style>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="gTitle" aria-hidden="true">
   <div class="dtop"><span class="sp" id="dCrumb">Guide</span><button id="dPlan" type="button"></button><button id="dCopy" type="button">Copy as Markdown</button><button class="x" id="dClose" type="button" aria-label="Close guide">×</button></div>
