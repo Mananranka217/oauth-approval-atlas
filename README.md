@@ -95,6 +95,12 @@ How it works: the page calls `https://api.anthropic.com/v1/messages` straight fr
 
 Open `index.html` in a browser. It runs in static mode, the same as GitHub Pages.
 
+## Scope: the focused slice
+
+**Core slice** (what the brief asks for): the launch planner and timeline, six hand-checked guides across every difficulty level, use-case branches per app, managed app vs your own app, agent vs person on every step, evidence labels, live agent research for any app, and the setup attempts and source checks.
+
+**Beyond the slice** (polish, optional): agent drafts of review paperwork, the visual design and animation, the GitHub Pages copy with your own API key and `config.js`, and the walkthrough video. The core works without any of it.
+
 ## Key decisions
 
 - **Focus on approval time, not setup steps.** Registering an OAuth app takes minutes almost everywhere. What breaks launch dates is review: security audits, install caps, test-user limits. So the main screen is a launch timeline, and the checklists come second.
