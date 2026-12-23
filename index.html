@@ -112,6 +112,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
       <div class="chips" id="chips"></div>
       <form class="other" id="otherForm"><label for="other" style="position:absolute;left:-9999px">Another app</label><input id="other" placeholder="e.g. Salesforce or linear.app" autocomplete="off"><button type="submit">Research it</button></form>
       <div class="status" id="status" role="status"></div>
+      <p class="keyon" id="keyState" hidden>AI agent on · using your API key · <button type="button" class="linkbtn" data-byok style="font-family:inherit;text-transform:inherit">change</button></p>
       <div class="needs" id="needs"></div>
       <div class="datebox"><p class="step">Launch date <span style="font-weight:500">(optional)</span></p>
         <div class="dates"><label for="target" style="position:absolute;left:-9999px">Target launch date</label><input type="date" id="target"><button type="button" data-plus="14">+2 weeks</button><button type="button" data-plus="30">+1 month</button><button type="button" data-plus="90">+3 months</button></div></div>
@@ -471,12 +472,38 @@ details.more{border-radius:10px}
 .sec>.wrap{padding-block:64px}
 .nav a.active{background:#fff;color:#0f0f0f}
 .nav a{transition:background .2s,color .2s}
+/* bring your own key */
+.kmodal{position:fixed;inset:0;z-index:60;background:#0f0f0f88;display:grid;place-items:center;padding:16px}
+.kmodal[hidden]{display:none}
+.kbox{background:#fff;max-width:520px;width:100%;border-radius:14px;padding:22px;animation:pop .3s var(--ease)}
+.kbox h3{font-size:22px;font-weight:500;margin-bottom:8px}
+.kbox p{margin:0 0 12px;color:#3d3d3d}
+.kbox label{display:block;font-family:var(--mono);text-transform:uppercase;font-size:12px;letter-spacing:.05em;color:var(--dim);margin-bottom:6px}
+.kbox input[type=password]{width:100%;min-height:46px;border:1px solid var(--line);border-radius:4px;padding:0 12px;font-size:16px;font-family:var(--mono)}
+.kbox .rem{display:flex;gap:8px;align-items:center;text-transform:none;font-family:"Geist";font-size:15px;color:var(--ink);margin:12px 0}
+.kbox .rem input{width:18px;height:18px;accent-color:#0007cd}
+.kacts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.kacts button{font-family:var(--mono);text-transform:uppercase;font-size:12.5px;letter-spacing:.04em;border-radius:0}
+#kSave{background:#0f0f0f;color:#fff;border-color:#0f0f0f}
+.linkbtn{all:unset;cursor:pointer;color:var(--blue);text-decoration:underline;font:inherit}
+.linkbtn:focus-visible{outline:3px solid var(--blue)}
+.keyon{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#1f7a4f;margin-top:8px}
 /* footer */
 .foot{background:#0f0f0f;color:#9a9a9a;text-align:center;font-size:14px;padding:36px 20px;line-height:1.9}
 .foot a{color:#fff}
 .foot .aff{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#6f6f6f}
 @media(max-width:600px){.hero>.wrap,.sec>.wrap,.memo>.wrap{padding:40px 16px}}
 </style>
+<div class="kmodal" id="kmodal" hidden role="dialog" aria-modal="true" aria-labelledby="kTitle"><div class="kbox">
+  <h3 id="kTitle">Run the AI agent with your own API key</h3>
+  <p>Live research and the drafting buttons need Claude. Paste an Anthropic API key and this page calls the Anthropic API directly from your browser.</p>
+  <label for="apiKey">Anthropic API key</label>
+  <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+  <label class="rem" for="kRemember"><input type="checkbox" id="kRemember"> Remember on this device</label>
+  <p class="note">Your key is sent only to api.anthropic.com, never to this site or to GitHub. Requests use your API credits: researching one app runs several web searches, drafting runs one short request. Use a key you can revoke, ideally a separate one with a spending limit.</p>
+  <div class="kacts"><button id="kSave" type="button">Use this key</button><button id="kForget" type="button">Forget key</button><button id="kClose" type="button">Close</button></div>
+  <p class="note" id="kMsg" role="status"></p>
+</div></div>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="gTitle" aria-hidden="true">
   <div class="dtop"><span class="sp" id="dCrumb">Guide</span><button id="dPlan" type="button"></button><button id="dCopy" type="button">Copy as Markdown</button><button class="x" id="dClose" type="button" aria-label="Close guide">×</button></div>
@@ -491,6 +518,23 @@ const safeUrl=u=>/^https:\/\//.test(String(u||''))?u:null;
 const LIVE='https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ';
 const STATIC=/github\.io$/.test(location.hostname)||location.protocol==='file:'||!window.claude;
 const BASE=STATIC?location.origin+location.pathname:LIVE;
+const BYOK_MODEL='claude-sonnet-5-6';
+function anthropicClient(key){
+  const call=async(prompt,opts={})=>{
+    const body={model:BYOK_MODEL,max_tokens:opts.max||(opts.json?6000:3000),messages:[{role:'user',content:prompt}]};
+    if(opts.webSearch)body.tools=[{type:'web_search_20250305',name:'web_search',max_uses:8}];
+    let r;
+    try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:opts.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)})}
+    catch(e){if(e.name==='AbortError')throw e;throw Object.assign(new Error('network'),{code:'network'})}
+    if(!r.ok){let msg='';try{msg=(await r.json())?.error?.message||''}catch{}throw Object.assign(new Error(msg||('HTTP '+r.status)),{code:r.status===401||r.status===403?'bad_key':r.status===429?'rate_limited':'api_error',detail:msg})}
+    const d=await r.json();
+    return{text:(d.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('')};
+  };
+  const s=(p,o)=>call(p,o);
+  s.json=async(p,o={})=>{const{text}=await call(p+'\n\nRespond with the JSON object only.',{...o,json:true});const a=text.indexOf('{'),b=text.lastIndexOf('}');if(a<0||b<a)throw Object.assign(new Error('bad json'),{code:'api_error'});return JSON.parse(text.slice(a,b+1))};
+  s.limits=async()=>({webSearch:true});
+  return s;
+}
 const liveLink=t=>`<a href="${LIVE}" target="_blank" rel="noopener">${t}</a>`;
 const DCOL=['','var(--d1)','var(--d2)','var(--d3)','var(--d4)','var(--d5)'];
 const DLAB=['','Easy','Easy','Medium','Hard','Very hard'];
@@ -797,8 +841,8 @@ function renderGuide(g){
   <div class="dsec"><h3>Checklist</h3><div class="prog"><div class="pbar"><i id="pfill"></i></div><span id="ptxt"></span></div>
     <ol class="steps">${(g.steps||[]).map((x,i)=>`<li><input type="checkbox" data-step="${i}" aria-label="Mark step ${i+1} done"><div><b>${esc(x.t)}</b><p>${esc(x.d)}</p><div class="tags">${tag(x.w,WLAB[x.w]||x.w)}${tag(x.e,ELAB[x.e]||x.e)}</div></div></li>`).join('')}</ol></div>
   <div class="dsec"><h3>Let the agent draft it</h3><p class="note" style="margin:-4px 0 10px">The paperwork reviewers ask for, drafted for ${esc(g.name)}. Always review before you submit.</p>
-    ${STATIC?`<div class="managed" style="background:var(--soft);border:0"><p style="margin:0">Drafting runs on Claude, so it lives on the live version: scope justifications, a privacy policy section, a demo video script and a reply to a rejection, each written for ${esc(g.name)}.</p><p>${liveLink('Draft these on the live version →')}</p></div>`:''}
-    <div class="acts" ${STATIC?'hidden':''}><button type="button" data-act="scopes">Scope justifications</button><button type="button" data-act="policy">Privacy policy section</button><button type="button" data-act="video">Demo video script</button><button type="button" data-act="reply">Reply to a rejection</button></div>
+    ${STATIC&&!sample?`<div class="managed" style="background:var(--soft);border:0"><p style="margin:0">Drafting runs on Claude: scope justifications, a privacy policy section, a demo video script and a reply to a rejection, each written for ${esc(g.name)}.</p><p><button type="button" class="linkbtn" data-byok>Add your Anthropic API key</button> to draft here, or ${liveLink('use the live version →')}</p></div>`:''}
+    <div class="acts" ${STATIC&&!sample?'hidden':''}><button type="button" data-act="scopes">Scope justifications</button><button type="button" data-act="policy">Privacy policy section</button><button type="button" data-act="video">Demo video script</button><button type="button" data-act="reply">Reply to a rejection</button></div>
     <div class="out" id="actOut"></div><div class="outbar" id="actBar"><button type="button" id="actCopy" style="min-height:36px;font-size:13px">Copy draft</button><span>Draft written by AI. Check every claim against your real app.</span></div></div>
   <div class="dsec"><div class="split"><div class="box"><h4 style="color:#0e7a7e">Agent can do</h4><ul>${(g.agent||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="box"><h4 style="color:#b02d1b">You must do</h4><ul>${(g.you||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>
   <div class="dsec"><h3>Catches</h3>${(g.gotchas||[]).map(x=>`<div class="gotcha"><p>${esc(x.t)}</p>${tag(x.e,ELAB[x.e]||x.e)}</div>`).join('')}</div>
@@ -843,7 +887,7 @@ async function draft(g,p,k,btn){
 Task: ${ACT[k]}
 Write for a small startup building an AI agent product named [Your app]. Use [brackets] for anything you don't know. Plain text, no markdown tables.`;
   try{const r=await sample(req,{signal:ctl.signal,onText:({text})=>{out.textContent=text}});out.textContent=r.text;bar.classList.add('on');$('actCopy').onclick=()=>copy(r.text,$('actCopy'),'Copy draft')}
-  catch(e){if(e?.name!=='AbortError')out.textContent=e?.code==='rate_limited'?'Too many requests. Try again in a minute.':e?.code==='not_granted'?'Allow Claude to run on this page, then try again.':'Couldn\'t write the draft. Try again.'}
+  catch(e){if(e?.name!=='AbortError')out.textContent=e?.code==='bad_key'?'That API key was rejected. Check it and try again.':e?.code==='network'?'Couldn\'t reach the Anthropic API. Check your connection.':e?.code==='rate_limited'?'Too many requests. Try again in a minute.':e?.code==='not_granted'?'Allow Claude to run on this page, then try again.':'Couldn\'t write the draft. Try again.'}
 }
 
 /* live research */
@@ -876,11 +920,12 @@ async function research(app){
     if(!web)g.verdict='(Written without web search.) '+g.verdict;
     clearInterval(tick);GEN[g.id]=g;plan.set(g.id,paths(g)[0].id);savePlan();refresh();st.textContent=`Added ${g.name}. Tap its name to open the guide.`;
     if(db){try{await db.collection('guides').doc(g.id).set(g)}catch{}}
-  }catch(e){st.textContent=e?.code==='rate_limited'?'Too many requests. Try again in a minute.':e?.code==='not_granted'?'Allow Claude to run on this page, then try again.':'Couldn\'t research that one. Try the app\'s website.'}
+    if(STATIC)LS.set('oaa-gen-v1',Object.values(GEN).filter(x=>!x.example));
+  }catch(e){st.textContent=e?.code==='bad_key'?'That API key was rejected. Check it and try again.':e?.code==='network'?'Couldn\'t reach the Anthropic API. Check your connection.':e?.code==='rate_limited'?'Too many requests. Try again in a minute.':e?.code==='not_granted'?'Allow Claude to run on this page, then try again.':'Couldn\'t research that one. Try the app\'s website.'}
   finally{clearInterval(tick);busy=false}
 }
 $('otherForm').onsubmit=e=>{e.preventDefault();const v=$('other').value.trim();if(!v)return;const q=v.toLowerCase(),g=all().find(x=>x.name.toLowerCase().includes(q)||x.id===q);
-  if(g){if(!plan.has(g.id))togglePlan(g.id);$('status').textContent=`${g.name} is in your plan.`}else if(STATIC||!sample){$('status').innerHTML=`An agent researches new apps on the live version. ${liveLink('Research '+esc(v)+' there →')}`}else research(v);$('other').value=''};
+  if(g){if(!plan.has(g.id))togglePlan(g.id);$('status').textContent=`${g.name} is in your plan.`}else if(!sample){$('status').innerHTML=STATIC?`Researching new apps needs the AI agent. <button type="button" class="linkbtn" data-byok>Add your Anthropic API key</button> to run it here, or ${liveLink('use the live version →')}`:'Researching new apps works when this page is opened on claude.ai while signed in.'}else research(v);$('other').value=''};
 
 /* events */
 document.addEventListener('click',e=>{
@@ -899,6 +944,28 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2500);
 
+/* bring your own key (static version only) */
+function setupKey(){
+  let k='';try{k=sessionStorage.getItem('oaa-key')||localStorage.getItem('oaa-key')||''}catch{}
+  if(k)sample=anthropicClient(k);
+  const M=$('kmodal'),msg=$('kMsg');
+  const open=()=>{if(!STATIC)return;M.hidden=false;msg.textContent=sample?'A key is in use on this page.':'';$('apiKey').value='';$('apiKey').focus()};
+  const close=()=>{M.hidden=true};
+  document.addEventListener('click',e=>{if(e.target.closest('[data-byok]')){e.preventDefault();open()}});
+  $('kClose').onclick=close;M.addEventListener('click',e=>{if(e.target===M)close()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden){e.stopImmediatePropagation();close()}},true);
+  $('kForget').onclick=()=>{try{sessionStorage.removeItem('oaa-key');localStorage.removeItem('oaa-key')}catch{}sample=null;msg.textContent='Key forgotten.';$('keyState').hidden=true;if(cur)renderGuide(find(cur))};
+  $('kSave').onclick=async()=>{
+    const v=$('apiKey').value.trim();
+    if(!/^sk-ant-/.test(v)){msg.textContent='That doesn\'t look like an Anthropic API key (they start with sk-ant-).';return}
+    msg.textContent='Checking the key…';$('kSave').disabled=true;
+    try{await anthropicClient(v)('Reply with OK.',{max:5});
+      try{(($('kRemember').checked)?localStorage:sessionStorage).setItem('oaa-key',v);($('kRemember').checked?sessionStorage:localStorage).removeItem('oaa-key')}catch{}
+      sample=anthropicClient(v);$('apiKey').value='';msg.textContent='Key works. Live research and drafting are on.';$('keyState').hidden=false;if(cur)renderGuide(find(cur));setTimeout(close,900)}
+    catch(e){msg.textContent=e.code==='bad_key'?'Anthropic rejected that key.':e.code==='network'?'Couldn\'t reach the Anthropic API.':'Check failed: '+(e.detail||e.message)}
+    finally{$('kSave').disabled=false}};
+  $('keyState').hidden=!sample;
+}
 /* start */
 {const links=[...document.querySelectorAll('.nav a[href^="#"]')],map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
  const ids={plan:'plan',why:'plan',guides:'guides',basics:'basics',method:'method',memo:'memo',faq:'faq'};
@@ -912,7 +979,7 @@ $('target').value=LS.get('oaa-target-v1','')||'';
 readLink();refresh();
 {const h=location.hash.slice(1);if(h&&!h.startsWith('p-')&&find(h))openG(h)}
 (async()=>{
-  const c=window.claude;if(STATIC||!c){SAMPLES.forEach(g=>{GEN[g.id]={...g,generated:true}});refresh();const h=location.hash.slice(1);if(h&&!cur&&find(h)&&!h.startsWith('p-'))openG(h);return}
+  const c=window.claude;if(STATIC||!c){SAMPLES.forEach(g=>{GEN[g.id]={...g,generated:true}});(LS.get('oaa-gen-v1',[])||[]).forEach(g=>{if(g&&g.id&&!isNotFound(g.name,g.verdict))GEN[g.id]={...g,generated:true}});setupKey();refresh();const h=location.hash.slice(1);if(h&&!cur&&find(h)&&!h.startsWith('p-'))openG(h);return}
   c.use('sample').then(s=>{sample=s});
   db=await c.use('db');
   if(!db){SAMPLES.forEach(g=>{GEN[g.id]={...g,generated:true}});refresh();return}

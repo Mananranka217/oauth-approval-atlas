@@ -78,6 +78,16 @@ Two of six attempts found something the documentation got wrong or left out.
   - The page detects where it's running and switches mode by itself.
 - Plans and checklist progress are saved in the viewer's own browser.
 
+### Run the AI agent on GitHub Pages with your own key
+
+On the GitHub Pages version, live research and the drafting buttons can run with your own Anthropic API key:
+
+1. Click **"Add your Anthropic API key"** (shown under "+ Any other app", or in any guide's "Let the agent draft it" section).
+2. Paste a key from [console.anthropic.com](https://console.anthropic.com/) and click **Use this key**. The page checks it with one tiny request.
+3. Tick **Remember on this device** to keep it in this browser's local storage; otherwise it lasts until the tab closes.
+
+How it works: the page calls `https://api.anthropic.com/v1/messages` straight from your browser (using Anthropic's browser-access header) with the `web_search` tool turned on for research. The key never goes to this site or to GitHub. Requests use your API credits, so use a key you can revoke, ideally a separate one with a spending limit. Guides you research this way are saved in your browser only.
+
 ### Run it locally
 
 Open `index.html` in a browser. It runs in static mode, the same as GitHub Pages.
