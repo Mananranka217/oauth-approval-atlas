@@ -11,8 +11,8 @@
 <style>
 :root{color-scheme:light;--bg:#fff;--soft:#f5f6fa;--ink:#12162e;--dim:#5b6180;--line:#e5e7f0;--d1:#14a3a8;--d2:#2fa36b;--d3:#e0b000;--d4:#ef7d2d;--d5:#e0412a;--blue:#3b4fd8;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Geist,system-ui,sans-serif;line-height:1.08;margin:0}
 a{color:var(--blue)}.scroll{overflow-x:auto}html{scroll-padding-top:70px;scroll-behavior:smooth}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 button,input,select{font:inherit;color:inherit}
@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 <style>
 .top{position:sticky;top:0;z-index:30;background:#ffffffe6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wrap}
-.brand{font-family:"Red Hat Display";font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand{font-family:Geist,system-ui,sans-serif;font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
 .brand i{width:22px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--d1),var(--d3),var(--d5));background-size:200% 100%;animation:slide 6s linear infinite}
 @keyframes slide{to{background-position:200% 0}}
 .nav{display:flex;gap:2px;flex-wrap:wrap}.nav a{color:var(--dim);text-decoration:none;padding:8px 10px;border-radius:8px;font-size:15px}.nav a:hover{color:var(--ink);background:var(--soft)}
@@ -47,7 +47,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .planner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:start}
 @media(max-width:900px){.planner{grid-template-columns:minmax(0,1fr)}}
 .pick,.result{border:1px solid var(--line);border-radius:20px;padding:20px;background:#fff;box-shadow:0 10px 30px -18px #3b4fd855}
-.step{font-family:"Red Hat Display";font-weight:700;font-size:15px;color:var(--dim);margin:0 0 10px}
+.step{font-family:Geist,system-ui,sans-serif;font-weight:700;font-size:15px;color:var(--dim);margin:0 0 10px}
 .step b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:7px;font-weight:600}
@@ -62,23 +62,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .need span{font-size:14px;color:var(--dim);display:block;margin-bottom:6px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{min-height:38px;font-size:14px;padding:0 13px}
-.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .datebox{margin-top:20px}
 .dates{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .dates input{min-height:40px;border-radius:999px;border:1px solid var(--line);padding:0 14px;font-size:16px;background:var(--soft)}
 .dates button{min-height:38px;font-size:14px;padding:0 12px}
 </style>
 <style>
-.verdictH{font-family:"Red Hat Display";font-size:clamp(22px,2.8vw,30px);font-weight:800;line-height:1.12;margin:0 0 6px}
+.verdictH{font-family:Geist,system-ui,sans-serif;font-size:clamp(22px,2.8vw,30px);font-weight:800;line-height:1.12;margin:0 0 6px}
 .verdictS{color:var(--dim);margin:0 0 16px}
 .tl{position:relative;margin:6px 0 4px}
-.tlrow{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;padding:7px 0}
+.tlrow{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:10px;align-items:center;padding:7px 0}
 .tlrow .nm{all:unset;cursor:pointer;font-weight:700;font-size:15px;line-height:1.2;min-height:44px;display:flex;flex-direction:column;justify-content:center}.tlrow .nm small{display:block;font-weight:500;color:var(--dim);font-size:12.5px}
 .tlrow .nm:focus-visible{outline:3px solid var(--blue)}
 .track{position:relative;height:30px;background:var(--soft);border-radius:999px;overflow:hidden}
 .band{position:absolute;top:0;bottom:0;border-radius:999px;width:0;transition:width .9s var(--ease),left .9s var(--ease)}
 .band.pre{opacity:.22}
-.tlab{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--dim);margin:4px 0 0 calc(8.5em + 10px)}
+.tlab{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--dim);margin:4px 0 0 calc(8.5rem + 10px)}
 @media(max-width:560px){.tlrow{grid-template-columns:minmax(0,1fr);gap:6px}.tlab{margin-left:0}}
 .conf{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
 .conf.high{background:#2fa36b1f;color:#1f7a4f}.conf.medium{background:#e0b0002b;color:#7a5c00}.conf.low{background:#e0412a1c;color:#b02d1b}
@@ -110,13 +110,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
     <div class="pick rv">
       <p class="step">Apps your agent connects to</p>
       <div class="chips" id="chips"></div>
+      <a class="mobsum" id="mobsum" href="#result" hidden></a>
       <form class="other" id="otherForm"><label for="other" style="position:absolute;left:-9999px">Another app</label><input id="other" placeholder="e.g. Salesforce or linear.app" autocomplete="off"><button type="submit">Research it</button></form>
       <div class="status" id="status" role="status"></div>
-      <div class="agentoff" id="agentOff" hidden><span><b>AI agent is off.</b> Turn it on to research any app and draft review paperwork here.</span><button type="button" data-byok>Turn on · 2 min</button></div>
-      <p class="keyon" id="keyState" hidden>AI agent on · using your API key · <button type="button" class="linkbtn" data-byok style="font-family:inherit;text-transform:inherit">change</button></p>
       <div class="needs" id="needs"></div>
       <div class="datebox"><p class="step">Launch date <span style="font-weight:500">(optional)</span></p>
         <div class="dates"><label for="target" style="position:absolute;left:-9999px">Target launch date</label><input type="date" id="target"><button type="button" data-plus="14">+2 weeks</button><button type="button" data-plus="30">+1 month</button><button type="button" data-plus="90">+3 months</button></div></div>
+      <div class="agentoff" id="agentOff" hidden><span><b>AI agent is off.</b> Turn it on to research any app and draft review paperwork here.</span><button type="button" data-byok>Turn on · 2 min</button></div>
+      <p class="keyon" id="keyState" hidden>AI agent on · using your API key · <button type="button" class="linkbtn" data-byok style="font-family:inherit;text-transform:inherit">change</button></p>
     </div>
     <div class="result rv" id="result" aria-live="polite"></div>
   </div>
@@ -159,7 +160,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 <style>
 .basics{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .basics div{background:var(--soft);border-radius:16px;padding:16px}
-.basics b{font-family:"Red Hat Display";font-size:17px;display:block;margin-bottom:4px}
+.basics b{font-family:Geist,system-ui,sans-serif;font-size:17px;display:block;margin-bottom:4px}
 .basics p{margin:0;color:var(--dim);font-size:15px}
 </style>
 <section class="sec" id="basics"><div class="wrap">
@@ -228,26 +229,26 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 <style>
 .memo{padding:64px 0;border-top:1px solid var(--line)}
 .memo .kick{font-size:14px;color:var(--dim);margin:0 0 10px}
-.memo .big{font-family:"Red Hat Display";font-weight:800;font-size:clamp(28px,4.4vw,46px);line-height:1.08;max-width:20ch;margin:0}
+.memo .big{font-family:Geist,system-ui,sans-serif;font-weight:800;font-size:clamp(28px,4.4vw,46px);line-height:1.08;max-width:20ch;margin:0}
 .memo .big em{font-style:normal;color:var(--blue)}
 .dcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0}
 @media(max-width:800px){.dcards{grid-template-columns:minmax(0,1fr)}}
 .dcard{border:1px solid var(--line);border-radius:18px;padding:18px;background:#fff;transition:transform .25s var(--ease),box-shadow .25s}
 .dcard:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px #12162e55}
-.dcard b{font-family:"Red Hat Display";font-size:19px;display:block;line-height:1.2;margin-bottom:6px}
+.dcard b{font-family:Geist,system-ui,sans-serif;font-size:19px;display:block;line-height:1.2;margin-bottom:6px}
 .dcard p{margin:0;color:var(--dim);font-size:15px}
 .dcard i{display:block;width:28px;height:6px;border-radius:3px;margin-bottom:14px}
 .star{background:var(--ink);color:#fff;border-radius:20px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
 @media(max-width:600px){.star{grid-template-columns:minmax(0,1fr)}}
 .star .lbl{font-size:13px;color:#a9aed0;text-transform:none}
-.star b{font-family:"Red Hat Display";font-size:clamp(20px,2.6vw,26px);line-height:1.2;display:block}
+.star b{font-family:Geist,system-ui,sans-serif;font-size:clamp(20px,2.6vw,26px);line-height:1.2;display:block}
 .star span{color:#c9cdf0;font-size:15px}
 .star .icon{width:54px;height:54px;border-radius:50%;background:conic-gradient(var(--d1) 0 72%,#ffffff22 0);display:grid;place-items:center}
 .star .icon::after{content:"";width:38px;height:38px;border-radius:50%;background:var(--ink)}
 .next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:26px 0 0;list-style:none;padding:0;counter-reset:w}
 @media(max-width:800px){.next{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .next li{background:var(--soft);border-radius:14px;padding:14px;font-size:15px;counter-increment:w}
-.next li::before{content:"Week " counter(w);display:block;font-family:"Red Hat Display";font-weight:700;margin-bottom:4px;color:var(--blue)}
+.next li::before{content:"Week " counter(w);display:block;font-family:Geist,system-ui,sans-serif;font-weight:700;margin-bottom:4px;color:var(--blue)}
 .mfoot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
 .mfoot a.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;transition:transform .15s var(--ease)}
 .mfoot a.btn:hover{transform:translateY(-2px)}
@@ -315,12 +316,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .dbody .meta{color:var(--dim);font-size:14px;margin:6px 0 0}
 .ans{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:18px 0}
 .ans div{background:var(--soft);border-radius:14px;padding:12px 14px}
-.ans b{display:block;font-family:"Red Hat Display";font-size:20px;font-weight:800;line-height:1.15}
+.ans b{display:block;font-family:Geist,system-ui,sans-serif;font-size:20px;font-weight:800;line-height:1.15}
 .ans span{font-size:13px;color:var(--dim)}
 .ans .hl{background:var(--ink);color:#fff}.ans .hl span{color:#c9cdf0}
 .vd{font-size:18px;margin:6px 0 14px}
 .take{border-left:3px solid var(--d1);padding:2px 0 2px 14px;margin:0 0 18px;font-style:italic;color:#333a5c}
-.take b{font-style:normal;color:var(--d1);font-family:"Red Hat Display"}
+.take b{font-style:normal;color:var(--d1);font-family:Geist,system-ui,sans-serif}
 .dsec{margin:26px 0}.dsec>h3{font-size:20px;margin-bottom:10px}
 .managed{background:#3b4fd80f;border:1px solid #3b4fd833;border-radius:16px;padding:16px}
 .managed .yes{display:inline-flex;gap:6px;align-items:center;font-weight:700;color:#1f7a4f}
@@ -346,7 +347,7 @@ ol.steps li.done b{text-decoration:line-through;color:var(--dim)}
 .box{background:var(--soft);border-radius:14px;padding:14px}.box h4{font-size:16px;margin-bottom:6px}.box ul{margin:0;padding-left:18px}.box li{margin:4px 0;font-size:15px}
 .gotcha{border-left:3px solid var(--d4);padding:4px 0 4px 12px;margin:10px 0}.gotcha p{margin:0 0 4px}
 details.more{border:1px solid var(--line);border-radius:14px;margin:10px 0}
-details.more summary{cursor:pointer;padding:12px 14px;font-family:"Red Hat Display";font-weight:700}
+details.more summary{cursor:pointer;padding:12px 14px;font-family:Geist,system-ui,sans-serif;font-weight:700}
 details.more .in{padding:0 14px 12px}
 .block{padding:8px 0;border-bottom:1px solid var(--line)}.block b{display:block;color:#b02d1b}
 .changes{list-style:none;padding:0;margin:0}.changes li{padding:6px 0;font-size:15px}.changes time{font-weight:700;margin-right:6px}
@@ -405,7 +406,7 @@ button{border-radius:2px;font-family:"Geist",system-ui,sans-serif}
 .chip{border-radius:2px;font-weight:500;background:#fff}
 .chip[aria-pressed=true]{background:#0f0f0f;border-color:#0f0f0f;box-shadow:none}
 .seg button{border-radius:2px;background:#fff}
-.seg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.seg button[aria-pressed=true]{background:#0f0f0f;border-color:#0f0f0f}
 .other input,.dates input{border-radius:2px;background:#fff}
 .other button,.dates button,.racts button,.dtop button,.acts button,.fb button,#actCopy{font-family:var(--mono);text-transform:uppercase;font-size:12.5px;letter-spacing:.04em;border-radius:0}
 .racts button:first-child{background:#0f0f0f;color:#fff;border-color:#0f0f0f}
@@ -514,6 +515,17 @@ details.more{border-radius:10px}
 .foot .aff{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#a3a3a3}
 #target:focus,#target:focus-within{outline:3px solid var(--blue);outline-offset:2px}
 @media(max-width:600px){.hero>.wrap,.sec>.wrap,.memo>.wrap{padding:40px 16px}}
+
+.axisrow{padding:0 0 2px}.axis{position:relative;height:18px;border-top:1px solid var(--line);font:500 11px/1 var(--mono);color:var(--dim)}
+.axis span{position:absolute;top:5px;transform:translateX(-50%);white-space:nowrap}.axis span:first-child{transform:none}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.5px;color:var(--dim);margin:6px 0 14px}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.lg{display:inline-block;width:22px;height:10px;border-radius:999px;background:#7a7a7a}.lg.pre{opacity:.25}
+.drawer:not(.on){box-shadow:none}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.basics{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:800px){.basics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.basics{grid-template-columns:minmax(0,1fr)}}
+.cta h2 em{display:inline-block;line-height:1.08}
+.log td.ok,.log td.stop{white-space:nowrap}
+.mobsum{display:none}@media(max-width:800px){.mobsum:not([hidden]){display:block;margin:12px 0 0;padding:10px 12px;background:var(--ink);color:#fff;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none}}
 </style>
 <div class="kmodal" id="kmodal" hidden role="dialog" aria-modal="true" aria-labelledby="kTitle"><div class="kbox">
   <button class="kx" id="kClose" type="button" aria-label="Close">×</button>
@@ -793,9 +805,10 @@ function drawChips(){
 }
 function items(){return[...plan.entries()].map(([id,pid])=>{const g=find(id);return g?{g,p:pathOf(g,pid)}:null}).filter(Boolean).sort((a,b)=>b.p.hi-a.p.hi)}
 const plab=l=>String(l).replace(/\s*\(([^)]*)\)/g,', $1').replace(/^[A-Z](?![A-Z])/,c=>c.toLowerCase());
+function axis(max){const st=[7,14,28,56,91,182,365].find(d=>max/d<=5)||365,t=[];for(let d=st;d<max;d+=st)t.push(d);const lab=d=>d<56?`${d/7} wk`:`${Math.round(d/30.4)} mo`;return `<div class="tlrow axisrow" aria-hidden="true"><span></span><div class="axis"><span style="left:0">Today</span>${t.map(d=>`<span style="left:${d/max*100}%">${lab(d)}</span>`).join('')}</div></div>`}
 function drawResult(){
   const it=items(),R=$('result'),L=left();
-  if(!it.length){R.innerHTML='<p class="verdictH">Pick an app to see your timeline</p><p class="verdictS">Tap any app on the left. Your timeline updates as you go.</p>';return}
+  if(!it.length){const ms0=$('mobsum');if(ms0)ms0.hidden=true;R.innerHTML='<p class="verdictH">Pick an app to see your timeline</p><p class="verdictS">Tap any app on the left. Your timeline updates as you go.</p>';return}
   const crit=it[0],maxLo=Math.max(...it.map(x=>x.p.lo)),maxHi=crit.p.hi;
   const lowest=it.some(x=>x.p.conf==='low')?'low':it.some(x=>x.p.conf==='medium')?'medium':'high';
   const late=it.filter(x=>stat(x.p)?.[0]==='late'),risk=it.filter(x=>stat(x.p)?.[0]==='risk');
@@ -815,9 +828,11 @@ function drawResult(){
   if(lows.length)recs.push(`<b>Add buffer for ${esc(lows.map(x=>sn(x.g)).join(', '))}.</b> Those ranges come from forum reports, not published times.`);
   const human=it.reduce((n,x)=>n+(x.g.steps||[]).filter(s=>s.w==='you').length,0);
   if(human)recs.push(`<b>${human} steps need a person</b> (sign-ins, legal pages, review replies). Give each app an owner.`);
+  const ms=$('mobsum');if(ms){ms.hidden=false;ms.textContent=H+' · see timeline ↓'}
   R.innerHTML=`<p class="verdictH">${esc(H)}</p><p class="verdictS">${esc(S)}</p>${isExample?'<p class="example">Example: an agent that sends email and posts in Slack. Change the apps to make it yours.</p>':''}
   <div class="tl" id="tl">${it.map(x=>{const s=stat(x.p),c=DCOL[x.g.difficulty]||'var(--d3)';return `<div class="tlrow"><button class="nm" data-open="${esc(x.g.id)}">${esc(sn(x.g))}<small>${esc(x.p.label)}</small></button><div class="track"><div class="band pre" data-l="0" data-w="${x.p.lo/max*100}" style="background:${c}"></div><div class="band" data-l="${x.p.lo/max*100}" data-w="${Math.max(2.5,(x.p.hi-x.p.lo)/max*100)}" style="background:${c}"></div></div></div><div class="tlab"><span>${esc(rng(x.p.lo,x.p.hi))}</span><span class="conf ${x.p.conf}">${esc(x.p.conf)}</span>${s?`<span class="st ${s[0]}">${esc(s[1])}</span>`:''}</div>`}).join('')}
-  ${L!=null&&L>=0?`<div class="target" id="tgt" data-l="Launch" style="left:calc(8.5em + 10px)"></div>`:''}</div>
+  ${axis(max)}${L!=null&&L>=0?`<div class="target" id="tgt" data-l="Launch" style="left:calc(8.5rem + 10px)"></div>`:''}</div>
+  <p class="legend"><span><i class="lg pre"></i>Shortest possible wait</span><span><i class="lg"></i>Likely range, if approval goes normally</span></p>
   <ul class="recs">${recs.slice(0,3).map((r,i)=>`<li style="animation-delay:${.08*i+.2}s">${r}</li>`).join('')}</ul>
   <div class="racts"><button type="button" id="copyLink">Copy link to this plan</button><button type="button" id="copySum">Copy summary</button></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
