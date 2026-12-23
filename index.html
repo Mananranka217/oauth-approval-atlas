@@ -829,6 +829,7 @@ Write for a small startup building an AI agent product named [Your app]. Use [br
 }
 
 /* live research */
+const isNotFound=(n,v)=>/not found|couldn'?t find|could not find|no (such )?provider/i.test(String(n||''))||/^I couldn'?t find|^I could not find|^No (provider|product)/i.test(String(v||'').trim());
 const slug=s=>'g-'+String(s).toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40);
 function clean(r,name){
   const S=v=>typeof v==='string'?v.slice(0,600):'',A=v=>Array.isArray(v)?v.slice(0,12):[],W=v=>['agent','you','both'].includes(v)?v:'both',E=v=>['docs','community','estimate'].includes(v)?v:'estimate',C=v=>['high','medium','low'].includes(v)?v:'low',N=v=>{v=+v;return v>=0&&v<1000?v:null};
@@ -840,7 +841,8 @@ function clean(r,name){
 function prompt(app){return `You are an integrations researcher. Today is ${new Date().toDateString()}.
 A developer building an AI agent wants users to connect "${app}" via OAuth. Research how to create an OAuth app with this provider and get it approved so any customer can connect (multi-tenant). Use the provider's official developer docs, changelogs and developer forums; prefer recent sources.
 Return ONLY JSON:
-{"name","difficulty": 1-5 (1 register and go; 2 easy with an irreversible choice; 3 review or install caps to scale; 4 review before any other customer; 5 multi-stage verification or paid audit),
+{"found": true only if you found this provider's official developer docs and it offers OAuth for third-party apps; otherwise false,
+"name","difficulty": 1-5 (1 register and go; 2 easy with an irreversible choice; 3 review or install caps to scale; 4 review before any other customer; 5 multi-stage verification or paid audit),
 "verdict": 2-3 plain sentences: how hard, and what decides the timeline,
 "useCases": 1-3 items {"label": max 3 words e.g. "Read data","Write data","Any access","lowDays": number,"highDays": number (calendar days until any customer can connect),"confidence": "high"|"medium"|"low","review": short phrase,"why": one sentence} — split only when needed access changes the review,
 "steps": 4-6 {"title","detail","who":"agent"|"you"|"both","evidence":"docs"|"community"|"estimate"},
@@ -850,7 +852,9 @@ async function research(app){
   if(busy)return;busy=true;const st=$('status'),t0=Date.now(),msgs=['Finding the developer docs','Reading the review rules','Checking forums for real wait times','Writing the guide'];
   const tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);st.textContent=`Researching ${app} · ${msgs[Math.min(3,Math.floor(s/18))]}… ${s}s`},700);
   try{let web=false;try{web=!!(await sample.limits())?.webSearch}catch{}
-    const g=clean(await sample.json(prompt(app),{webSearch:web,modelTier:'complex'})||{},app);
+    const raw=await sample.json(prompt(app),{webSearch:web,modelTier:'complex'})||{};
+    if(raw.found===false||isNotFound(raw.name,raw.verdict)){clearInterval(tick);st.textContent=`Couldn't find an OAuth developer program for "${app}". Check the spelling, or paste the app's website instead (like zoho.com).`;return}
+    const g=clean(raw,app);
     if(!web)g.verdict='(Written without web search.) '+g.verdict;
     clearInterval(tick);GEN[g.id]=g;plan.set(g.id,paths(g)[0].id);savePlan();refresh();st.textContent=`Added ${g.name}. Tap its name to open the guide.`;
     if(db){try{await db.collection('guides').doc(g.id).set(g)}catch{}}
@@ -891,7 +895,7 @@ readLink();refresh();
   db=await c.use('db');
   if(!db){SAMPLES.forEach(g=>{GEN[g.id]={...g,generated:true}});refresh();return}
   const tm=setTimeout(drawCards,10000);
-  db.collection('guides').onSnapshot(snap=>{clearTimeout(tm);snap.docs.forEach(d=>{const v=d.data();if(v&&v.id)GEN[v.id]={...v,generated:true}});refresh();const h=location.hash.slice(1);if(h&&!cur&&find(h)&&!h.startsWith('p-'))openG(h)},()=>{clearTimeout(tm);$('genCards').innerHTML='<p class="empty">Couldn\'t load saved guides.</p>'});
+  db.collection('guides').onSnapshot(snap=>{clearTimeout(tm);snap.docs.forEach(d=>{const v=d.data();if(v&&v.id&&!isNotFound(v.name,v.verdict))GEN[v.id]={...v,generated:true}});refresh();const h=location.hash.slice(1);if(h&&!cur&&find(h)&&!h.startsWith('p-'))openG(h)},()=>{clearTimeout(tm);$('genCards').innerHTML='<p class="empty">Couldn\'t load saved guides.</p>'});
 })();
 }
 </script>
