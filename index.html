@@ -36,7 +36,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 </style>
 <header class="top"><div class="wrap">
   <a class="brand" href="#start"><i></i>OAuth Approval Atlas</a>
-  <nav class="nav" aria-label="Sections"><a href="#guides">Guides</a><a href="#basics">Basics</a><a href="#method">How we know</a><a href="#memo">Why I built it</a><a id="liveNav" href="https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ" target="_blank" rel="noopener" hidden style="color:var(--blue);font-weight:700">Live version with AI agent →</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#guides">Guides</a><a href="#basics">Basics</a><a href="#method">How we know</a><a href="#faq">FAQ</a><a href="#memo">Why I built it</a><a id="liveNav" href="https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ" target="_blank" rel="noopener" hidden style="color:var(--blue);font-weight:700">Live version with AI agent →</a></nav>
 </div></header>
 
 <style>
@@ -99,8 +99,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   <h1>How long until your users can <em>connect?</em></h1>
   <p class="lede">Some providers approve your OAuth app in minutes. Others take months and a paid audit. Find out before you promise a date.</p>
   <div class="ctas"><a class="btnw" href="#plan">Plan my launch</a><a class="btno" href="#guides">Browse guides</a></div>
+  <p class="covers"><span>Guides for</span> GitHub · Notion · Slack · HubSpot · Zoom · Gmail <span>+ any app, researched live</span></p>
 </div></section>
 <section class="hero" id="plan"><div class="wrap">
+  <h2 class="sech rv">Check your launch date <em>in 30 seconds</em></h2>
+  <p class="secsub rv">Tell it which apps your agent needs and what it does with them. You get a timeline, what's at risk, and what to do first.</p>
+  <ol class="threestep rv"><li><b>Pick your apps</b><span>Six with full guides, or research any other.</span></li><li><b>Say what your agent needs</b><span>Reading Gmail and sending from it are different reviews.</span></li><li><b>Follow the checklist</b><span>Each step says whether an agent or a person does it.</span></li></ol>
   <div class="planner">
     <div class="pick rv">
       <p class="step"><b>1</b>Apps your agent connects to</p>
@@ -128,9 +132,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .diff i{width:14px;height:6px;border-radius:3px;background:var(--line)}
 .badge{font-size:12px;font-weight:700;color:#a24d0f;background:#ef7d2d1c;border-radius:999px;padding:1px 8px;width:max-content}
 </style>
+<section class="sec" id="why"><div class="wrap">
+  <h2 class="rv">Why OAuth approval <em>stalls launches</em></h2>
+  <p class="sub rv">The setup takes an hour. What hurts is what nobody tells you until you're already late.</p>
+  <div class="dcards rv">
+    <div class="dcard"><i style="background:var(--d5)"></i><b>Hidden review queues</b><p>Google, Zoom and Slack's Marketplace review your app before strangers can use it. None of them publish how long it takes.</p></div>
+    <div class="dcard"><i style="background:var(--d4)"></i><b>Limits you find at customer 26</b><p>HubSpot stops unlisted apps at 25 installs. Slack throttles unlisted apps that read history. Both are easy to miss.</p></div>
+    <div class="dcard"><i style="background:var(--d3)"></i><b>Rules that change quietly</b><p>Five of the six providers changed their setup or rules since 2025. Old tutorials still describe the old ones.</p></div>
+  </div>
+</div></section>
+
 <section class="sec" id="guides"><div class="wrap">
-  <h2 class="rv">Guides</h2>
-  <p class="sub rv">Six hand-researched guides, from "no review at all" to "paid annual audit", plus any the agent has researched. Each opens in a side panel.</p>
+  <h2 class="rv">One clear path <em>for every provider</em></h2>
+  <p class="sub rv">Six hand-researched guides, from "no review at all" to "paid annual audit". Each opens in a side panel with a checklist.</p>
   <div class="cards rv" id="cards"></div>
   <h3 class="rv" style="font-size:19px;margin:30px 0 12px">Researched live by the agent</h3>
   <div class="cards rv" id="genCards"><p class="empty">Loading…</p></div>
@@ -143,7 +157,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .basics p{margin:0;color:var(--dim);font-size:15px}
 </style>
 <section class="sec" id="basics"><div class="wrap">
-  <h2 class="rv">OAuth in 60 seconds</h2>
+  <h2 class="rv">New to OAuth? <em>Start here</em></h2>
   <p class="sub rv">Six words cover everything on this page.</p>
   <div class="basics rv">
     <div><b>OAuth</b><p>Lets a user give your app access to their account without sharing their password. Like a valet key.</p></div>
@@ -170,7 +184,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .lab.tested{background:#2fa36b14;color:#1f7a4f;border-color:#2fa36b55;font-weight:700}.lab.docs{color:#2a3bc4}.lab.community{color:#8a5a00}.lab.estimate{color:#b02d1b}
 </style>
 <section class="sec" id="method"><div class="wrap">
-  <h2 class="rv">How we know what we know</h2>
+  <h2 class="rv">Honest about <em>what we know</em></h2>
   <p class="sub rv">Every claim carries a label, every timeline carries a confidence level, and every guide shows when it was last checked.</p>
   <div class="mgrid rv">
     <div class="panel"><h3>Evidence labels</h3><ul class="rub">
@@ -200,6 +214,31 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   </tbody></table></div>
   <p class="sub rv" style="margin-top:12px">Two of six attempts found something the docs got wrong or left out. That's why every guide should get a live attempt before it's published.</p>
 </div></section>
+
+<style>
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 4px;font-size:18px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--dim);transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 4px 20px;color:#3d3d3d;max-width:68ch}
+.cta{background:#0f0f0f;color:#fff;text-align:center;padding:84px 20px;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(30px,4.6vw,52px);font-weight:400;letter-spacing:-.03em;max-width:18ch;margin:0 auto 14px;position:relative}
+.cta h2 em{font-style:normal;background:var(--blue);padding:0 .12em}
+.cta p{color:#ffffffb3;margin:0 auto 28px;max-width:48ch;position:relative}
+.cta .ctas{position:relative}
+</style>
+<section class="sec" id="faq"><div class="wrap">
+  <h2 class="rv">Frequently asked <em>questions</em></h2>
+  <p class="sub rv">The things developers ask before they start.</p>
+  <div class="faq rv"><details><summary>Do I need my own OAuth app at all?</summary><p>Often not at first. Composio already has approved apps for all six providers here, so your users can connect today. You need your own when you want your name on the consent screen, custom scopes or your own rate limits. Then register it in parallel and switch when it's approved.</p></details><details><summary>How accurate are these timelines?</summary><p>Each one is a range with a confidence level. High means the provider publishes the rule or there's no review. Low means the range comes from developer forum reports. Plan around the far end of a low-confidence range.</p></details><details><summary>Why does Gmail take so long?</summary><p>Reading or managing mail uses Google's restricted scopes. Those need Google's verification plus a yearly security assessment by an approved third party. If your agent only sends email, the gmail.send scope skips the assessment and cuts weeks.</p></details><details><summary>Can an agent do the setup for me?</summary><p>Partly. An agent can fill forms, write the OAuth code and draft the paperwork reviewers ask for. A person still has to sign in, verify the domain, accept terms, pay for assessments and answer reviewers. Every step in a checklist is labelled with who does it.</p></details><details><summary>The app I need isn't listed. Can I still get a guide?</summary><p>Yes. Use “+ Any other app” in the planner. On the live version, an agent searches the provider's docs and developer forums and writes a guide in the same format in about a minute.</p></details><details><summary>What does “Seen on live form” mean?</summary><p>An agent opened the provider's real setup page and checked the claim there. It stopped before creating anything. Other labels mean the claim comes from official docs, community reports or our estimate.</p></details><details><summary>Is my plan saved? Can I share it?</summary><p>Your plan and checklist progress stay in your browser. “Copy link to this plan” gives a link that opens the same apps, choices and date for anyone.</p></details><details><summary>Is this an official Composio tool?</summary><p>No. It's an independent take-home project by Manan Ranka for Composio's APM Integrations role. It points to Composio's managed apps because they're the fastest path for most teams.</p></details></div>
+</div></section>
+<section class="cta"><div class="art l" aria-hidden="true"></div><div class="art r" aria-hidden="true"></div>
+  <h2>Know your launch date <em>before</em> you promise it</h2>
+  <p>Pick your apps, say what your agent needs, and get a plan you can forward to your team.</p>
+  <div class="ctas"><a class="btnw" href="#plan">Plan my launch</a><a class="btno" href="https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ" target="_blank" rel="noopener">Try the live AI version</a></div>
+</section>
 
 <style>
 .memo{padding:64px 0;border-top:1px solid var(--line)}
@@ -387,6 +426,26 @@ button{border-radius:2px;font-family:"Geist",system-ui,sans-serif}
 .out{border-radius:10px}
 details.more{border-radius:10px}
 .take{border-left-color:var(--blue);font-style:normal;color:#2b2b2b}.take b{color:var(--blue);font-family:"Geist"}
+/* explainer patterns */
+.covers{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#cfcfcf}
+.covers span{color:#7a7a7a}
+.sech{text-align:center;font-size:clamp(30px,3.8vw,44px);font-weight:400;letter-spacing:-.025em;margin:0 0 10px}
+.sech em,.sec h2 em{font-style:normal;color:var(--blue)}
+.secsub{text-align:center;color:var(--dim);max-width:58ch;margin:0 auto 26px;font-size:17px}
+.threestep{list-style:none;padding:0;margin:0 0 30px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:t;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+@media(max-width:760px){.threestep{grid-template-columns:minmax(0,1fr)}}
+.threestep li{counter-increment:t;padding:16px 18px;background:#fafafa;border-right:1px solid var(--line)}
+.threestep li:last-child{border-right:0}
+@media(max-width:760px){.threestep li{border-right:0;border-bottom:1px solid var(--line)}.threestep li:last-child{border-bottom:0}}
+.threestep li::before{content:"0" counter(t);font-family:var(--mono);font-size:12px;color:var(--blue);display:block;margin-bottom:6px}
+.threestep b{display:block;font-weight:500;font-size:17px}
+.threestep span{color:var(--dim);font-size:14.5px}
+.which{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+@media(max-width:560px){.which{grid-template-columns:minmax(0,1fr)}}
+.which div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.which h4{font-size:15px;margin-bottom:6px;font-weight:500}
+.which ul{margin:0;padding-left:18px}.which li{font-size:14.5px;margin:3px 0;color:#3d3d3d}
+.dcards{margin-top:26px}
 /* footer */
 .foot{background:#0f0f0f;color:#9a9a9a;text-align:center;font-size:14px;padding:36px 20px;line-height:1.9}
 .foot a{color:#fff}
@@ -691,7 +750,7 @@ let cur=null,lastFocus=null;
 const tag=(c,t)=>`<span class="tag ${esc(c)}">${esc(t)}</span>`;
 function renderGuide(g){
   cur=g.id;const d=Math.max(1,Math.min(5,+g.difficulty||3)),P=paths(g),pid=plan.get(g.id)||g._view||DEFPATH[g.id]||P[0].id,p=pathOf(g,pid),s=stat(p),M=MANAGED[g.id];
-  $('dCrumb').textContent=g.generated?'Agent-written guide':'Guide · checked 22 Dec 2026';
+  $('dCrumb').textContent=`Guides / ${g.name}`+(g.generated?' · agent-written':' · checked 22 Dec 2026');
   $('dPlan').textContent=plan.has(g.id)?'✓ In your plan':'+ Add to plan';
   $('dBody').innerHTML=`
   ${g.generated?`<div class="gen-note">Written by the live agent from a web search on ${esc(new Date(g.created||Date.now()).toLocaleDateString())}. Not yet reviewed by a person, so check the sources before relying on it.</div>`:''}
@@ -704,7 +763,7 @@ function renderGuide(g){
   <p class="vd">${esc(g.verdict)}</p>
   ${TAKE[g.id]?`<p class="take"><b>My take: </b>${esc(TAKE[g.id])}</p>`:''}
   <div class="dsec"><div class="managed"><span class="yes">✓ Fastest path: ${M?'launch on Composio\'s managed app today':'check for a Composio-managed app'}</span>
-    <p>Move to your own app later, when you need your name on the consent screen, custom scopes or your own rate limits.</p>
+    <div class="which"><div><h4>Use Composio's managed app if</h4><ul><li>you want users connecting this week</li><li>Composio's name on the consent screen is fine</li><li>standard scopes cover what your agent does</li></ul></div><div><h4>Register your own app if</h4><ul><li>you need your brand on the consent screen</li><li>you need custom scopes or your own rate limits</li><li>an enterprise customer requires it end to end</li></ul></div></div>
     <p><b>For ${esc(g.name)}:</b> ${esc(M?M.adv:'Look for "Composio-managed OAuth available" on the toolkit page. If it\'s there, launch on it and register your own app in parallel.')}</p>
     <p class="note"><a href="${esc(M?M.url:'https://docs.composio.dev/toolkits')}" target="_blank" rel="noopener">Composio docs</a> · existing connections stay on the old config when you switch</p></div></div>
   <div class="dsec"><h3>Checklist</h3><div class="prog"><div class="pbar"><i id="pfill"></i></div><span id="ptxt"></span></div>
