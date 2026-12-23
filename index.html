@@ -511,7 +511,8 @@ details.more{border-radius:10px}
 /* footer */
 .foot{background:#0f0f0f;color:#9a9a9a;text-align:center;font-size:14px;padding:36px 20px;line-height:1.9}
 .foot a{color:#fff}
-.foot .aff{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#6f6f6f}
+.foot .aff{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#a3a3a3}
+#target:focus,#target:focus-within{outline:3px solid var(--blue);outline-offset:2px}
 @media(max-width:600px){.hero>.wrap,.sec>.wrap,.memo>.wrap{padding:40px 16px}}
 </style>
 <div class="kmodal" id="kmodal" hidden role="dialog" aria-modal="true" aria-labelledby="kTitle"><div class="kbox">
@@ -531,7 +532,7 @@ details.more{border-radius:10px}
   <p class="note">Your key goes only to api.anthropic.com, never to this site or GitHub. Requests use your API credits: researching an app runs several web searches, drafting runs one short request. Use a key you can revoke. <button type="button" id="kForget" class="linkbtn">Forget my key</button></p>
 </div></div>
 <div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="gTitle" aria-hidden="true">
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="gTitle" aria-hidden="true" inert>
   <div class="dtop"><span class="sp" id="dCrumb">Guide</span><button id="dPlan" type="button"></button><button id="dCopy" type="button">Copy as Markdown</button><button class="x" id="dClose" type="button" aria-label="Close guide">×</button></div>
   <div class="dbody" id="dBody"></div>
 </aside>
@@ -554,11 +555,11 @@ function anthropicClient(key){
   const call=async(prompt,opts={})=>{
     const body={model:BYOK_MODEL,max_tokens:opts.max||(opts.json?CFG.maxTokensResearch:CFG.maxTokensDraft),messages:[{role:'user',content:prompt}]};
     if(opts.webSearch)body.tools=[{type:CFG.webSearchTool,name:'web_search',max_uses:CFG.maxSearches}];
-    let r;
-    try{r=await fetch(CFG.apiUrl,{method:'POST',signal:opts.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':CFG.apiVersion,'anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)})}
-    catch(e){if(e.name==='AbortError')throw e;throw Object.assign(new Error('network'),{code:'network'})}
-    if(!r.ok){let msg='';try{msg=(await r.json())?.error?.message||''}catch{}throw Object.assign(new Error(msg||('HTTP '+r.status)),{code:r.status===401||r.status===403?'bad_key':r.status===429?'rate_limited':'api_error',detail:msg})}
-    const d=await r.json();
+    let r;const tc=new AbortController(),lim=opts.timeout||(opts.webSearch?150000:45000),tt=setTimeout(()=>tc.abort(),lim);if(opts.signal)opts.signal.addEventListener('abort',()=>tc.abort(),{once:true});
+    try{r=await fetch(CFG.apiUrl,{method:'POST',signal:tc.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':CFG.apiVersion,'anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)})}
+    catch(e){clearTimeout(tt);if(e.name==='AbortError'){if(opts.signal?.aborted)throw e;throw Object.assign(new Error('timeout'),{code:'timeout'})}throw Object.assign(new Error('network'),{code:'network'})}
+    if(!r.ok){clearTimeout(tt);let msg='';try{msg=(await r.json())?.error?.message||''}catch{}throw Object.assign(new Error(msg||('HTTP '+r.status)),{code:r.status===401||r.status===403?'bad_key':r.status===429?'rate_limited':'api_error',detail:msg})}
+    let d;try{d=await r.json()}catch{clearTimeout(tt);throw Object.assign(new Error('bad response'),{code:'api_error'})}clearTimeout(tt);
     return{text:(d.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('')};
   };
   const s=(p,o)=>call(p,o);
@@ -673,7 +674,7 @@ steps:[
 {t:'Submit for review, choosing Public or Unlisted, with a test account for reviewers',d:'Reviewers check function, usability, compliance and scopes, then approve or send feedback.',w:'you',e:'docs'}],
 reqs:['Zoom account','Verified domain','Full listing assets even if unlisted','Test credentials for the reviewer','Privacy policy and support URL'],
 gotchas:[
-{t:'No external account can use your app before review. Ask a customer\'s users to join your Zoom account for a pilot, or wait.',e:'community'},
+{t:'Before review, only your own account can use the app, with one exception: a beta app\'s authorization URL can be shared with a limited number of outside users once Zoom approves the request. The link expires after 4 weeks unless renewed. Use it for a pilot while the review runs.',e:'docs'},
 {t:'Unlisted is not a shortcut: it still needs all metadata and the same review.',e:'community'},
 {t:'Domain verification often trips up apps hosted on tunnels or cloud subdomains (ngrok, azurewebsites). Use your own domain.',e:'community'},
 {t:'Review time is not published. Forum threads show apps waiting from late October into December.',e:'community'}],
@@ -682,7 +683,7 @@ blockers:[
 {p:'Stuck "Waiting for Zoom approval"',f:'Post in the Zoom Developer Forum Marketplace category with your app ID. Staff respond there.'}],
 agent:['Configure the app and minimal scopes','Draft the docs, support and privacy pages','Pre-check the submission against the review list'],
 you:['Create a real test account for reviewers','Verify the domain','Submit, and answer reviewer feedback'],
-sources:[['App review process (Zoom)','https://developers.zoom.us/docs/distribute/app-review-process/'],['App distribution (Zoom)','https://developers.zoom.us/docs/distribute/'],['Do I have to publish my app? (Zoom Dev Forum)','https://devforum.zoom.us/t/in-order-to-use-zoom-api-do-i-have-to-publish-my-app-at-the-marketplace/68068'],['Unlisted apps still need full metadata (Zoom Dev Forum)','https://devforum.zoom.us/t/publishing-a-multi-tenant-oauth-general-app-with-no-user-interface/143609'],['App submission threads (Zoom Dev Forum)','https://devforum.zoom.us/c/marketplace/submission/40']]},
+sources:[['App review process (Zoom)','https://developers.zoom.us/docs/distribute/app-review-process/'],['App distribution (Zoom)','https://developers.zoom.us/docs/distribute/'],['Sharing private and beta apps (Zoom)','https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps/'],['Do I have to publish my app? (Zoom Dev Forum)','https://devforum.zoom.us/t/in-order-to-use-zoom-api-do-i-have-to-publish-my-app-at-the-marketplace/68068'],['Unlisted apps still need full metadata (Zoom Dev Forum)','https://devforum.zoom.us/t/publishing-a-multi-tenant-oauth-general-app-with-no-user-interface/143609'],['App submission threads (Zoom Dev Forum)','https://devforum.zoom.us/c/marketplace/submission/40']]},
 
 {id:'gmail',name:'Google (Gmail)',cat:'Email',difficulty:5,firstHrs:1,prodHrs:1680,
 timeFirst:'About 1 hour for testing mode',timeProd:'1–3 weeks (send only) to 2–3 months (read mail)',review:'Brand + scope verification; annual paid security assessment for read access',
@@ -895,8 +896,8 @@ function wireGuide(g,p){
   $('fbForm').onsubmit=async e=>{e.preventDefault();const v=$('fbTime').value,m=$('fbMsg');if(!v){m.textContent='Pick how long it took first.';return}if(!db){m.textContent='Open this page on claude.ai while signed in to send a report.';return}
     try{await db.collection('reports').doc(g.id+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7)).set({app:g.id,need:p.id,took:v,note:$('fbNote').value.slice(0,280),created:Date.now()});m.textContent='Thanks, that goes straight into improving this guide.';$('fbForm').reset()}catch{m.textContent='Couldn\'t send it. You may only have view access to this page.'}};
 }
-function openG(id){const g=find(id);if(!g)return;lastFocus=document.activeElement;renderGuide(g);$('drawer').classList.add('on');$('drawer').setAttribute('aria-hidden','false');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('drawer').scrollTop=0;history.replaceState(null,'','#'+id);setTimeout(()=>$('dClose').focus(),60)}
-function closeG(){$('drawer').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');$('scrim').classList.remove('on');document.body.style.overflow='';cur=null;if(location.hash&&!location.hash.startsWith('#p-'))history.replaceState(null,'',location.pathname+location.search);lastFocus?.focus?.()}
+function openG(id){const g=find(id);if(!g)return;lastFocus=document.activeElement;renderGuide(g);$('drawer').inert=false;$('drawer').classList.add('on');$('drawer').setAttribute('aria-hidden','false');$('scrim').classList.add('on');document.body.style.overflow='hidden';$('drawer').scrollTop=0;history.replaceState(null,'','#'+id);setTimeout(()=>$('dClose').focus(),60)}
+function closeG(){$('drawer').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');$('drawer').inert=true;$('scrim').classList.remove('on');document.body.style.overflow='';cur=null;if(location.hash&&!location.hash.startsWith('#p-'))history.replaceState(null,'',location.pathname+location.search);lastFocus?.focus?.()}
 $('dClose').onclick=closeG;$('scrim').onclick=closeG;
 addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeG()});
 $('dPlan').onclick=()=>cur&&togglePlan(cur);
@@ -918,7 +919,7 @@ async function draft(g,p,k,btn){
 Task: ${ACT[k]}
 Write for a small startup building an AI agent product named [Your app]. Use [brackets] for anything you don't know. Plain text, no markdown tables.`;
   try{const r=await sample(req,{signal:ctl.signal,onText:({text})=>{out.textContent=text}});out.textContent=r.text;bar.classList.add('on');$('actCopy').onclick=()=>copy(r.text,$('actCopy'),'Copy draft')}
-  catch(e){if(e?.name!=='AbortError')out.textContent=e?.code==='bad_key'?'That API key was rejected. Check it and try again.':e?.code==='network'?'Couldn\'t reach the Anthropic API. Check your connection.':e?.code==='rate_limited'?'Too many requests. Try again in a minute.':e?.code==='not_granted'?'Allow Claude to run on this page, then try again.':'Couldn\'t write the draft. Try again.'}
+  catch(e){if(e?.name!=='AbortError')out.textContent=e?.code==='bad_key'?'That API key was rejected. Check it and try again.':e?.code==='network'?'Couldn\'t reach the Anthropic API. Check your connection.':e?.code==='rate_limited'?'Too many requests. Try again in a minute.':e?.code==='timeout'?'The agent took too long and was stopped. Try again, or try the app\'s website instead.':e?.code==='not_granted'?'Allow Claude to run on this page, then try again.':'Couldn\'t write the draft. Try again.'}
 }
 
 /* live research */
@@ -935,6 +936,8 @@ function prompt(app){return `You are an integrations researcher. Today is ${new 
 A developer building an AI agent wants users to connect "${app}" via OAuth. Research how to create an OAuth app with this provider and get it approved so any customer can connect (multi-tenant). Use the provider's official developer docs, changelogs and developer forums; prefer recent sources.
 Return ONLY JSON:
 {"found": true only if you found this provider's official developer docs and it offers OAuth for third-party apps; otherwise false,
+"notFoundReason": only when found is false: "no_oauth" if the app is real but its API uses API keys or another method instead of OAuth, else "unknown",
+"altAuth": only when notFoundReason is "no_oauth": the method it uses, max 6 words (e.g. "API key per account"),
 "name": the app's short name as users know it, max 3 words, no parentheses,"difficulty": 1-5 (1 register and go; 2 easy with an irreversible choice; 3 review or install caps to scale; 4 review before any other customer; 5 multi-stage verification or paid audit),
 "verdict": 2-3 plain sentences: how hard, and what decides the timeline,
 "useCases": 1-3 items {"label": max 3 words e.g. "Read data","Write data","Any access","lowDays": number,"highDays": number (calendar days until any customer can connect),"confidence": "high"|"medium"|"low","review": short phrase,"why": one sentence} — split only when needed access changes the review,
@@ -945,17 +948,17 @@ async function research(app){
   if(busy)return;busy=true;const st=$('status'),t0=Date.now(),msgs=['Finding the developer docs','Reading the review rules','Checking forums for real wait times','Writing the guide'];
   const tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);st.textContent=`Researching ${app} · ${msgs[Math.min(3,Math.floor(s/18))]}… ${s}s`},700);
   try{let web=false;try{web=!!(await sample.limits())?.webSearch}catch{}
-    const raw=await sample.json(prompt(app),{webSearch:web,modelTier:'complex'})||{};
-    if(raw.found===false||isNotFound(raw.name,raw.verdict)){clearInterval(tick);st.textContent=`Couldn't find an OAuth developer program for "${app}". Check the spelling, or paste the app's website instead (like zoho.com).`;return}
+    const raw=await Promise.race([sample.json(prompt(app),{webSearch:web,modelTier:'complex'}),new Promise((_,no)=>setTimeout(()=>no(Object.assign(new Error('timeout'),{code:'timeout'})),180000))])||{};
+    if(raw.found===false||isNotFound(raw.name,raw.verdict)){clearInterval(tick);st.textContent=raw.notFoundReason==='no_oauth'?`${String(raw.name||app).slice(0,40)} doesn't offer OAuth for other apps${raw.altAuth?`: it uses ${String(raw.altAuth).slice(0,60)}`:''}. There's no OAuth app to register or get approved, so each user connects with their own credentials.`:`Couldn't find an OAuth developer program for "${app}". Check the spelling, or paste the app's website instead (like zoho.com).`;return}
     const g=clean(raw,app);
     if(!web)g.verdict='(Written without web search.) '+g.verdict;
     clearInterval(tick);GEN[g.id]=g;plan.set(g.id,paths(g)[0].id);savePlan();refresh();st.textContent=`Added ${g.name}. Tap its name to open the guide.`;
     if(db){try{await db.collection('guides').doc(g.id).set(g)}catch{}}
     if(STATIC)LS.set('oaa-gen-v1',Object.values(GEN).filter(x=>!x.example));
-  }catch(e){st.textContent=e?.code==='bad_key'?'That API key was rejected. Check it and try again.':e?.code==='network'?'Couldn\'t reach the Anthropic API. Check your connection.':e?.code==='rate_limited'?'Too many requests. Try again in a minute.':e?.code==='not_granted'?'Allow Claude to run on this page, then try again.':'Couldn\'t research that one. Try the app\'s website.'}
+  }catch(e){st.textContent=e?.code==='bad_key'?'That API key was rejected. Check it and try again.':e?.code==='network'?'Couldn\'t reach the Anthropic API. Check your connection.':e?.code==='rate_limited'?'Too many requests. Try again in a minute.':e?.code==='timeout'?'The agent took too long and was stopped. Try again, or try the app\'s website instead.':e?.code==='not_granted'?'Allow Claude to run on this page, then try again.':'Couldn\'t research that one. Try the app\'s website.'}
   finally{clearInterval(tick);busy=false}
 }
-$('otherForm').onsubmit=e=>{e.preventDefault();const v=$('other').value.trim();if(!v)return;const q=v.toLowerCase(),g=all().find(x=>x.name.toLowerCase().includes(q)||x.id===q);
+$('otherForm').onsubmit=e=>{e.preventDefault();const v=$('other').value.trim();if(!v)return;const q=v.toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#]/)[0].replace(/\.(com|io|so|app|dev|ai|co|net|org)$/,'').replace(/^(mail|app|api|developers?)\./,'').trim(),ALIAS={google:'gmail',googlemail:'gmail','zoom.us':'zoom',zoomus:'zoom'},g=q&&(find(ALIAS[q]||q)||find('g-'+q)||all().find(x=>x.name.toLowerCase().includes(q)));
   if(g){if(!plan.has(g.id))togglePlan(g.id);$('status').textContent=`${g.name} is in your plan.`}else if(!sample){$('status').innerHTML=STATIC?`Researching new apps needs the AI agent. <button type="button" class="linkbtn" data-byok>Add your Anthropic API key</button> to run it here, or ${liveLink('use the live version →')}`:'Researching new apps works when this page is opened on claude.ai while signed in.'}else research(v);$('other').value=''};
 
 /* events */
@@ -993,10 +996,10 @@ function setupKey(){
     const v=inp.value.trim().replace(/^["']|["']$/g,'');if(!v||busy)return;
     if(!/^sk-ant-/.test(v)){say('That doesn\'t look like an Anthropic key. Keys start with sk-ant-. Make sure you copied the whole thing.','bad');return}
     busy=true;say('Checking your key…');
-    try{await anthropicClient(v)('Reply with OK.',{max:5});
+    try{await anthropicClient(v)('Reply with OK.',{max:5,timeout:30000});
       try{const keep=$('kRemember').checked;(keep?localStorage:sessionStorage).setItem('oaa-key',v);(keep?sessionStorage:localStorage).removeItem('oaa-key')}catch{}
       sample=anthropicClient(v);inp.value='';say('It works. The AI agent is on.','ok');steps();if(cur)renderGuide(find(cur));$('kTryResearch').focus()}
-    catch(e){say(e.code==='bad_key'?'Anthropic didn\'t accept that key. Check you copied all of it; a brand-new key can take a minute to work.':e.code==='network'?'Couldn\'t reach Anthropic. Check your internet connection, then paste again.':/credit|billing|balance/i.test(e.detail||'')?'Your Anthropic account needs credit. Add some in the Console under Billing, then paste again.':'Something went wrong: '+(e.detail||e.message)+'. Try again in a moment.','bad')}
+    catch(e){say(e.code==='bad_key'?'Anthropic didn\'t accept that key. Check you copied all of it; a brand-new key can take a minute to work.':e.code==='network'?'Couldn\'t reach Anthropic. Check your internet connection, then paste again.':e.code==='timeout'?'Anthropic didn\'t answer in time. Press Enter in the box to try again.':e.code==='rate_limited'?'Anthropic says too many requests right now. Wait a minute, then press Enter in the box.':/credit|billing|balance/i.test(e.detail||'')?'Your Anthropic account needs credit. Add some in the Console under Billing, then paste again.':'Something went wrong: '+(e.detail||e.message)+'. Try again in a moment.','bad')}
     finally{busy=false}};
   inp.addEventListener('paste',()=>setTimeout(check,30));
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check()}});
