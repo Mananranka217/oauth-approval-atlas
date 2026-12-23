@@ -96,23 +96,23 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 </style>
 <section class="herodark" id="start"><div class="art l" aria-hidden="true"></div><div class="art r" aria-hidden="true"></div><div class="wrap">
   <p class="kick">For teams building AI agents</p>
-  <h1>How long until your users can <em>connect?</em></h1>
-  <p class="lede">Some providers approve your OAuth app in minutes. Others take months and a paid audit. Find out before you promise a date.</p>
+  <h1>How long until your users can connect their <em id="rot" aria-live="off">Gmail</em>?</h1>
+  <p class="lede">Get a timeline and a step-by-step checklist for getting your OAuth app approved by each provider, before you promise a launch date.</p>
   <div class="ctas"><a class="btnw" href="#plan">Plan my launch</a><a class="btno" href="#guides">Browse guides</a></div>
   <p class="covers"><span>Guides for</span> GitHub · Notion · Slack · HubSpot · Zoom · Gmail <span>+ any app, researched live</span></p>
 </div></section>
 <section class="hero" id="plan"><div class="wrap">
   <h2 class="sech rv">Check your launch date <em>in 30 seconds</em></h2>
   <p class="secsub rv">Tell it which apps your agent needs and what it does with them. You get a timeline, what's at risk, and what to do first.</p>
-  <ol class="threestep rv"><li><b>Pick your apps</b><span>Six with full guides, or research any other.</span></li><li><b>Say what your agent needs</b><span>Reading Gmail and sending from it are different reviews.</span></li><li><b>Follow the checklist</b><span>Each step says whether an agent or a person does it.</span></li></ol>
+  <ol class="threestep rv"><li><b>Pick your apps</b><span>Six with full guides, or research any other.</span></li><li><b>Say what your agent needs</b><span>The same app can take a day or three months, depending on access.</span></li><li><b>Follow the checklist</b><span>Each step says whether an agent or a person does it.</span></li></ol>
   <div class="planner">
     <div class="pick rv">
-      <p class="step"><b>1</b>Apps your agent connects to</p>
+      <p class="step">Apps your agent connects to</p>
       <div class="chips" id="chips"></div>
       <form class="other" id="otherForm"><label for="other" style="position:absolute;left:-9999px">Another app</label><input id="other" placeholder="e.g. Salesforce or linear.app" autocomplete="off"><button type="submit">Research it</button></form>
       <div class="status" id="status" role="status"></div>
       <div class="needs" id="needs"></div>
-      <div class="datebox"><p class="step"><b>2</b>Launch date <span style="font-weight:500">(optional)</span></p>
+      <div class="datebox"><p class="step">Launch date <span style="font-weight:500">(optional)</span></p>
         <div class="dates"><label for="target" style="position:absolute;left:-9999px">Target launch date</label><input type="date" id="target"><button type="button" data-plus="14">+2 weeks</button><button type="button" data-plus="30">+1 month</button><button type="button" data-plus="90">+3 months</button></div></div>
     </div>
     <div class="result rv" id="result" aria-live="polite"></div>
@@ -146,7 +146,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   <h2 class="rv">One clear path <em>for every provider</em></h2>
   <p class="sub rv">Six hand-researched guides, from "no review at all" to "paid annual audit". Each opens in a side panel with a checklist.</p>
   <div class="cards rv" id="cards"></div>
-  <h3 class="rv" style="font-size:19px;margin:30px 0 12px">Researched live by the agent</h3>
+  <h3 class="rv" style="font-size:19px;margin:30px 0 6px">Researched live by the agent</h3>
+  <p class="sub rv" id="genNote" hidden style="text-align:left;margin:0 0 12px;font-size:15px">Real output from the live agent, captured 23 Dec 2026, so you can see it without signing in. <a href="https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ" target="_blank" rel="noopener">Research any app yourself on the live version →</a></p>
   <div class="cards rv" id="genCards"><p class="empty">Loading…</p></div>
 </div></section>
 
@@ -215,30 +216,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   <p class="sub rv" style="margin-top:12px">Two of six attempts found something the docs got wrong or left out. That's why every guide should get a live attempt before it's published.</p>
 </div></section>
 
-<style>
-.faq{max-width:820px;margin:0 auto}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 4px;font-size:18px;font-weight:500}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--dim);transition:transform .25s var(--ease)}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq p{margin:0 4px 20px;color:#3d3d3d;max-width:68ch}
-.cta{background:#0f0f0f;color:#fff;text-align:center;padding:84px 20px;position:relative;overflow:hidden}
-.cta h2{font-size:clamp(30px,4.6vw,52px);font-weight:400;letter-spacing:-.03em;max-width:18ch;margin:0 auto 14px;position:relative}
-.cta h2 em{font-style:normal;background:var(--blue);padding:0 .12em}
-.cta p{color:#ffffffb3;margin:0 auto 28px;max-width:48ch;position:relative}
-.cta .ctas{position:relative}
-</style>
-<section class="sec" id="faq"><div class="wrap">
-  <h2 class="rv">Frequently asked <em>questions</em></h2>
-  <p class="sub rv">The things developers ask before they start.</p>
-  <div class="faq rv"><details><summary>Do I need my own OAuth app at all?</summary><p>Often not at first. Composio already has approved apps for all six providers here, so your users can connect today. You need your own when you want your name on the consent screen, custom scopes or your own rate limits. Then register it in parallel and switch when it's approved.</p></details><details><summary>How accurate are these timelines?</summary><p>Each one is a range with a confidence level. High means the provider publishes the rule or there's no review. Low means the range comes from developer forum reports. Plan around the far end of a low-confidence range.</p></details><details><summary>Why does Gmail take so long?</summary><p>Reading or managing mail uses Google's restricted scopes. Those need Google's verification plus a yearly security assessment by an approved third party. If your agent only sends email, the gmail.send scope skips the assessment and cuts weeks.</p></details><details><summary>Can an agent do the setup for me?</summary><p>Partly. An agent can fill forms, write the OAuth code and draft the paperwork reviewers ask for. A person still has to sign in, verify the domain, accept terms, pay for assessments and answer reviewers. Every step in a checklist is labelled with who does it.</p></details><details><summary>The app I need isn't listed. Can I still get a guide?</summary><p>Yes. Use “+ Any other app” in the planner. On the live version, an agent searches the provider's docs and developer forums and writes a guide in the same format in about a minute.</p></details><details><summary>What does “Seen on live form” mean?</summary><p>An agent opened the provider's real setup page and checked the claim there. It stopped before creating anything. Other labels mean the claim comes from official docs, community reports or our estimate.</p></details><details><summary>Is my plan saved? Can I share it?</summary><p>Your plan and checklist progress stay in your browser. “Copy link to this plan” gives a link that opens the same apps, choices and date for anyone.</p></details><details><summary>Is this an official Composio tool?</summary><p>No. It's an independent take-home project by Manan Ranka for Composio's APM Integrations role. It points to Composio's managed apps because they're the fastest path for most teams.</p></details></div>
-</div></section>
-<section class="cta"><div class="art l" aria-hidden="true"></div><div class="art r" aria-hidden="true"></div>
-  <h2>Know your launch date <em>before</em> you promise it</h2>
-  <p>Pick your apps, say what your agent needs, and get a plan you can forward to your team.</p>
-  <div class="ctas"><a class="btnw" href="#plan">Plan my launch</a><a class="btno" href="https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ" target="_blank" rel="noopener">Try the live AI version</a></div>
-</section>
+
 
 <style>
 .memo{padding:64px 0;border-top:1px solid var(--line)}
@@ -285,6 +263,31 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   </ol>
   <div class="mfoot rv"><a class="btn" href="https://claude.ai/artifact/PeYXEfBxQCbtx3gEQgKxpR" target="_blank" rel="noopener">Read the full memo →</a><span>Who it's for, all six decisions, metrics, and what I chose not to build. · <a href="https://www.linkedin.com/in/mananranka/" target="_blank" rel="noopener">LinkedIn</a></span></div>
 </div></section>
+
+<style>
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 4px;font-size:18px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--dim);transition:transform .25s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 4px 20px;color:#3d3d3d;max-width:68ch}
+.cta{background:#0f0f0f;color:#fff;text-align:center;padding:84px 20px;position:relative;overflow:hidden}
+.cta h2{font-size:clamp(30px,4.6vw,52px);font-weight:400;letter-spacing:-.03em;max-width:18ch;margin:0 auto 14px;position:relative}
+.cta h2 em{font-style:normal;background:var(--blue);padding:0 .12em}
+.cta p{color:#ffffffb3;margin:0 auto 28px;max-width:48ch;position:relative}
+.cta .ctas{position:relative}
+</style>
+<section class="sec" id="faq"><div class="wrap">
+  <h2 class="rv">Frequently asked <em>questions</em></h2>
+  <p class="sub rv">The things developers ask before they start.</p>
+  <div class="faq rv"><details><summary>How accurate are these timelines?</summary><p>Each one is a range with a confidence level. High means the provider publishes the rule or there's no review. Low means the range comes from developer forum reports. Plan around the far end of a low-confidence range.</p></details><details><summary>Can an agent do the setup for me?</summary><p>Partly. An agent can fill forms, write the OAuth code and draft the paperwork reviewers ask for. A person still has to sign in, verify the domain, accept terms, pay for assessments and answer reviewers. Every step in a checklist is labelled with who does it.</p></details><details><summary>The app I need isn't listed. Can I still get a guide?</summary><p>Yes. Use “+ Any other app” in the planner. On the live version, an agent searches the provider's docs and developer forums and writes a guide in the same format in about a minute.</p></details><details><summary>What does “Seen on live form” mean?</summary><p>An agent opened the provider's real setup page and checked the claim there. It stopped before creating anything. Other labels mean the claim comes from official docs, community reports or our estimate.</p></details><details><summary>Is my plan saved? Can I share it?</summary><p>Your plan and checklist progress stay in your browser. “Copy link to this plan” gives a link that opens the same apps, choices and date for anyone.</p></details><details><summary>Is this an official Composio tool?</summary><p>No. It's an independent take-home project by Manan Ranka for Composio's APM Integrations role. It points to Composio's managed apps because they're the fastest path for most teams.</p></details></div>
+</div></section>
+<section class="cta"><div class="art l" aria-hidden="true"></div><div class="art r" aria-hidden="true"></div>
+  <h2>Know your launch date <em>before</em> you promise it</h2>
+  <p>Pick your apps, say what your agent needs, and get a plan you can forward to your team.</p>
+  <div class="ctas"><a class="btnw" href="#plan">Plan my launch</a><a class="btno" href="https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ" target="_blank" rel="noopener">Try the live AI version</a></div>
+</section>
 
 
 <style>
@@ -371,13 +374,14 @@ button{border-radius:2px;font-family:"Geist",system-ui,sans-serif}
 .btnw,.btno{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;font-family:var(--mono);text-transform:uppercase;font-size:14px;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s}
 .btnw{background:#fff;color:#0f0f0f}.btnw:hover{background:#dcdcdc}
 .btno{border:1px solid #ffffff4d;color:#fff}.btno:hover{background:#ffffff14}
-.art{position:absolute;top:0;bottom:0;width:30%;pointer-events:none;opacity:.85;
- background:repeating-linear-gradient(90deg,#14a3a8 0 3px,transparent 3px 9px),linear-gradient(180deg,transparent 8%,#0007cd 30%,#14a3a8 52%,#0007cd 74%,transparent 92%);
- background-blend-mode:multiply;background-size:9px 100%,100% 220%;animation:drift 14s linear infinite}
-.art.l{left:0;-webkit-mask:linear-gradient(90deg,#000 0,transparent 100%);mask:linear-gradient(90deg,#000 0,transparent 100%)}
-.art.r{right:0;-webkit-mask:linear-gradient(270deg,#000 0,transparent 100%);mask:linear-gradient(270deg,#000 0,transparent 100%);animation-direction:reverse}
-@keyframes drift{to{background-position:0 0,0 220%}}
-@media(max-width:700px){.art{width:22%;opacity:.5}.herodark{padding:64px 0 56px}}
+.art{position:absolute;top:0;bottom:0;width:15%;pointer-events:none;opacity:.32;
+ background:repeating-linear-gradient(90deg,#14a3a8 0 2px,transparent 2px 10px);
+ -webkit-mask:linear-gradient(180deg,transparent 0,#000 25%,#000 75%,transparent 100%);mask:linear-gradient(180deg,transparent 0,#000 25%,#000 75%,transparent 100%)}
+.art.l{left:0}.art.r{right:0}
+.art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0f0f0f 0,transparent 100%)}
+.art.l::after{background:linear-gradient(270deg,#0f0f0f 0,transparent 100%)}
+.herodark::before{content:"";position:absolute;left:50%;top:44%;width:min(760px,90%);height:320px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#0007cd33,transparent);pointer-events:none}
+@media(max-width:700px){.art{width:10%;opacity:.25}.herodark{padding:64px 0 56px}}
 /* framed white column, like a page within a page */
 .hero,.sec,.memo{background:transparent;border:0;padding:0}
 .hero>.wrap,.sec>.wrap,.memo>.wrap{background:#fff;border-inline:1px solid var(--line);border-top:1px solid var(--line);padding:56px 28px}
@@ -426,6 +430,9 @@ button{border-radius:2px;font-family:"Geist",system-ui,sans-serif}
 .out{border-radius:10px}
 details.more{border-radius:10px}
 .take{border-left-color:var(--blue);font-style:normal;color:#2b2b2b}.take b{color:var(--blue);font-family:"Geist"}
+/* rotating app name */
+#rot{display:inline-block;transition:opacity .28s var(--ease),transform .28s var(--ease)}
+#rot.out{opacity:0;transform:translateY(.25em)}
 /* explainer patterns */
 .covers{margin:34px 0 0;font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#cfcfcf}
 .covers span{color:#7a7a7a}
@@ -654,6 +661,8 @@ let isExample=!LS.get('oaa-plan-v2',null);
 const savePlan=()=>{isExample=false;LS.set('oaa-plan-v2',Object.fromEntries(plan))};
 
 const GEN={};
+/* real output from the live agent, shown on the static version (captured 23 Dec 2026) */
+const SAMPLES=[{"agent": ["Write the authorization-code flow with S256 PKCE and the token exchange", "Add refresh-token rotation, reconnect on invalid_grant, and retry with backoff on 429", "Store encrypted tokens per workspace", "Draft the Integration Directory submission text"], "blockers": [{"f": "Open the app from linear.app/settings/api, turn on Public, and save.", "p": "Users in other workspaces can't authorize the app"}, {"f": "Store refresh_token and expires_in, refresh before the token expires, and save the rotated refresh token each time.", "p": "Connections stop working after about a day"}, {"f": "Submit it to Linear's Integration Directory through integrations@linear.app with polished assets, and allow time for the manual review.", "p": "Your agent needs to appear as an app user in customer workspaces and/or be discoverable"}], "created": 1798004292699, "difficulty": 1, "generated": true, "gotchas": [{"e": "docs", "t": "Since April 1, 2026, every Linear OAuth app uses short-lived access tokens with refresh tokens. A refresh token expires 30 days after it was issued, so connections that sit idle longer than that need to be authorized again."}, {"e": "community", "t": "Linear rotates the refresh token on every refresh. If you don't save the new one, the next refresh fails and the user has to reconnect."}, {"e": "docs", "t": "Using actor=app with the authorization-code grant still requires refresh tokens. Client-credentials tokens act as the app, last 30 days, and come with no refresh token."}, {"e": "docs", "t": "Linear now rate limits OAuth token requests and may return 429 with a Retry-After header."}, {"e": "docs", "t": "Directory listing is selective. Linear says it generally doesn't accept scripts, low-effort or vibe-coded apps, or apps from hobbyists."}], "id": "g-linear", "name": "Linear", "paths": [{"conf": "high", "hi": 1, "id": "u0", "label": "Any access", "lo": 0, "review": "None, Public toggle", "why": "Linear's docs describe self-serve OAuth app creation. Guides from integration platforms say the Public switch alone lets other workspaces install the app, with scopes like read, write, issues:create and admin."}, {"conf": "low", "hi": 45, "id": "u1", "label": "Directory-listed agent", "lo": 7, "review": "Manual directory curation", "why": "Linear's agent docs say to submit your agent to the Integration Directory to make it available to other workspaces. Linear only accepts integrations it finds useful and that come from formal companies, and it publishes no SLA, so the day range is an estimate."}], "reqs": ["A Linear workspace, ideally one used only for the app", "HTTPS callback URL(s) registered on the app", "Public toggle turned on", "Client ID and Client Secret stored securely on the server", "Refresh-token handling that saves the new rotated refresh token every time", "Per-workspace token storage, because each token is tied to one Linear workspace"], "review": "None, Public toggle", "sources": [["Linear OAuth 2.0 authentication", "https://linear.app/developers/oauth-2-0-authentication"], ["Linear changelog: OAuth refresh tokens (Sept 2025)", "https://linear.app/changelog/2025-09-19-auto-apply-triage-suggestions"], ["Linear changelog", "https://linear.app/changelog"], ["Linear Integration Directory docs", "https://linear.app/docs/integration-directory"], ["Linear Agents: Getting Started", "https://linear.app/developers/agents"], ["Linear API: Getting started", "https://linear.app/developers/graphql"], ["Nango: Register your own Linear OAuth app", "https://nango.dev/docs/api-integrations/linear/how-to-register-your-own-linear-api-oauth-app"]], "steps": [{"d": "Linear recommends building the app inside a separate workspace so that every admin, not just the person who created it, can manage the app.", "e": "docs", "t": "Create a dedicated workspace", "w": "you"}, {"d": "Go to linear.app/settings/api, then OAuth Applications, then New OAuth application. Enter the app name, developer name and URL, and your callback URLs. Copy the Client ID and Client Secret.", "e": "community", "t": "Register the OAuth application", "w": "you"}, {"d": "With Public off, only your own workspace can authorize the app. Turn it on so any customer's workspace can connect.", "e": "community", "t": "Turn on Public", "w": "you"}, {"d": "Authorize at https://linear.app/oauth/authorize and exchange the code at https://api.linear.app/oauth/token. Access tokens last 24 hours. Refresh tokens rotate on every refresh and expire after 30 days. If you use PKCE, it must use S256.", "e": "docs", "t": "Build the auth-code flow with refresh tokens", "w": "agent"}, {"d": "Ask only for the scopes you need, such as read, write or issues:create. When a refresh fails with invalid_grant, prompt the user to connect again.", "e": "docs", "t": "Request minimal scopes and handle reconnects", "w": "agent"}, {"d": "Email integrations@linear.app or use the submission form, and include your listing assets. Do this if you want to be listed, or if your agent runs as an app user for other workspaces.", "e": "docs", "t": "Optionally submit to the Integration Directory", "w": "both"}], "verdict": "Linear is a register-and-go provider. You create an OAuth app in your workspace settings, turn on the Public toggle, and any Linear workspace can authorize it. There is no review and no install cap. What decides the timeline is mostly your own build work, especially rotating refresh tokens. The one open question is whether you want to be listed in Linear's Integration Directory, or whether your agent shows up as a Linear 'app user' (actor=app). Listing is a manual review where Linear picks which apps it accepts.", "you": ["Create the Linear workspace and register the OAuth app", "Turn on Public and register your production callback URLs", "Keep the Client Secret safe and decide which scopes to request", "Submit to the Integration Directory and talk to Linear if you need a listing"], "example": true}, {"agent": ["Fill in the New App form (name, URLs, redirect URI) once you are signed in", "Write the OAuth code flow, token refresh, tenant selection and disconnect handling", "Map the features you need to the minimal granular scopes", "Draft scope justifications and an App Store listing for certification"], "blockers": [{"f": "Upgrade to Core for 50 connections, revoke connections you no longer use, and apply for certification early so you can reach Plus.", "p": "You hit the connection limit and new customers can't connect ('needs to complete certification' or a limit-reached error)."}, {"f": "Request only the scopes you need and be ready to explain each one. Run a paid beta on the Core tier to get about 10 active organisations before you apply.", "p": "Certification stalls because you don't have enough active customers or your scope use isn't justified."}, {"f": "Upgrade the tier, cache or sync data instead of re-reading it, and watch the API Egress Usage dashboard.", "p": "Starter's 1,000 calls per org per day, or the egress allowance, throttles the agent's data reads."}], "cat": "Accounting / bookkeeping API", "created": 1797941241074, "difficulty": 4, "generated": true, "gotchas": [{"e": "docs", "t": "The old 25-connection limit for uncertified apps is gone. New apps start on Starter with 5 connections, and many older tutorials still say 25."}, {"e": "docs", "t": "Each Xero organisation can only connect a few uncertified apps. Xero's docs say 5, while some third-party guides say 2. Your app can be blocked at a customer because of other apps they already use."}, {"e": "community", "t": "Old code samples that request accounting.transactions will fail on new apps with invalid_scope or insufficient_scope errors. Use the granular scopes."}, {"e": "docs", "t": "Connections stay active until you revoke them, even if tokens expire, and they count toward your paid tier. Certification also requires a process that removes unused connections."}, {"e": "docs", "t": "The Journals endpoint (as opposed to Manual Journals) for multi-organisation apps needs the Advanced tier plus a security assessment and use-case approval."}], "id": "g-xero", "name": "Xero", "reqs": ["Xero developer account with MFA", "HTTPS redirect URI", "Credit card on the developer account for Core or higher (paid in AUD)", "Granular scopes plus offline_access", "About 10 active customer connections before certification", "Acceptance of Xero's Developer Platform and Commercial Terms"], "review": "App Partner certification (checkpoint-based review plus 10 active customer connections) is needed for more than 50 connections", "sources": [["Xero Developer Pricing", "https://developer.xero.com/pricing"], ["Certification checkpoints — Xero Developer", "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/"], ["Managing Connections — Xero Developer", "https://developer.xero.com/documentation/best-practices/managing-connections/connections/"], ["Scopes — Xero Developer", "https://developer.xero.com/documentation/guides/oauth2/scopes/"], ["Xero Developer FAQ", "https://developer.xero.com/faq"], ["Xero Developer Community: Login error needs certification", "https://community.xero.com/developer/discussion/124574507"], ["Apideck: Xero API Pricing and the App Partner Program", "https://www.apideck.com/blog/xero-api-pricing-and-the-app-partner-program"]], "steps": [{"d": "Sign up at developer.xero.com, turn on MFA, go to My Apps > New App and choose a Web app (or PKCE for public clients). Add an absolute HTTPS redirect URI that matches your OAuth call exactly. Copy the client ID and generate a client secret.", "e": "community", "t": "Create a developer account and a Web app", "w": "both"}, {"d": "Apps created on or after 2 March 2026 only accept the new granular scopes (for example accounting.invoices or accounting.payments.read). The old broad scopes like accounting.transactions are rejected. Include offline_access to get refresh tokens: access tokens last 30 minutes and refresh tokens last 60 days. After the user consents, call GET /connections to get the tenant ID and send it in the xero-tenant-id header.", "e": "docs", "t": "Request granular scopes and offline_access", "w": "agent"}, {"d": "Starter is free but capped at 5 connections and 1,000 API calls per org per day. Core costs A$35/month for up to 50 connections and 10 GB of egress. Only data you pull out of Xero (egress) is metered; writing into Xero is unlimited. Plans are billed per app to the card on your developer account.", "e": "docs", "t": "Build on Starter, then upgrade to Core", "w": "you"}, {"d": "Implement the required checkpoints: connection handling, branding and naming, App Launcher, minimal scopes, error handling, data integrity, account and payment mapping, and taxes. Your UI should show the connected organisation's name and the connection status, offer a disconnect button, and handle disconnects that happen on Xero's side.", "e": "docs", "t": "Meet the certification checkpoints", "w": "both"}, {"d": "Xero's developer homepage says you need ten customers to get certified. Some older third-party guides say three. Once you have them, click Become a Xero App Partner on your app's details page and work through the review with Xero's team. When you pass, Xero moves you to the Plus tier (up to 1,000 connections).", "e": "docs", "t": "Onboard real customers and apply as an App Partner", "w": "you"}, {"d": "Listing on the App Store requires Plus or higher. Advanced (10,000 connections) and Enterprise require an initial and annual security assessment. Certified partners also complete an annual recertification.", "e": "docs", "t": "Optional: list on the App Store and plan for security reviews", "w": "you"}], "timeFirst": "Under 1 hour", "timeProd": "1-3 months (you need 10 live customers, then a certification review)", "verdict": "Getting a client ID and secret is quick and self-serve. Going multi-tenant is harder. Since 2 March 2026 Xero charges per app in tiers: the free Starter plan allows only 5 connected organisations and the paid Core plan (A$35/month) allows 50. Going past 50 means the Plus tier (A$245/month), which requires App Partner certification. Your timeline depends mostly on how fast you can get about 10 real paying customers connected and pass Xero's certification checkpoints. The review itself is a back-and-forth with Xero, not a single submission.", "you": ["Sign in to the developer portal and complete MFA", "Choose the paid tier and add a credit card", "Accept Xero's developer and commercial terms, and recruit the 10 customers needed for certification", "Answer the certification reviewers and any security assessments"], "example": true}];
 const all=()=>[...LIB,...Object.values(GEN)];
 const find=id=>all().find(g=>g.id===id);
 const sn=g=>g.id==='gmail'?'Gmail':g.name;
@@ -711,7 +720,7 @@ function drawResult(){
   if(lows.length)recs.push(`<b>Add buffer for ${esc(lows.map(x=>sn(x.g)).join(', '))}.</b> Those ranges come from forum reports, not published times.`);
   const human=it.reduce((n,x)=>n+(x.g.steps||[]).filter(s=>s.w==='you').length,0);
   if(human)recs.push(`<b>${human} steps need a person</b> (sign-ins, legal pages, review replies). Give each app an owner.`);
-  R.innerHTML=`<p class="verdictH">${esc(H)}</p><p class="verdictS">${esc(S)}</p>${isExample?'<p class="example">Example plan. Change the apps to make it yours.</p>':''}
+  R.innerHTML=`<p class="verdictH">${esc(H)}</p><p class="verdictS">${esc(S)}</p>${isExample?'<p class="example">Example: an agent that sends email and posts in Slack. Change the apps to make it yours.</p>':''}
   <div class="tl" id="tl">${it.map(x=>{const s=stat(x.p),c=DCOL[x.g.difficulty]||'var(--d3)';return `<div class="tlrow"><button class="nm" data-open="${esc(x.g.id)}">${esc(sn(x.g))}<small>${esc(x.p.label)}</small></button><div class="track"><div class="band pre" data-l="0" data-w="${x.p.lo/max*100}" style="background:${c}"></div><div class="band" data-l="${x.p.lo/max*100}" data-w="${Math.max(2.5,(x.p.hi-x.p.lo)/max*100)}" style="background:${c}"></div></div></div><div class="tlab"><span>${esc(rng(x.p.lo,x.p.hi))}</span><span class="conf ${x.p.conf}">${esc(x.p.conf)}</span>${s?`<span class="st ${s[0]}">${esc(s[1])}</span>`:''}</div>`}).join('')}
   ${L!=null&&L>=0?`<div class="target" id="tgt" data-l="Launch" style="left:calc(8.5em + 10px)"></div>`:''}</div>
   <ul class="recs">${recs.slice(0,3).map((r,i)=>`<li style="animation-delay:${.08*i+.2}s">${r}</li>`).join('')}</ul>
@@ -739,9 +748,10 @@ function togglePlan(id){plan.has(id)?plan.delete(id):plan.set(id,DEFPATH[id]||pa
 
 /* cards */
 function drawCards(){
-  const card=g=>{const P=paths(g),lo=Math.min(...P.map(p=>p.lo)),hi=Math.max(...P.map(p=>p.hi));return `<button class="card" data-open="${esc(g.id)}">${diffBar(g.difficulty)}<h3>${esc(g.name)}</h3><span class="meta">${esc(rng(lo,hi))}${P.length>1?' depending on access':''}</span><span class="meta">${g.generated?'Agent-written · not yet reviewed':'Checked 22 Dec 2026'}</span>${RECENT[g.id]?'<span class="badge">Rules changed recently</span>':''}</button>`};
+  const card=g=>{const P=paths(g),lo=Math.min(...P.map(p=>p.lo)),hi=Math.max(...P.map(p=>p.hi));return `<button class="card" data-open="${esc(g.id)}">${diffBar(g.difficulty)}<h3>${esc(g.name)}</h3><span class="meta">${esc(rng(lo,hi))}${P.length>1?' depending on access':''}</span><span class="meta">${g.example?'Live agent output · example':g.generated?'Agent-written · not yet reviewed':'Checked 22 Dec 2026'}</span>${RECENT[g.id]?'<span class="badge">Rules changed recently</span>':''}</button>`};
   $('cards').innerHTML=LIB.map(card).join('');
   const gl=Object.values(GEN).sort((a,b)=>(b.created||0)-(a.created||0));
+  $('genNote').hidden=!STATIC||!gl.length;
   $('genCards').innerHTML=gl.length?gl.map(card).join(''):STATIC?`<p class="empty">Guides the agent researched live are on the live version. ${liveLink('See them there →')}</p>`:'<p class="empty">None yet. Type any app into the planner and the agent will research it.</p>';
 }
 
@@ -753,7 +763,7 @@ function renderGuide(g){
   $('dCrumb').textContent=`Guides / ${g.name}`+(g.generated?' · agent-written':' · checked 22 Dec 2026');
   $('dPlan').textContent=plan.has(g.id)?'✓ In your plan':'+ Add to plan';
   $('dBody').innerHTML=`
-  ${g.generated?`<div class="gen-note">Written by the live agent from a web search on ${esc(new Date(g.created||Date.now()).toLocaleDateString())}. Not yet reviewed by a person, so check the sources before relying on it.</div>`:''}
+  ${g.generated?`<div class="gen-note">${g.example?'Example output: written':'Written'} by the live agent from a web search on ${esc(new Date(g.created||Date.now()).toLocaleDateString())}. Not yet reviewed by a person, so check the sources before relying on it.${g.example&&STATIC?' '+liveLink('Research another app →'):''}</div>`:''}
   ${diffBar(d)}<h2 id="gTitle" style="margin-top:8px">${esc(g.name)}</h2><p class="meta">${esc(RUBRIC[d-1])}</p>
   ${P.length>1?`<div class="dsec" style="margin:16px 0 0"><span class="meta">What does your agent need?</span><div class="seg" style="margin-top:6px">${P.map(x=>`<button type="button" data-gpath="${esc(x.id)}" aria-pressed="${x.id===p.id}">${esc(x.label)}</button>`).join('')}</div></div>`:''}
   <div class="ans"><div class="hl"><b>${esc(rng(p.lo,p.hi))}</b><span>until any customer can connect</span></div>
@@ -868,16 +878,18 @@ document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add(
 setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2500);
 
 /* start */
+{const el=$('rot'),W=['Gmail','Slack','HubSpot','Zoom','Notion','GitHub'];let i=0;
+ if(el&&!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden)return;el.classList.add('out');setTimeout(()=>{i=(i+1)%W.length;el.textContent=W[i];el.classList.remove('out')},280)},2200)}
 if(STATIC)$('liveNav').hidden=false;
 $('rubric').innerHTML=RUBRIC.map((r,i)=>`<li>${diffBar(i+1)}<span>${esc(r)}</span></li>`).join('');
 $('target').value=LS.get('oaa-target-v1','')||'';
 readLink();refresh();
 {const h=location.hash.slice(1);if(h&&!h.startsWith('p-')&&find(h))openG(h)}
 (async()=>{
-  const c=window.claude;if(STATIC||!c){$('genCards').innerHTML=`<p class="empty">Guides the agent researched live are on the live version. ${liveLink('See them there →')}</p>`;return}
+  const c=window.claude;if(STATIC||!c){SAMPLES.forEach(g=>{GEN[g.id]={...g,generated:true}});refresh();const h=location.hash.slice(1);if(h&&!cur&&find(h)&&!h.startsWith('p-'))openG(h);return}
   c.use('sample').then(s=>{sample=s});
   db=await c.use('db');
-  if(!db){$('genCards').innerHTML='<p class="empty">Sign in on claude.ai to see guides others have researched.</p>';return}
+  if(!db){SAMPLES.forEach(g=>{GEN[g.id]={...g,generated:true}});refresh();return}
   const tm=setTimeout(drawCards,10000);
   db.collection('guides').onSnapshot(snap=>{clearTimeout(tm);snap.docs.forEach(d=>{const v=d.data();if(v&&v.id)GEN[v.id]={...v,generated:true}});refresh();const h=location.hash.slice(1);if(h&&!cur&&find(h)&&!h.startsWith('p-'))openG(h)},()=>{clearTimeout(tm);$('genCards').innerHTML='<p class="empty">Couldn\'t load saved guides.</p>'});
 })();
