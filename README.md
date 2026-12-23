@@ -107,3 +107,10 @@ Open `index.html` in a browser. It runs in static mode, the same as GitHub Pages
 ---
 
 Manan Ranka · [LinkedIn](https://www.linkedin.com/in/mananranka/)
+
+## Configuration
+
+All settings live in [`config.js`](config.js): model, API endpoint, API version, web search tool version, searches per app, output limits, the live-version link and the key-signup link. Edit the file and push, and the page picks up the change. If `config.js` is missing, the page falls back to the same defaults built into `index.html`.
+
+To route calls through your own proxy (for example, to keep a server-side key), point `apiUrl` at it. Never put an API key in `config.js`: it's served publicly.
+

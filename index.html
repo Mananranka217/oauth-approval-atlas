@@ -536,21 +536,26 @@ details.more{border-radius:10px}
   <div class="dbody" id="dBody"></div>
 </aside>
 
+<script src="config.js"></script>
 <script>
 {
+const CFG=Object.assign({model:'claude-sonnet-5-6',apiUrl:'https://api.anthropic.com/v1/messages',apiVersion:'2023-06-01',webSearchTool:'web_search_20250305',maxSearches:8,maxTokensResearch:6000,maxTokensDraft:3000,liveUrl:'https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ',consoleUrl:'https://console.anthropic.com/settings/keys'},window.ATLAS_CONFIG||{});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?u:null;
-const LIVE='https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ';
+const LIVE=CFG.liveUrl;
 const STATIC=/github\.io$/.test(location.hostname)||location.protocol==='file:'||!window.claude;
 const BASE=STATIC?location.origin+location.pathname:LIVE;
-const BYOK_MODEL='claude-sonnet-5-6';
+const BYOK_MODEL=CFG.model;
+document.querySelectorAll('a[href="https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ"]').forEach(x=>x.href=LIVE);
+document.querySelectorAll('a.kbtn').forEach(x=>x.href=CFG.consoleUrl);
+try{const h=new URL(CFG.apiUrl).hostname;document.querySelectorAll('.kbox .note').forEach(n=>{n.firstChild&&(n.firstChild.textContent=n.firstChild.textContent.replace('api.anthropic.com',h))})}catch{}
 function anthropicClient(key){
   const call=async(prompt,opts={})=>{
-    const body={model:BYOK_MODEL,max_tokens:opts.max||(opts.json?6000:3000),messages:[{role:'user',content:prompt}]};
-    if(opts.webSearch)body.tools=[{type:'web_search_20250305',name:'web_search',max_uses:8}];
+    const body={model:BYOK_MODEL,max_tokens:opts.max||(opts.json?CFG.maxTokensResearch:CFG.maxTokensDraft),messages:[{role:'user',content:prompt}]};
+    if(opts.webSearch)body.tools=[{type:CFG.webSearchTool,name:'web_search',max_uses:CFG.maxSearches}];
     let r;
-    try{r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:opts.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)})}
+    try{r=await fetch(CFG.apiUrl,{method:'POST',signal:opts.signal,headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':CFG.apiVersion,'anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify(body)})}
     catch(e){if(e.name==='AbortError')throw e;throw Object.assign(new Error('network'),{code:'network'})}
     if(!r.ok){let msg='';try{msg=(await r.json())?.error?.message||''}catch{}throw Object.assign(new Error(msg||('HTTP '+r.status)),{code:r.status===401||r.status===403?'bad_key':r.status===429?'rate_limited':'api_error',detail:msg})}
     const d=await r.json();
