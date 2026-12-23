@@ -6,7 +6,8 @@ Some providers approve your OAuth app in minutes. Others take months and a paid 
 
 Built by Manan Ranka for the Composio APM Integrations take-home.
 
-- **Live app:** https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ
+- **App (no sign-in):** https://mananranka217.github.io/oauth-approval-atlas/
+- **Live version with the AI agent:** https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ
 - **Product memo:** https://claude.ai/artifact/PeYXEfBxQCbtx3gEQgKxpR
 
 ---
@@ -71,15 +72,15 @@ Two of six attempts found something the documentation got wrong or left out.
 
 - **One self-contained page** (`index.html`): HTML, CSS and plain JavaScript, with no build step and no framework.
 - **Guide data** lives inline in the page as a JavaScript array (`LIB`), plus maps for timelines by use case (`PATHS`), Composio-managed status (`MANAGED`) and recent rule changes (`CHANGES`).
-- **Hosted as a Claude artifact.** The page uses the artifact runtime for three features:
-  - `sample` (with web search) powers live research and the drafting buttons
-  - `db` stores agent-researched guides and approval-time reports so every viewer sees them
-  - everything else (planner, guides, checklist, share links) works in any browser
+- **Two deployments, one file.** The same `index.html` runs in both places:
+  - **GitHub Pages** (static, no sign-in): planner, guides, checklists and share links. The three AI features link to the live version.
+  - **Claude artifact** (live): adds live research of any app and the drafting buttons (`sample` with web search), plus shared storage for agent-written guides and approval-time reports (`db`).
+  - The page detects where it's running and switches mode by itself.
 - Plans and checklist progress are saved in the viewer's own browser.
 
 ### Run it locally
 
-Open `index.html` in a browser. The planner, guides and checklists all work. Live research and drafting need the page to be opened on claude.ai.
+Open `index.html` in a browser. It runs in static mode, the same as GitHub Pages.
 
 ## What's next
 
