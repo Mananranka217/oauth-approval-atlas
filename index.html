@@ -79,11 +79,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .band{position:absolute;top:0;bottom:0;border-radius:999px;width:0;transition:width .9s var(--ease),left .9s var(--ease)}
 .band.pre{opacity:.22}
 .tlab{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--dim);margin:4px 0 0 calc(8.5em + 10px)}
+@media(max-width:560px){.tlrow{grid-template-columns:minmax(0,1fr);gap:6px}.tlab{margin-left:0}}
 .conf{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
 .conf.high{background:#2fa36b1f;color:#1f7a4f}.conf.medium{background:#e0b0002b;color:#7a5c00}.conf.low{background:#e0412a1c;color:#b02d1b}
 .st{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px}
 .st.ok{background:#2fa36b1f;color:#1f7a4f}.st.risk{background:#ef7d2d22;color:#a24d0f}.st.late{background:#e0412a1c;color:#b02d1b}
 .target{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);transition:left .9s var(--ease);pointer-events:none}
+.target.flip::after{left:auto;right:6px}
 .target::after{content:attr(data-l);position:absolute;top:-2px;left:6px;font-size:12px;font-weight:700;white-space:nowrap;background:#fff;padding:0 4px;border-radius:4px}
 .recs{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:8px}
 .recs li{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:15px;animation:pop .4s var(--ease) both}
@@ -250,7 +252,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .dtop{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(6px);display:flex;gap:8px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);z-index:2}
 .dtop .sp{margin-right:auto;font-size:14px;color:var(--dim)}
 .dtop button{min-height:40px;font-size:14px}
-.dtop .x{width:40px;padding:0;font-size:20px}
+.dtop .x{width:40px;padding:0;font-size:20px;flex:none}
+.dtop button{white-space:nowrap}
+@media(max-width:560px){.dtop{padding:10px 14px}.dtop .sp{display:none}.dtop{justify-content:flex-end}.dbody{padding:18px 16px 50px}}
 .dbody{padding:22px 24px 60px}
 .dbody h2{font-size:clamp(32px,5vw,44px);font-weight:800}
 .dbody .meta{color:var(--dim);font-size:14px;margin:6px 0 0}
@@ -502,6 +506,7 @@ const savePlan=()=>{isExample=false;LS.set('oaa-plan-v2',Object.fromEntries(plan
 const GEN={};
 const all=()=>[...LIB,...Object.values(GEN)];
 const find=id=>all().find(g=>g.id===id);
+const sn=g=>g.id==='gmail'?'Gmail':g.name;
 const paths=g=>PATHS[g.id]||g.paths||[{id:'any',label:'Any access',lo:0,hi:30,conf:'low',review:g.review||'Unknown',why:'No estimate available.'}];
 const pathOf=(g,pid)=>{const P=paths(g);return P.find(p=>p.id===pid)||P.find(p=>p.id===DEFPATH[g.id])||P[0]};
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
@@ -521,8 +526,8 @@ const diffBar=d=>`<span class="diff">${[1,2,3,4,5].map(i=>`<i style="${i<=d?'bac
 
 /* planner */
 function drawChips(){
-  $('chips').innerHTML=all().map(g=>`<button type="button" class="chip" data-chip="${esc(g.id)}" aria-pressed="${plan.has(g.id)}"><span class="dot" style="background:${DCOL[g.difficulty]||'var(--d3)'}"></span>${esc(g.name.replace(' (Gmail)',''))}</button>`).join('')+'<button type="button" class="chip" data-other style="border-style:dashed;color:var(--blue)">+ Any other app</button>';
-  $('needs').innerHTML=[...plan.keys()].map(find).filter(g=>g&&paths(g).length>1).map(g=>`<div class="need"><span>What does your agent need from ${esc(g.name.replace(' (Gmail)',' (Gmail)'))}?</span><div class="seg" role="group">${paths(g).map(p=>`<button type="button" data-path="${esc(g.id)}|${esc(p.id)}" aria-pressed="${pathOf(g,plan.get(g.id)).id===p.id}">${esc(p.label)}</button>`).join('')}</div></div>`).join('');
+  $('chips').innerHTML=all().map(g=>`<button type="button" class="chip" data-chip="${esc(g.id)}" aria-pressed="${plan.has(g.id)}"><span class="dot" style="background:${DCOL[g.difficulty]||'var(--d3)'}"></span>${esc(sn(g))}</button>`).join('')+'<button type="button" class="chip" data-other style="border-style:dashed;color:var(--blue)">+ Any other app</button>';
+  $('needs').innerHTML=[...plan.keys()].map(find).filter(g=>g&&paths(g).length>1).map(g=>`<div class="need"><span>What does your agent need from ${esc(sn(g))}?</span><div class="seg" role="group">${paths(g).map(p=>`<button type="button" data-path="${esc(g.id)}|${esc(p.id)}" aria-pressed="${pathOf(g,plan.get(g.id)).id===p.id}">${esc(p.label)}</button>`).join('')}</div></div>`).join('');
 }
 function items(){return[...plan.entries()].map(([id,pid])=>{const g=find(id);return g?{g,p:pathOf(g,pid)}:null}).filter(Boolean).sort((a,b)=>b.p.hi-a.p.hi)}
 function drawResult(){
@@ -533,31 +538,31 @@ function drawResult(){
   const late=it.filter(x=>stat(x.p)?.[0]==='late'),risk=it.filter(x=>stat(x.p)?.[0]==='risk');
   let H,S;
   if(maxHi<=1){H='Your users can connect this week';S='Nothing here needs provider review. Register the apps and ship.'}
-  else if(L==null){H=`Likely ready ${fmtD(addDays(maxLo))} – ${fmtDY(addDays(maxHi))}`;S=`${crit.g.name} (${crit.p.label.toLowerCase()}) sets the pace · ${CONF[lowest].toLowerCase()}`}
+  else if(L==null){H=`Likely ready ${fmtD(addDays(maxLo))} – ${fmtDY(addDays(maxHi))}`;S=`${sn(crit.g)} (${crit.p.label.toLowerCase()}) sets the pace · ${CONF[lowest].toLowerCase()}`}
   else if(L<0){H='That date is in the past';S='Pick a future launch date.'}
-  else if(!late.length&&!risk.length){H=`Yes, ${fmtDY(tDate())} works`;S=`Every app fits inside its range. ${crit.g.name} takes longest, so start it first.`}
+  else if(!late.length&&!risk.length){H=`Yes, ${fmtDY(tDate())} works`;S=`Every app fits inside its range. ${sn(crit.g)} takes longest, so start it first.`}
   else{H=`${late.length+risk.length} of ${it.length} at risk for ${fmtD(tDate())}`;S='You can still launch on time. Here\'s how.'}
   const max=Math.max(14,maxHi,L&&L>0?L:0)*1.1;
   const recs=[];
-  if(maxHi>2)recs.push(`<b>Start ${esc(crit.g.name)} today.</b> The wait (${esc(rng(crit.p.lo,crit.p.hi))}) can run while you build.`);
+  if(maxHi>2)recs.push(`<b>Start ${esc(sn(crit.g))} today.</b> The wait (${esc(rng(crit.p.lo,crit.p.hi))}) can run while you build.`);
   const atRisk=[...late,...risk];
-  if(atRisk.length)recs.push(`<b>Launch ${esc(atRisk.map(x=>x.g.name).join(', '))} on Composio's managed app</b>, then move to your own app when approval lands.${atRisk.some(x=>x.g.id==='slack'&&x.p.id==='read')?' For Slack, check which managed app fits: the approved one has no message triggers.':''}`);
+  if(atRisk.length)recs.push(`<b>Launch ${esc(atRisk.map(x=>sn(x.g)).join(', '))} on Composio's managed app</b>, then move to your own app when approval lands.${atRisk.some(x=>x.g.id==='slack'&&x.p.id==='read')?' For Slack, check which managed app fits: the approved one has no message triggers.':''}`);
   else if(L==null&&maxHi>14)recs.push(`<b>Don't want to wait?</b> Every app here has a Composio-managed app you can launch on today.`);
   const lows=it.filter(x=>x.p.conf==='low'&&x.p.hi>2);
-  if(lows.length)recs.push(`<b>Add buffer for ${esc(lows.map(x=>x.g.name).join(', '))}.</b> Those ranges come from forum reports, not published times.`);
+  if(lows.length)recs.push(`<b>Add buffer for ${esc(lows.map(x=>sn(x.g)).join(', '))}.</b> Those ranges come from forum reports, not published times.`);
   const human=it.reduce((n,x)=>n+(x.g.steps||[]).filter(s=>s.w==='you').length,0);
   if(human)recs.push(`<b>${human} steps need a person</b> (sign-ins, legal pages, review replies). Give each app an owner.`);
   R.innerHTML=`<p class="verdictH">${esc(H)}</p><p class="verdictS">${esc(S)}</p>${isExample?'<p class="example">Example plan. Change the apps to make it yours.</p>':''}
-  <div class="tl" id="tl">${it.map(x=>{const s=stat(x.p),c=DCOL[x.g.difficulty]||'var(--d3)';return `<div class="tlrow"><button class="nm" data-open="${esc(x.g.id)}">${esc(x.g.name.replace(' (Gmail)',''))}<small>${esc(x.p.label)}</small></button><div class="track"><div class="band pre" data-l="0" data-w="${x.p.lo/max*100}" style="background:${c}"></div><div class="band" data-l="${x.p.lo/max*100}" data-w="${Math.max(2.5,(x.p.hi-x.p.lo)/max*100)}" style="background:${c}"></div></div></div><div class="tlab"><span>${esc(rng(x.p.lo,x.p.hi))}</span><span class="conf ${x.p.conf}">${esc(x.p.conf)}</span>${s?`<span class="st ${s[0]}">${esc(s[1])}</span>`:''}</div>`}).join('')}
+  <div class="tl" id="tl">${it.map(x=>{const s=stat(x.p),c=DCOL[x.g.difficulty]||'var(--d3)';return `<div class="tlrow"><button class="nm" data-open="${esc(x.g.id)}">${esc(sn(x.g))}<small>${esc(x.p.label)}</small></button><div class="track"><div class="band pre" data-l="0" data-w="${x.p.lo/max*100}" style="background:${c}"></div><div class="band" data-l="${x.p.lo/max*100}" data-w="${Math.max(2.5,(x.p.hi-x.p.lo)/max*100)}" style="background:${c}"></div></div></div><div class="tlab"><span>${esc(rng(x.p.lo,x.p.hi))}</span><span class="conf ${x.p.conf}">${esc(x.p.conf)}</span>${s?`<span class="st ${s[0]}">${esc(s[1])}</span>`:''}</div>`}).join('')}
   ${L!=null&&L>=0?`<div class="target" id="tgt" data-l="Launch" style="left:calc(8.5em + 10px)"></div>`:''}</div>
   <ul class="recs">${recs.slice(0,3).map((r,i)=>`<li style="animation-delay:${.08*i+.2}s">${r}</li>`).join('')}</ul>
   <div class="racts"><button type="button" id="copyLink">Copy link to this plan</button><button type="button" id="copySum">Copy summary</button></div>`;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
     R.querySelectorAll('.band').forEach(b=>{b.style.left=b.dataset.l+'%';b.style.width=b.dataset.w+'%'});
-    const t=$('tgt');if(t){const tr=R.querySelector('.track');if(tr){const off=tr.offsetLeft;t.style.left=`calc(${off}px + ${(L/max)*tr.clientWidth}px)`;t.style.top=R.querySelector('.tlrow').offsetTop+'px'}}
+    const t=$('tgt');if(t){const tr=R.querySelector('.track'),tl=$('tl');if(tr&&tl){const a=tr.getBoundingClientRect(),b=tl.getBoundingClientRect(),f=L/max;t.style.left=(a.left-b.left+f*a.width)+'px';t.style.top=(a.top-b.top)+'px';t.classList.toggle('flip',f>.72)}}
   }));
   $('copyLink').onclick=()=>copy(planLink(),$('copyLink'),'Copy link to this plan');
-  $('copySum').onclick=()=>copy(`${H}\n${S}\n\n${it.map(x=>`- ${x.g.name} (${x.p.label}): ${rng(x.p.lo,x.p.hi)}, ${x.p.conf} confidence. Review: ${x.p.review}`).join('\n')}\n\n${[...R.querySelectorAll('.recs li')].map(l=>'- '+l.innerText).join('\n')}\n\n${planLink()}`,$('copySum'),'Copy summary');
+  $('copySum').onclick=()=>copy(`${H}\n${S}\n\n${it.map(x=>`- ${sn(x.g)} (${x.p.label}): ${rng(x.p.lo,x.p.hi)}, ${x.p.conf} confidence. Review: ${x.p.review}`).join('\n')}\n\n${[...R.querySelectorAll('.recs li')].map(l=>'- '+l.innerText).join('\n')}\n\n${planLink()}`,$('copySum'),'Copy summary');
 }
 function planLink(){
   const toks=[...plan.entries()].filter(([id])=>PATHS[id]).flatMap(([id,pid])=>[id,pathOf(find(id),pid).id]);
@@ -578,7 +583,7 @@ function drawCards(){
   const card=g=>{const P=paths(g),lo=Math.min(...P.map(p=>p.lo)),hi=Math.max(...P.map(p=>p.hi));return `<button class="card" data-open="${esc(g.id)}">${diffBar(g.difficulty)}<h3>${esc(g.name)}</h3><span class="meta">${esc(rng(lo,hi))}${P.length>1?' depending on access':''}</span><span class="meta">${g.generated?'Agent-written · not yet reviewed':'Checked 22 Dec 2026'}</span>${RECENT[g.id]?'<span class="badge">Rules changed recently</span>':''}</button>`};
   $('cards').innerHTML=LIB.map(card).join('');
   const gl=Object.values(GEN).sort((a,b)=>(b.created||0)-(a.created||0));
-  $('genCards').innerHTML=gl.length?gl.map(card).join(''):'<p class="empty">None yet. Type any app into the planner and the agent will research it.</p>';
+  $('genCards').innerHTML=gl.length?gl.map(card).join(''):STATIC?`<p class="empty">Guides the agent researched live are on the live version. ${liveLink('See them there →')}</p>`:'<p class="empty">None yet. Type any app into the planner and the agent will research it.</p>';
 }
 
 /* drawer */
@@ -695,6 +700,7 @@ document.addEventListener('click',e=>{
   const pl=e.target.closest('[data-plus]');if(pl){const d=addDays(+pl.dataset.plus);$('target').value=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;LS.set('oaa-target-v1',$('target').value);drawResult();if(cur)renderGuide(find(cur))}
 });
 $('target').addEventListener('input',()=>{LS.set('oaa-target-v1',$('target').value);drawResult();if(cur)renderGuide(find(cur))});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('p-')){readLink();refresh();if(cur)closeG()}else if(h&&find(h)){if(cur!==h)openG(h)}else if(cur)closeG()});
 addEventListener('resize',()=>{clearTimeout(window.__rt);window.__rt=setTimeout(drawResult,150)});
 
 /* reveal on scroll */
