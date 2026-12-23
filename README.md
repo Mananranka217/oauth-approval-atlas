@@ -7,7 +7,7 @@ Some providers approve your OAuth app in minutes. Others take months and a paid 
 Built by Manan Ranka for the Composio APM Integrations take-home.
 
 - **App (no sign-in):** https://mananranka217.github.io/oauth-approval-atlas/
-- **Live version with the AI agent:** https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ
+- **Live version with the AI agent (free claude.ai sign-in):** https://claude.ai/artifact/XQMZ7sPZgUBDGmvXKmckkJ
 - **Product memo:** https://claude.ai/artifact/PeYXEfBxQCbtx3gEQgKxpR
 
 ---
@@ -94,6 +94,25 @@ How it works: the page calls `https://api.anthropic.com/v1/messages` straight fr
 ### Run it locally
 
 Open `index.html` in a browser. It runs in static mode, the same as GitHub Pages.
+
+## Key decisions
+
+- **Focus on approval time, not setup steps.** Registering an OAuth app takes minutes almost everywhere. What breaks launch dates is review: security audits, install caps, test-user limits. So the main screen is a launch timeline, and the checklists come second.
+- **Same app, different answer.** Gmail for sign-in is same-day; Gmail for reading mail takes months. Each guide branches on what the agent needs, because "how hard is Gmail?" has no single answer.
+- **Managed app or your own.** Every guide says when [Composio's managed OAuth app](https://docs.composio.dev/toolkits/managed-auth) gets users connecting this week, and when you need your own app (your brand on the consent screen, custom scopes, enterprise rules). Teams can launch on the managed app while their own review runs.
+- **Agent vs. person on every step.** Agents can write the OAuth code, pick minimal scopes and draft review paperwork. Domain verification, demo videos, legal sign-off and paid audits need a person. Each step says which.
+- **Labelled evidence.** Every claim is marked as seen on a live form, official docs, community reports or estimate, with a confidence level on each timeline.
+- **Six deep guides, plus live research for anything else.** Six hand-checked guides cover every difficulty level, from GitHub to Gmail. The agent writes guides for any other app on demand, and they're labelled as agent-written.
+- **One static file, two deployments.** GitHub Pages works for anyone with no sign-in. The claude.ai version runs the agent at no cost to the visitor.
+
+## Limitations
+
+- **No app was taken through approval.** The setup attempts stopped before submitting for review: approvals take weeks, and some need paid audits. Approval times come from provider docs and public reports, not our own submissions.
+- **Timelines are ranges, not promises.** Where providers don't publish review times, ranges come from forum reports and are marked low or medium confidence.
+- **Agent-written guides aren't human-reviewed.** They cite sources, but they can be wrong. Unknown apps are refused rather than invented.
+- **Rules change.** Five of the six hand-researched providers have changed their rules since 2025. Each guide shows the date it was last checked.
+- **Running the agent:** the claude.ai version needs a free sign-in. On GitHub Pages it needs your own Anthropic API key with credit, and that path was tested against a stand-in API, not the real one.
+- **No credentials are stored or committed.** Keys stay in the visitor's browser.
 
 ## What's next
 
